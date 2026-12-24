@@ -11,6 +11,20 @@ Every build is split into named source files and reassembles to a byte-identical
 | `us_v80` | USA (En,Fr) 1.1 | Version 8.0 27/10/97 12.30 | `6d96743d46f8c0cd0edb0ec5600b003c89b93755` |
 | `pal_v80` | Europe (En,Fr,De) 1.1 | Version 8.0 27/10/97 12.30 | `b7f628073237b3d211d40406aa0884ff8fdd70d5` |
 
+## Progress
+
+<!-- progress:begin -->
+| Version | Documentation progress | ROM match | Functions named | Functions described | Globals named |
+|---|---|---|---|---|---|
+| `us_v77` USA (En,Fr) | `███████████░░░░░░░░░` **57.3%** | 100% | 91.4% | 0.0% | 80.7% |
+| `pal_v77` Europe (En,Fr,De) | `███████████░░░░░░░░░` **57.3%** | 100% | 91.4% | 0.0% | 80.6% |
+| `jpn_v79` Japan | `███████████░░░░░░░░░` **56.9%** | 100% | 90.9% | 0.0% | 80.0% |
+| `us_v80` USA (En,Fr) (Rev 1) | `███████████░░░░░░░░░` **57.3%** | 100% | 91.4% | 0.0% | 80.7% |
+| `pal_v80` Europe (En,Fr,De) (Rev 1) | `███████████░░░░░░░░░` **57.3%** | 100% | 91.4% | 0.0% | 80.7% |
+<!-- progress:end -->
+
+How these are counted: [docs/progress.md](docs/progress.md).
+
 **No ROM data is included.** The assembly and assets are generated on your machine from your own dump.
 
 ## Building

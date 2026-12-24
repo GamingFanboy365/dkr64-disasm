@@ -87,8 +87,8 @@ $(ROM): $(ELF)
 assets: $(PYTHON)
 	$(PYTHON) tools/assets.py extract $(VERSION)
 
-progress: $(PYTHON)
-	$(PYTHON) tools/progress.py
+progress: check-all
+	@python3 tools/progress.py
 
 test:
 	python3 -m unittest discover -s tests
