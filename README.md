@@ -46,6 +46,15 @@ make VERSION=us_v77
 `make -j4 check-all` builds and verifies all five versions; `make help` lists the rest.
 The disassembly appears in `asm/<version>/`.
 
+## Documentation
+
+* [ROM layout](docs/rom_layout.md) and [asset banks](docs/assets.md)
+* Differences between the five versions: [code](docs/versions_code.md), [assets](docs/versions_assets.md)
+* Tables: [levels](docs/data/levels.md), [objects](docs/data/objects.md), [music and sounds](docs/data/audio.md)
+* [Self checks](docs/self_checks.md): how the game detects changes to itself
+* [Early textures](docs/early_textures.md) left in the Star Fox Adventures demo
+* [Debugging](docs/debugging.md): scripted emulator runs with the symbol names
+
 ## Thanks
 
 A big thank you to **[DavidSM64/Diddy-Kong-Racing](https://github.com/DavidSM64/Diddy-Kong-Racing)** and everyone
