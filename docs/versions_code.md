@@ -332,7 +332,8 @@ The change is the same in all three graphics variants and is in the vertex-loadi
 a `nop` in the slot, and another `nop` moved or was added. The calculations are the same, so no
 visible difference is expected; the reason for the change is unknown.
 
-`f3ddkr_dram` and `ucode_unknown_2` are not used by the CPU code of any build.
+`f3ddkr_dram` and `ucode_unknown_2` are not used by the CPU code of any build, and the functions that would start `f3ddkr_fifo` have no caller. What the
+programs do and what the edit changes: [microcode.md](microcode.md).
 
 ## Changed in every build: the tamper checksums
 

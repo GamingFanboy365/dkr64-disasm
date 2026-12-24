@@ -44,7 +44,7 @@ make VERSION=us_v77
 ```
 
 `make -j4 check-all` builds and verifies all five versions; `make help` lists the rest.
-The disassembly appears in `asm/<version>/`.
+The disassembly appears in `asm/<version>/`, with the RSP programs in `rsp/` and the boot code in `boot/`.
 
 ## Extracting the assets
 
@@ -69,6 +69,7 @@ into your own ROM, playable as `build/us_v77_early.z64`.
 * [ROM layout](docs/rom_layout.md) and [code map](docs/code_map.md); every function is described in
   [`symbols/functions.tsv`](symbols/functions.tsv)
 * [Unused content](docs/unused_content.md)
+* [RSP microcode and boot code](docs/microcode.md): the graphics and audio programs and every display list command
 * Formats: [asset banks](docs/assets.md), [models](docs/formats_models.md), [audio](docs/formats_audio.md)
 * Differences between the five versions: [code](docs/versions_code.md), [assets](docs/versions_assets.md)
 * Tables: [levels](docs/data/levels.md), [objects](docs/data/objects.md), [music and sounds](docs/data/audio.md)

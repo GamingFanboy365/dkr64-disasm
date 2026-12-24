@@ -512,6 +512,12 @@ Strings without any reference include:
 
 Most look like the arguments of print calls that were compiled out (Probable).
 
+### RSP programs and boot code
+
+- Three of the four graphics microcodes never run: `f3ddkr_dram`, `f3ddkr_fifo` and `ucode_unknown_2`. The last one draws arrays of simple objects in a format
+  the game does not have, and is probably Nintendo's Turbo3D. About 12 KiB of code. See [microcode.md](microcode.md).
+- The boot code carries a font (A-Z, 0-9 and five signs) and a copy of `rspboot` that it never uses. This part comes from Nintendo, not from the game.
+
 ### Unused numbers
 
 | Item | State | Confidence |

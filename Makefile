@@ -20,7 +20,8 @@ ELF   := $(BUILD)/$(VERSION).elf
 LDS   := linker/$(VERSION).ld
 STAMP := $(BUILD)/.split
 
-ASM_O := $(patsubst %.s,$(BUILD)/%.o,$(shell find asm/$(VERSION) -name '*.s' 2>/dev/null))
+# The RSP programs and the boot code are linked from the binary files; their listings are for reading.
+ASM_O := $(patsubst %.s,$(BUILD)/%.o,$(shell find asm/$(VERSION) -name '*.s' -not -path '*/rsp/*' -not -path '*/boot/*' 2>/dev/null))
 BIN_O := $(patsubst %.bin,$(BUILD)/%.o,$(shell find assets/$(VERSION) -maxdepth 1 -name '*.bin' 2>/dev/null))
 
 .PHONY: all help setup roms split build check check-all assets demo-assets early-rom progress docs test clean
@@ -48,10 +49,11 @@ $(PYTHON): requirements.txt
 roms:
 	python3 tools/import_rom.py
 
-$(STAMP): config/$(VERSION).yaml $(wildcard symbols/$(VERSION)/*.txt) baseroms/$(VERSION).z64 | $(PYTHON)
+$(STAMP): config/$(VERSION).yaml $(wildcard symbols/$(VERSION)/*.txt) tools/rsp.py baseroms/$(VERSION).z64 | $(PYTHON)
 	@mkdir -p linker
 	rm -rf asm/$(VERSION) $(BUILD)
 	$(PYTHON) -m splat split config/$(VERSION).yaml > linker/$(VERSION).log 2>&1 || { tail -40 linker/$(VERSION).log; exit 1; }
+	$(PYTHON) tools/rsp.py $(VERSION)
 	@mkdir -p $(@D) && touch $@
 
 config/%.yaml: tools/versions.py tools/gen_config.py $(wildcard config/*.splits) $(wildcard symbols/*/*.txt)
@@ -102,8 +104,8 @@ early-rom:
 progress: check-all
 	@python3 tools/progress.py
 
-test:
-	python3 -m unittest discover -s tests
+test: $(PYTHON)
+	$(PYTHON) -m unittest discover -s tests
 
 clean:
 	rm -rf asm assets build linker .splat_cache
