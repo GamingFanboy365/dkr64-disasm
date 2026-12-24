@@ -46,13 +46,13 @@ $(PYTHON): requirements.txt
 roms:
 	python3 tools/import_rom.py
 
-$(STAMP): config/$(VERSION).yaml symbols/$(VERSION).txt baseroms/$(VERSION).z64 | $(PYTHON)
+$(STAMP): config/$(VERSION).yaml $(wildcard symbols/$(VERSION)/*.txt) baseroms/$(VERSION).z64 | $(PYTHON)
 	@mkdir -p linker
 	rm -rf asm/$(VERSION) $(BUILD)
 	$(PYTHON) -m splat split config/$(VERSION).yaml > linker/$(VERSION).log 2>&1 || { tail -40 linker/$(VERSION).log; exit 1; }
 	@mkdir -p $(@D) && touch $@
 
-config/%.yaml: tools/versions.py tools/gen_config.py $(wildcard config/*.splits)
+config/%.yaml: tools/versions.py tools/gen_config.py $(wildcard config/*.splits) $(wildcard symbols/*/*.txt)
 	python3 tools/gen_config.py
 
 split: $(STAMP)

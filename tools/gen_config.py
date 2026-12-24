@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Write config/<version>.yaml (splat input) from tools/versions.py and config/<version>.splits.
 
-A .splits file lists the text sub-files, one "<rom offset> <name>" per line.
+symbols/<version>/*.txt are picked up automatically. A .splits file
+lists every source file per section, one "<offset> <section> <name>" per line.
 """
-import struct
 from pathlib import Path
 
-from versions import VERSIONS, ROM_SIZE, VRAM_BASE
+from versions import ROM_BASE, ROM_SIZE, VERSIONS, VRAM_BASE
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -32,8 +32,7 @@ options:
   undefined_funcs_auto_path: linker/{key}.undefined_funcs.txt
   undefined_syms_auto_path: linker/{key}.undefined_syms.txt
   symbol_addrs_path:
-    - symbols/{key}.txt
-  hardware_regs: True
+{symfiles}  hardware_regs: True
   libultra_symbols: True
   find_file_boundaries: {boundaries}
   o_as_suffix: True
@@ -58,24 +57,34 @@ segments:
 """
 
 
+# section in the .splits file -> splat segment type
+KINDS = {"text": "asm", "pad": "pad", "ucode_text": "textbin", "data": "data", "rodata": "rodata"}
+
+
+def read_splits(ver):
+    for line in (ROOT / "config" / f"{ver.key}.splits").read_text().splitlines():
+        line = line.split("#")[0].split()
+        if line:
+            yield int(line[0], 16), line[1], line[2]
+
+
 def config(ver, boundaries=False):
-    splits = ROOT / "config" / f"{ver.key}.splits"
-    text = [(0x1000, "entrypoint"), (0x1050, "text_1050")]
-    if splits.exists():
-        text = []
-        for line in splits.read_text().splitlines():
-            line = line.split("#")[0].split()
-            if line:
-                text.append((int(line[0], 16), line[1]))
+    symfiles = "".join(f"    - {p.relative_to(ROOT)}\n"
+                       for p in sorted((ROOT / "symbols" / ver.key).glob("*.txt")))
     out = [HEAD.format(key=ver.key, title=ver.title, sha1=ver.sha1, vram=VRAM_BASE,
-                       bss=ver.bss_size, boundaries=boundaries)]
-    for rom, name in text:
-        out.append(f"      - [0x{rom:X}, {'hasm' if rom == 0x1000 else 'asm'}, {name}]\n")
-    out.append(f"      - [0x{ver.ucode:X}, bin, rsp_ucode_text]\n")
-    out.append(f"      - [0x{ver.data:X}, data, main]\n")
-    out.append(f"      - [0x{ver.rodata:X}, rodata, main]\n")
-    out.append(f"      - {{ type: bss, vram: 0x{ver.vram(ver.assets):08X}, name: main }}\n")
-    out.append(f"  - {{ name: assets, type: bin, start: 0x{ver.assets:X} }}\n")
+                       bss=ver.bss_size, boundaries=boundaries, symfiles=symfiles)]
+    for addr, kind, name in read_splits(ver):
+        if kind == "bss":
+            out.append(f"      - {{ type: bss, vram: 0x{addr:08X}, name: {name} }}\n")
+        elif kind == "ucode_data":  # binary, but linked in the middle of .rodata
+            out.append(f"      - {{ start: 0x{addr:X}, type: databin, name: {name}, "
+                       "linker_section_order: .rodata }\n")
+        elif addr == ROM_BASE:
+            out.append(f"      - [0x{addr:X}, hasm, {name}]\n")
+        else:
+            out.append(f"      - [0x{addr:X}, {KINDS[kind]}, {name}]\n")
+    out.append(f"  - {{ name: assets_lut, type: bin, start: 0x{ver.assets:X} }}\n")
+    out.append(f"  - {{ name: assets, type: bin, start: 0x{ver.assets + 0xD0:X} }}\n")
     out.append(f"  - {{ name: padding, type: bin, start: 0x{ver.end:X} }}\n")
     out.append(f"  - [0x{ROM_SIZE:X}]\n")
     return "".join(out)
