@@ -20,9 +20,9 @@ How the disc was searched:
   the N64 game's own format, for 16-byte runs that also occur in the unpacked banks of the five ROMs.
 - Small files in the root folder for 12-byte runs, which is how the particle tables turned up.
 - All files except the largest streams and videos for names from the game, and the space between the files. Neither gave anything.
+- The 6,440 blocks compressed with LZO, for 16-byte runs, and everything together for the shapes of the levels and the positions of their objects.
 
-Not searched: 68 files that are compressed with LZO (parts of levels of the sequel), and sounds and pictures that were converted to GameCube
-formats, which cannot match byte by byte.
+See [How complete the search is](#how-complete-the-search-is) for what was compared and what could still be missed.
 
 What looks related but belongs to the sequel: `MUSIC.bin` reuses 70 of the 233 instrument samples of the ROM unchanged, `FONTS.bin` shares part of the
 character table of the font "SubtitleFont", and `STORYBOARD.bin` is compressed in the format of Diddy Kong Racing but holds 92 drawings
@@ -40,6 +40,46 @@ disc for all of these files:
 
 6 January 1999 is the oldest date in the list and is shared by eight files, so it is probably the day on which old files were copied, not the day on which they
 were made. The files have not changed between then and the demo.
+
+## How complete the search is
+
+Every file on the disc was searched except video and streamed sound, including everything in it that is compressed with zlib, with LZO or in the format of the
+N64 game. It was compared with all asset banks of `us_v77`, `jpn_v79` and `us_v80`.
+
+| Part of the game | On the disc |
+| --- | --- |
+| Textures | `TEX.bin`: 850, of which 427 are pixel-identical to released ones |
+| Level models | `TRACKS.bin`: 2 of 61, both as released |
+| Menu text | `FRONTTEXT.bin`: English, French and German |
+| Particle effects and behaviours | `PARTICLES.bin`, `TRIGGERS.bin` |
+| Weather texture list | `WEATHERTEX.bin` |
+| Instrument samples | 70 of 233 in `MUSIC.bin`. `AMBIENT.bin` has two samples, one of them the crowd cheer |
+| Object maps, level headers, object models, animations, object headers, dialogue, music sequences, fonts as a whole, ghosts, computer driver data | Nothing found |
+| Program code | Nothing found |
+
+**No unused map of Diddy Kong Racing was found** (Proven within the limits below). Besides the exact comparison, the corner points of every level model and
+the positions of every object map were searched as 16-bit and as floating point numbers, moved, or enlarged by 2, 4, 8 or 16, in vertices of any usual size. Only the two known models in
+`TRACKS.bin` match; in every other file at most 4 short runs or points of a level agree, which happens by chance. A test copy of a level, moved
+and written in another format, was found.
+
+What could still be missed: a level that was turned, shrunk or edited all over, pictures and sounds converted to GameCube formats, and maps that never
+were in the released game and are not in one of its formats.
+
+`BLKEXTRA.bin` is only 48 bytes long: 24 16-bit numbers, all multiples of 16. Neither the ROMs nor any other file on the disc explain them. Unknown.
+
+### Whose leftovers?
+
+Star Fox Adventures grew out of Dinosaur Planet, and that game began as a follow-up to Diddy Kong Racing. In the words of its developers, work on it
+["began immediately after Diddy Kong Racing was finished"](https://www.timeextension.com/features/the-making-of-star-fox-adventures-nintendo-was-really-trusting-of-our-ability-to-make-a-great-game),
+it was meant to be ["a hybrid of Diddy Kong Racing and an adventure game"](https://nintendoeverything.com/tag/dinosaur-planet/) with some kind of track in
+every level, and its hero was [first going to be Timber](https://www.videogameschronicle.com/features/opinion/dinosaur-planet-leak/). A racing
+theme alone therefore does not make a file part of Diddy Kong Racing. This page uses three groups:
+
+- **Diddy Kong Racing**: the same data, or an earlier state of it, is in the ROMs. The files in the table above.
+- **Early successor** (Probable): made with parts of Diddy Kong Racing, but not for it. The other two models in `TRACKS.bin`.
+- **Unknown**: `DB_TEXTURES`, `BLKEXTRA.bin`.
+
+Everything else on the disc belongs to the later game and is outside this project.
 
 ## Extracting them
 
@@ -232,6 +272,11 @@ Track 2 uses the same numbers for 12 of its 29 textures, each with the same size
 built at least partly with Diddy Kong Racing textures. Track 3 uses 177-179, just past the highest number in track 0. Shapes were also compared
 regardless of position, rotation and scale; no level model has more than 6 % of the triangle shapes of either.
 They are therefore most likely new models made after the game, for its successor (Probable), and not cut tracks.
+
+Track 3 may be an early block of the successor's levels: it fills one square of 640 units (0 to 640 in x, 4 to 636 in z), and the levels of Star Fox
+Adventures are built from such blocks (528 of the 924 that were read are exactly 640 x 640; they store positions times 8). No level model of
+Diddy Kong Racing is a single square like that. It is a hint and no more, because the edges of several of its levels lie on multiples of 640 as well,
+so both games were built on the same grid. Neither track 2 nor track 3 was found in the finished levels on the disc.
 
 # DB_TEXTURES
 
