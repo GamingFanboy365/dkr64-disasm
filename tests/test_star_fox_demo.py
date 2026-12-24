@@ -9,7 +9,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import assets
 import compare_tracks
+import early_rom
 import star_fox_demo as demo
+from versions import VERSIONS
 
 
 def disc(files):
@@ -98,6 +100,21 @@ class Demo(unittest.TestCase):
         self.assertEqual(made - {f"raw/{n}" for n in demo.NAMES}, {
             "textures/2d/000.png", "textures/index.json", "menu_text/en.txt", "menu_text/fr.txt",
             "models/00_dragon_forest.glb", "models/01_front_end.glb"})
+
+
+class EarlyRom(unittest.TestCase):
+    def test_rebuild_without_changes(self):
+        """Taking a ROM apart and putting it together again gives the same ROM, header checksums included."""
+        present = [v for v in VERSIONS if (ROOT / "baseroms" / f"{v}.z64").exists()]
+        if not present:
+            self.skipTest("no ROMs in baseroms/")
+        for version in present:
+            with self.subTest(version):
+                rom = assets.Assets(version)
+                for name in ("textures_2d", "textures_3d", "sprites"):
+                    for bank, data in early_rom.replace_entries(rom, name, {}).items():
+                        self.assertEqual(data, rom[bank])
+                self.assertEqual(early_rom.with_banks(rom.rom, VERSIONS[version].assets, rom.banks), rom.rom)
 
 
 if __name__ == "__main__":

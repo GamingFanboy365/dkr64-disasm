@@ -216,7 +216,7 @@ English, French and German changes from 7.7 to 7.9 (unchanged in 8.0), bank 8:
 | 159-162, 186, 187 (English) | one sentence for both paks: "If you wish to use / the Controller Pak / the Rumble Pak / insert it now!" | two sentences, one per pak |
 | 151 (French) | MANETTE 1 DEBRANCHEE | MANETTE DEBRANCHEE |
 | 151 (German) | CONTROLLER 1 NICHT GEFUNDEN! | KEINE CONTROLLER |
-| 169-173 (German) | "... zu speichern oder laden. Sollte das Controller Pak ..." | shortened and re-wrapped, with a new typing error: "Solite" |
+| 169-173 (German) | "... zu speichern oder laden. Sollte das Controller Pak ..." | shortened and re-wrapped, with a typing error: "Solite". The same text is in the [Star Fox Adventures demo](star_fox_adventures_demo.md#fronttextbin-menu-text), so it may be the older one |
 | 188-191 (English) | - | GAME SELECT, OPTIONS, OPTIONS, CHALLENGE |
 
 - Strings 159-162 were split in French and German in the same way, and 188-191 exist there too.

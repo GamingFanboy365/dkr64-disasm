@@ -61,7 +61,8 @@ unpacks everything in your ROM to `assets/<version>/`, in about ten seconds:
 | `audio/` | 1,017 sound and instrument samples as WAV, 66 pieces of music as MIDI, and a soundfont to play them with |
 
 The E3 2002 demo of Star Fox Adventures still contains some Diddy Kong Racing files. If you have it, `make demo-assets DEMO=path/to/demo.iso`
-extracts [those files](docs/star_fox_adventures_demo.md), and only those.
+extracts [those files](docs/star_fox_adventures_demo.md), and only those. `make early-rom DEMO=path/to/demo.iso` puts the older graphics and menu text
+into your own ROM, playable as `build/us_v77_early.z64`.
 
 ## Documentation
 

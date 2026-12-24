@@ -7,7 +7,7 @@ included. Everything below was measured on the files with the tools here.
 | File | From Diddy Kong Racing? |
 | --- | --- |
 | `TEX.bin`, `TEX.tab` | **Yes.** A complete, early texture bank |
-| `FRONTTEXT.bin`, `FRONTTEXT.tab` | **Yes.** The menu text in an earlier wording |
+| `FRONTTEXT.bin`, `FRONTTEXT.tab` | **Yes.** The menu text in a wording of its own, probably an earlier one |
 | `TRACKS.bin`, `TRACKS.tab` | **Two of four models, yes:** the Dragon Forest hub and the "Front End" room. The other two are in no version of the game |
 | `DB_TEXTURES`, `DB_TEXTAB`, `DB_PALETTES` | **No link found.** Pictures for some racing game, but no picture and no format in common |
 
@@ -26,6 +26,39 @@ make demo-assets DEMO=path/to/demo.iso
 
 writes the textures as PNG, the menu text and the two level models as glTF to `assets/star_fox_demo/`, which git ignores. With a
 ROM in `baseroms/`, the models get textures and `menu_text/differences.txt` lists the changed strings.
+
+## What is in no version of the game
+
+Compared with all five builds, not only one:
+
+| File | Not in any of the five ROMs |
+| --- | --- |
+| `TEX.bin` | 423 of 850 textures. 191 are 2D: the early race display, player number labels, balloons, explosions and wheels. 232 are 3D: early characters, signs and scenery. See [What differs](#what-differs) |
+| `FRONTTEXT.bin` | 8 strings: English 99, 100 and 151, French 151, German 133, 177, 182 and 183. See [the table](#fronttextbin-menu-text) |
+| `TRACKS.bin` | Models 2 and 3, most likely made after the game. Models 0 and 1 are in all five |
+
+"Not in" means that no texture of the same size has the same pixels. The unmatched textures were also searched for as pieces of larger
+released pictures (sprites, menu pictures, 3D textures), row by row: only three 3D textures (645, 736, 830) turned up
+that way, all with tiny changes. 97 textures are too plain or too transparent for that second search. Two of the identical ones, 521 and 783, exist only in
+`us_v77` and `pal_v77`; later builds replaced them.
+
+## A playable ROM with the older data
+
+The demo has no program code of Diddy Kong Racing, neither for the N64 nor for the GameCube (the longest stretch of machine code in common is
+16 instructions of a number conversion that the compiler inserts everywhere). So the game cannot be built from it alone. But the older data can be
+put into your own ROM:
+
+```bash
+make early-rom DEMO=path/to/demo.iso          # writes build/us_v77_early.z64
+```
+
+This replaces the menu text, the race position numbers, "FINISH", "GO!", and 20 textures of the 3D bank whose older design is known: arrow
+signs in pink instead of blue, Bumper's eyes, the brown fence, sky, water and walls. It works with `us_v77` and `pal_v77`,
+whose tables have the same layout as the files of the demo. **The result is not a prototype**, only the released game with older
+pictures and words. Checked in the emulator with `us_v77`: it starts, passes the menus and runs a race on Ancient Lake. "FINISH" was only
+checked as a picture.
+
+The other textures have no obvious place in the released game.
 
 # TEX.bin: early textures
 
@@ -49,28 +82,48 @@ same size in a ROM (`us_v77` by default):
 | 3D | 398 | 166 | 11 | 221 |
 | Total | 850 | 427 | 25 | 398 |
 
-Many of the 2D entries without a match are not lost artwork: large images were cut into strips of another size, so they
-cannot match piece by piece. The 3D half is where the real differences are.
+The identical pictures show that the file belongs to this game, the others that it is from an earlier stage of it.
 
 ## What differs
 
 Entry numbers and offsets are decimal and hexadecimal. The descriptions say what the picture shows; which character or
 place it belonged to is a reading, and is marked as such.
 
+### 2D
+
+Large pictures are cut into strips, which are put together again here with the positions in their headers.
+
+| Entries | Shows |
+| --- | --- |
+| 14-18, 19-21 | "FINISH" in plain yellow, "GO!" in purple to red with a yellow edge |
+| 22, 34-37 | "LAP", 1, 2, 3 and a slash in dark blue |
+| 23-33, 41-44 | Race positions 1 to 8 in dark blue with a yellow edge; ST, ND, RD, TH in yellow |
+| 45-46 | A long orange stroke |
+| 13, 38-40, 67 | Shiny red, green and blue balls |
+| 48-66, 126-129 | Black and white shiny spheres in several sizes |
+| 143-150 | Balloons with a string and large stars, in four colour pairs |
+| 157-180 | "1 PLAYER", "2 PLAYER" and "4 PLAYER" in green, each with that many yellow karts. There is no "3 PLAYER" |
+| 258-307 | Two explosions, frame by frame, the larger one with stars |
+| 404-435 | Two sets of 16 views of a turning wheel with red spokes. The game has the same two sets, slightly redrawn |
+| 436-451 | 16 views of a red and white barrel shape with a dark opening |
+
+### 3D
+
 | Entries | Offsets | Shows |
 | --- | --- | --- |
 | 452-459 | D6060-D8F40 | Parts of a character with orange eyes, a purple hood with a yellow stripe and a yellow safety pin on white cloth. Nothing like it is in the released game. |
 | 502 | 11BD60 | Wooden sign reading "ICICLE ISLAND", a name no released level has |
 | 514-517 | 1242E0-125B40 | Four-part sign reading "DINO PARK" in yellow on green |
-| 484-486 | 10E320-110360 | Pink and yellow arrow sign in three parts |
+| 484-486 | 10E320-110360 | Pink and yellow arrow sign in three parts; blue and yellow in the released game (31, 163-165) |
+| 553, 554 | 13E2C0, 13F2E0 | Fence of brown wood on grass; 553 is grey in the released game (318) |
 | 504-506 | 11D1A0-11E1E0 | Painted scenery: night sky with stars, green bushes, a window in a cloud |
-| 558-563, 565, 566, 680, 681 | 142360-148CC0, 1A2580, 1A2DA0 | Blue character with a red belt, large eyes, a dark nose and yellow goggles (reading: an earlier Bumper) |
+| 558-563, 565, 566, 680, 681 | 142360-148CC0, 1A2580, 1A2DA0 | Blue character with a red belt, large eyes, a dark nose and yellow goggles (reading: an earlier Bumper; the eyes, 561, differ from his released ones, 466, only in the colour around them) |
 | 669, 670, 682, 726, 763, 769, 773 | 19C020-1E2620 | Further versions of a blue and white face with a dark nose, drawn at different sizes |
 | 616-619 | 16F180-1709E0 | Orange and cream face with a small black eye |
 | 673-676 | 19E4A0-19FD00 | Pink skin, an oval black eye, nostrils and a small mouth |
 | 683 | 1A3DE0 | Yellow C-shaped buckle on blue |
 | 689, 691 | 1A76A0, 1A86E0 | Red cloth with a white pocket and three yellow buttons; "64" in blue on a white disc on red |
-| 697-719 | 1AC3A0-1B8060 | Parts of a sandy brown, big-eared animal (reading: a kangaroo; no such character is in the released game) |
+| 697, 700, 703, 706, 709, 714, 719, 777 | 1AC3A0-1E56A0 | The skin of a dinosaur in brown. The same nostril, stripes and folds are in the released game in yellow (textures 942, 945, 946, 948, 1050; objects `Dinosaur3` and `SeaMonster`), and the yellow set is in this file too |
 | 746-758 | 1D4EC0-1DA640 | Red and yellow faces, a snout, a daisy on turquoise cloth |
 | 797-800 | 1FF560-200DC0 | Blue backpack with red straps and yellow buckles; the C-shaped buckle on a green and blue belt (reading: Banjo) |
 | 807-810 | 205EA0-208F00 | Horizontal traffic light: green lit, all dark, red lit, yellow lit |
@@ -98,8 +151,12 @@ Same layout as the menu text bank of the ROM: 186 strings each for English, Fren
 | German | 181 | GAME PAK BONUSES | GAME PAK BONUSSE |
 | German | 182-183 | SUBTITLES AN / SUBTITLES AUS | UNTERTITEL AN / UNTERTITEL AUS |
 
-The demo has English left in the French and German text and typos that the release does not have, so this is the older
-state, from shortly before the first release (Probable: the file has no date).
+Eight of these are in no build (see above). The others are found elsewhere: German 151 and 169-173, with the typing error, are exactly the text of
+`jpn_v79`, `us_v80` and `pal_v80`.
+
+This is probably older than the first release: it has English words in the French and German text, and
+"konnen" for "koennen", which every build has corrected. In that case the later builds went back to the older German warning
+and `us_v77` and `pal_v77` have a version of their own. The file has no date, so the order is not proven.
 
 # TRACKS.bin: level models
 
