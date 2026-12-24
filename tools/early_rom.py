@@ -21,12 +21,12 @@ from versions import VERSIONS
 TEXTURES = (
     (462, 5), (478, 140),                               # water
     (484, 31), (484, 165), (485, 163), (486, 164),      # arrow signs, pink instead of blue
-    (553, 318),                                         # fence of the model "SelectionHill", brown instead of grey
-    (561, 466),                                         # eyes of Bumper
+    (560, 339), (561, 466), (565, 343),                 # Bumper: eyes and two plain colours, blue instead of grey
     (588, 70), (612, 107), (645, 124), (831, 1144),     # walls and a fence, small changes
     (626, 451), (627, 452),                             # sky
     (707, 434), (710, 436), (778, 564), (830, 627),     # green dinosaur, tiny changes
-    (717, 179), (760, 506),                             # chrome of a menu model, development icon "MODE"
+    (717, 179),                                         # chrome of a menu model
+    (520, 246), (791, 224),                             # ivy and rock of the levels
 )
 # Race position 1st to 8th: the 2D texture with one frame per number, and the tiles that make up each early number
 POSITION, DIGITS = 294, ((23,), (24, 25), (26,), (27, 28), (29, 30), (31,), (32,), (33,))

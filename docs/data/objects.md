@@ -9,9 +9,9 @@ ROM at header offset 0x60: at most 15 characters, so some are cut off. The behav
   exactly one map id; the other 208 slots hold 512, which `spawn_object` turns into header 0.
 - **Placed**: placements in us_v77 over all object maps that a level uses (9352 in total). jpn_v79, us_v80 and
   pal_v80 differ only by the removals listed in [levels.md](levels.md).
-- **Scripted**: number of `Animation` points in those maps that name the object as the one to spawn and move (cutscenes, props).
+- **Scripted**: number of `Animation` paths in those maps whose first point names the object as the one to spawn and move (cutscenes, props).
 - **Spare**: placements in maps no level uses.
-- 121 objects are neither placed nor scripted. That is not proof of being unused: racers, weapons, effects, sky domes and
+- 122 objects are neither placed nor scripted. That is not proof of being unused: racers, weapons, effects, sky domes and
   vehicle parts are spawned by code.
 
 | Id | Map id | Name | Behaviour | Label | Drawn as | Placed | Scripted | Spare |
@@ -171,7 +171,7 @@ ROM at header offset 0x60: at most 15 characters, so some are cut off. The behav
 | 152 | 247 | `swamulet3` | 50 | animated object | model |  | 1 |  |
 | 153 | 248 | `swamulet4` | 50 | animated object | model |  | 1 |  |
 | 154 | 249 | `AnimKey` | 50 | animated object | model |  | 4 |  |
-| 155 | 201 | `SpaceShip1` | 81 | animated object 2 | model |  | 4 |  |
+| 155 | 201 | `SpaceShip1` | 81 | animated object 2 | model |  | 2 |  |
 | 156 | 271 | `MiniShip` | 50 | animated object | model |  | 5 |  |
 | 157 | 127 | `MonoRail` | 50 | animated object | model |  | 1 |  |
 | 158 | 202 | `SpaceShip2` | 81 | animated object 2 | model |  |  |  |
@@ -180,9 +180,9 @@ ROM at header offset 0x60: at most 15 characters, so some are cut off. The behav
 | 161 | 252 | `rocketsignpost` | 100 | rocket signpost 2 | model | 3 |  |  |
 | 162 | 254 | `lighthouse1` | 99 | rocket signpost | model | 1 |  |  |
 | 163 | 302 | `lighthouse2` | 2 | scenery | model | 1 |  |  |
-| 164 | 171 | `SelectionHill` | 50 | animated object | model |  | 1 |  |
+| 164 | 171 | `SelectionHill` | 50 | animated object | model |  |  |  |
 | 165 | 172 | `Widescreen` | 50 | animated object | model |  |  |  |
-| 166 | 149 | `TigerAnimPlane` | 56 | vehicle animation | model |  | 9 |  |
+| 166 | 149 | `TigerAnimPlane` | 56 | vehicle animation | model |  | 7 |  |
 | 167 | 150 | `BadgerAnimWalk` | 50 | animated object | model |  | 4 |  |
 | 168 | 156 | `Timberanimcar` | 50 | animated object | model |  | 1 |  |
 | 169 | 160 | `KremSelect` | 54 | character select | model |  | 4 |  |
@@ -191,14 +191,14 @@ ROM at header offset 0x60: at most 15 characters, so some are cut off. The behav
 | 172 | 162 | `TortSelect` | 54 | character select | model |  | 4 |  |
 | 173 | 163 | `TigerSelect` | 54 | character select | model |  | 4 |  |
 | 174 | 251 | `DiddySelect` | 54 | character select | model |  | 4 |  |
-| 175 | 164 | `BanjoSelect` | 54 | character select | model |  | 5 |  |
+| 175 | 164 | `BanjoSelect` | 54 | character select | model |  | 4 |  |
 | 176 | 165 | `ChickSelect` | 54 | character select | model |  | 2 |  |
 | 177 | 166 | `MouseSelect` | 54 | character select | model |  | 4 |  |
 | 178 | 120 | `MagicCarpet` | 50 | animated object | model |  | 27 |  |
 | 179 | 203 | `PolyGoldBaloon` | 50 | animated object | model |  | 24 |  |
 | 180 | 200 | `AnimGenie` | 50 | animated object | model |  | 28 |  |
 | 181 | 300 | `AnimGenie3` | 50 | animated object | model |  | 2 |  |
-| 182 | 214 | `ButterflyBait` | 85 | animated object 3 | sprite |  | 12 |  |
+| 182 | 214 | `ButterflyBait` | 85 | animated object 3 | sprite |  | 8 |  |
 | 183 | 21 | `audio` | 8 | audio | sprite | 21 |  |  |
 | 184 | 22 | `audioline` | 9 | audio line | sprite | 33 |  |  |
 | 185 | 36 | `audioseqline` | 19 | audio line 2 | sprite | 67 |  |  |

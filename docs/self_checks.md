@@ -13,8 +13,8 @@ only the expected sums differ, because the code they cover does.
 | 5 | Byte sum of `race_check_finish` | `amCreateAudioMgr` | The audio output rate is raised by a random 0-10,000 Hz for each audio frame |
 | 6 | Byte sum of `obj_loop_goldenballoon` | `skydome_spawn` | Racers' heads keep turning |
 | 7 | Halfword 8965 at ROM 57A, read from the cartridge | `cam_init` | The picture is mirrored in both directions |
-| 8 | Halfword 6C07 at ROM 576, read from the cartridge | race finish code in `objects.c` | A won race is not recorded as finished |
-| 9 | CIC id (6103), and two words of low RAM the boot code leaves behind (200, 284) | `render_3d_model`, `render_scene`, `obj_loop_goldenballoon` | Models are not drawn; the level is drawn as if mirrored; golden balloons cannot be collected |
+| 8 | Halfword 6C07 at ROM 576, read from the cartridge | race finish code in `objects.c` | A win gives no golden balloon and no award scene. The track is still marked as cleared, so winning it again does not give the balloon either |
+| 9 | CIC id (6103), and two words of low RAM the boot code leaves behind (200, 284) | `render_3d_model`, `render_scene`, `obj_loop_goldenballoon` | The sprites fixed to a model are not drawn: vehicles lose their wheels, fans and propellers, the model itself stays; the level is drawn as if mirrored; golden balloons cannot be collected |
 
 Checks 7 and 8 look at the boot code in the cartridge, so together with 1, 2 and 9 they detect a replaced boot chip or boot
 code. Checks 3 to 6 detect patched functions, and each covers a function a cheat or a hack is likely to change.
@@ -43,5 +43,6 @@ With `us_v77`, one expected sum at a time was changed by one bit and the header 
 * **5:** `gAntiPiracyAudioFreq` becomes 1.
 * **6:** (expected sum changed in RAM instead) `gAntiPiracyHeadroll` becomes 0x800 when the first level loads.
 * **7:** (flag set in RAM instead) both scale factors of the viewport become negative.
+* **9:** (1788 written over the CIC id at 80000310 during a race) the wheels of the car vanish, everything else is still drawn.
 
-The effects of 1, 2, 8 and 9 were read from the code only.
+The effects of 1, 2 and 8, and those of the two low RAM words in 9, were read from the code only.

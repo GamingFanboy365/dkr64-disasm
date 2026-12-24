@@ -3,13 +3,15 @@
 
 usage: star_fox_demo.py SOURCE [--version us_v77]
 
-SOURCE is a GameCube disc image (.iso/.gcm) or a folder with the files TEX, TRACKS and FRONTTEXT (.bin and .tab each).
+SOURCE is a GameCube disc image (.iso/.gcm) or a folder with the files TEX, TRACKS and FRONTTEXT (.bin and .tab each) and,
+if you have them, PARTICLES, TRIGGERS (.bin and .tab each) and WEATHERTEX.bin.
 Everything goes to assets/star_fox_demo/, which git ignores. Only what belongs to Diddy Kong Racing is extracted:
 
   textures/2d, textures/3d   TEX.bin as PNG
   menu_text                  FRONTTEXT.bin as text
   models                     the level models of TRACKS.bin that the game also has, as glTF
-  raw                        the six files themselves, for compare_textures.py and compare_tracks.py
+  particles                  PARTICLES.bin, TRIGGERS.bin and WEATHERTEX.bin as JSON, compared with the ROM
+  raw                        the files themselves, for compare_textures.py and compare_tracks.py
 
 With the ROM of --version in baseroms/, the models get their textures from it and menu_text/differences.txt lists the
 strings that were changed for the release. See docs/star_fox_adventures_demo.md.
@@ -27,6 +29,7 @@ from compare_tracks import Track, match, offsets, retail_models
 from versions import VERSIONS
 
 NAMES = [f"{name}.{kind}" for name in ("TEX", "TRACKS", "FRONTTEXT") for kind in ("bin", "tab")]
+OPTIONAL = ["PARTICLES.bin", "PARTICLES.tab", "TRIGGERS.bin", "TRIGGERS.tab", "WEATHERTEX.bin"]
 TEXTURES_2D = 452       # entries before this one are 2D textures, the others 3D textures
 GAMECUBE = 0xC2339F3D
 
@@ -58,9 +61,9 @@ def disc_files(path, wanted):
 
 def read_source(path):
     if path.is_dir():
-        files = {n: (path / n).read_bytes() for n in NAMES if (path / n).is_file()}
+        files = {n: (path / n).read_bytes() for n in NAMES + OPTIONAL if (path / n).is_file()}
     elif path.is_file():
-        files = disc_files(path, NAMES)
+        files = disc_files(path, NAMES + OPTIONAL)
     else:
         raise SystemExit(f"{path} does not exist")
     if missing := [n for n in NAMES if n not in files]:
@@ -85,6 +88,39 @@ def differences(old, new):
             if a != b:
                 lines.append(f"{lang} {n:3}  demo:     {a}\n        released: {b}\n")
     return lines
+
+
+# Fields of the two particle tables: format, names. "color_loop" is the number of a misc asset.
+PARTICLE = (">2BH4h2Bhf4B", "kind movement flags texture frame_step life life_range opacity opacity_change opacity_delay "
+            "scale red green blue alpha".split())
+BEHAVIOUR = (">I4f3hh3h3hh3h4f2h3h3h3f2i3h3hi3i3h3h3i4Bi", """flags x y z distance source_rx source_ry source_rz max_same_source
+    source_vx source_vy source_vz emit_rx emit_ry emit_rz max_same_direction emit_vx emit_vy emit_vz mod_x mod_y mod_z speed
+    interval burst rx ry rz vx vy vz scale scale_change movement random_flags random_distance random_source_rx
+    random_source_ry random_source_rz random_emit_rx random_emit_ry random_emit_rz random_speed random_mod_x random_mod_y
+    random_mod_z random_rx random_ry random_rz random_vx random_vy random_vz random_scale random_scale_change
+    random_movement random_red random_green random_blue random_alpha color_loop""".split())
+
+
+def records(entries, layout, released=None):
+    """The entries of a particle table as dicts. With the released table: which released entries are identical, or else
+    how the one with the same number differs."""
+    fields = [dict(zip(layout[1], struct.unpack(layout[0], e))) for e in entries]
+    out = []
+    for n, (entry, record) in enumerate(zip(entries, fields)):
+        row = {"number": n, **record}
+        if released:
+            if same := [i for i, e in enumerate(released) if e == entry]:
+                row["same_as_released"] = same
+            elif n < len(released):
+                other = dict(zip(layout[1], struct.unpack(layout[0], released[n])))
+                row["released_values"] = {k: v for k, v in other.items() if v != record[k]}
+        out.append(row)
+    return out
+
+
+def table_entries(files, name):
+    starts = offsets(files[f"{name}.tab"])
+    return [files[f"{name}.bin"][a:b] for a, b in zip(starts, starts[1:])]
 
 
 def model(track, exporter, number):
@@ -144,6 +180,13 @@ def extract(files, base, version=None):
     if exporter:
         write("menu_text/differences.txt", "".join(differences(text, A.menu_text(exporter.assets))))
         known = retail_models(exporter.assets)
+    for file, bank, layout in (("PARTICLES", "particles", PARTICLE), ("TRIGGERS", "particle_behaviours", BEHAVIOUR)):
+        if f"{file}.bin" in files and f"{file}.tab" in files:
+            rows = records(table_entries(files, file), layout, exporter and exporter.assets.entries(bank))
+            write(f"particles/{bank}.json", "[\n" + ",\n".join(map(json.dumps, rows)) + "\n]\n")
+    if weather := files.get("WEATHERTEX.bin"):
+        write("particles/weather_ids.json", json.dumps(struct.unpack(f">{len(weather) // 4}i", weather)) + "\n")
+
     starts = offsets(files["TRACKS.tab"])
     for n, number, name in TRACKS:
         track = Track(A.inflate(files["TRACKS.bin"][starts[n]:starts[n + 1]]))

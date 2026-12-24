@@ -606,8 +606,8 @@ def docs_objects(builds):
     placed, idle, scripted = Counter(), Counter(), Counter()
     for n, data in enumerate(a.entries("object_maps")):
         (placed if n in used else idle).update(translation[o[0]] for o in object_map(data))
-        if n in used:   # an Animation point can name the object it drives at entry offset 0x0C
-            named = [unpack("h", o[4], 4)[0] for o in object_map(data) if o[0] == ids[133]]
+        if n in used:   # the first Animation point of a path (order 0 at 0x11) names the object to spawn at 0x0C
+            named = [unpack("h", o[4], 4)[0] for o in object_map(data) if o[0] == ids[133] and not o[4][9]]
             scripted.update(translation[i] for i in named if i != -1)
     rows = []
     for i, h in enumerate(headers):
@@ -626,7 +626,7 @@ ROM at header offset 0x60: at most 15 characters, so some are cut off. The behav
   exactly one map id; the other {sum(t >= len(headers) for t in translation)} slots hold 512, which `spawn_object` turns into header 0.
 - **Placed**: placements in us_v77 over all object maps that a level uses ({sum(placed.values())} in total). jpn_v79, us_v80 and
   pal_v80 differ only by the removals listed in [levels.md](levels.md).
-- **Scripted**: number of `Animation` points in those maps that name the object as the one to spawn and move (cutscenes, props).
+- **Scripted**: number of `Animation` paths in those maps whose first point names the object as the one to spawn and move (cutscenes, props).
 - **Spare**: placements in maps no level uses.
 - {never} objects are neither placed nor scripted. That is not proof of being unused: racers, weapons, effects, sky domes and
   vehicle parts are spawned by code.

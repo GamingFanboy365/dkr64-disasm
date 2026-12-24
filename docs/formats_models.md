@@ -53,8 +53,8 @@ a user in either table. Code that loads a model by a fixed number was not search
 | 243 | A wooden block |
 | 262, 263 | A strip of arrows and a six-sided ring, both semi-transparent |
 | 265-269 | Framed portraits of five racers |
-| 270-276 | Balloons in seven colours |
-| 278-281 | Four balloons that look alike, white above and green below |
+| 270-276 | Balloons in seven colours, each with the face of a character |
+| 278-281 | Four balloons, white above and green below, with the numbers 1 to 4 |
 | 284 | A turtle |
 | 285 | A plaque with the Rare logo |
 | 303 | A lightning bolt |

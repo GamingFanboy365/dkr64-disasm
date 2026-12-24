@@ -139,9 +139,9 @@ In us_v77 all 13 calls of `tex_load_sprite` take the number from data: object he
 weather ids, misc entry 20 (boost flames) or the minimap of a level model. No such data refers to these sprites:
 
 - 7, 9, 11: outlines of three tracks, in the style of the minimaps around them
-- 54 rainbow, 58 round black fuzzy creature, 65 "LAP", 66 slash, 68 digits, 88 portrait of Drumstick, 99 thin wisp of smoke
+- 54 rainbow, 58 round black fuzzy creature, 65 "LAP", 66 slash, 68 digits, 88 eight portraits, 99 string of a balloon
 - 124 water lily, 131 torch with eyes, 132 red ball, 134 sign "Ancient Lake", 139 sign "EXIT", 140 traffic light
-- 152 and 153 red and blue balloon with a present, 159 gold coin with the Rare logo, 187 square Rare logo
+- 152 and 153 red and blue balloon with a present, 159 gold coin with the Rare logo, 187 tiles with the letters R, A, E
 - 160 blue strip, 175 burst of spray, 178 green burst (descriptions of these three are guesses)
 
 Sprite 95 is a "PRO-AM 64" logo on a chequered flag. It is HUD element 40; whether it is ever drawn was not examined here.
@@ -165,7 +165,7 @@ byte of the offset in bank 7 is 0x80 for subtitles and 0 for text boxes.
   the same screen, 0x0C starts the next screen and 0 ends the message. All subtitles of us_v77 begin with `01 FF FF FF FF 01 04`.
 - Text box: strings, and commands below 0x20. 1 new page; 2 end; 3 font; 4 box (left, top, right, bottom); 5 colour RGBA; 6 alignment (0
   centred, else left); 7 x position; 8 vertical skip; 9 line height; 10 close after so many seconds; 11 allow (1) or ignore (0) buttons;
-  12 sets the byte `D_8012A788` (us_v77), purpose not settled. Commands 3 to 12 are handled by `parse_text_commands` (us_v77).
+  12 with a nonzero value pauses the game while the box is shown (`gTextPausesGame`); no message of the five builds uses it. Commands 3 to 12 are handled by `parse_text_commands` (us_v77).
 
 **Fonts** (bank 44): u32 count, then 0x400 bytes per font: name (0x00), fixed width, line height, width of a space, tab width (s16 from
 0x20), up to 32 2D texture ids (s16 from 0x40), and from 0x100 eight bytes for each of the 96 ASCII characters: texture index, advance, x and

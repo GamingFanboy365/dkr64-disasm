@@ -298,7 +298,7 @@ The effect is that rumble polling no longer runs while a menu is using the Contr
 | `menu_adventure_track_init` | 80092C84 | 80092D18 | 80093378 | 800931CC | 80093260 | As above. |
 
 The same id shift appears in `sMenuImageProperties`, `gTrackSelectPreviewObjectIndices`, `gAdvTrackInitObjectIndices` and
-`D_800E1E2C`. The credits spelling "Liason" is corrected to "Liaison". 8.0 keeps the three-field cheat table
+`gGameStatusObjectIndices`. The credits spelling "Liason" is corrected to "Liaison". 8.0 keeps the three-field cheat table
 and the shifted ids although it has no Japanese text on screen, which shows that it was built from the Japanese source.
 
 ### First in 8.0

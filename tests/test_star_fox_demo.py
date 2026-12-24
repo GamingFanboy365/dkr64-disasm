@@ -102,6 +102,18 @@ class Demo(unittest.TestCase):
             "models/00_dragon_forest.glb", "models/01_front_end.glb"})
 
 
+class Particles(unittest.TestCase):
+    def test_layouts_and_comparison(self):
+        self.assertEqual([struct.calcsize(x[0]) for x in (demo.PARTICLE, demo.BEHAVIOUR)], [24, 160])
+        for form, names in (demo.PARTICLE, demo.BEHAVIOUR):
+            self.assertEqual(len(struct.unpack(form, bytes(struct.calcsize(form)))), len(set(names)))
+        a, b = bytes(24), struct.pack(">2BH", 1, 2, 3) + bytes(20)
+        rows = demo.records([a, b, b], demo.PARTICLE, [b, a])
+        self.assertEqual(rows[0]["same_as_released"], [1])
+        rows = demo.records([a], demo.PARTICLE, [b])
+        self.assertEqual(rows[0]["released_values"], {"kind": 1, "movement": 2, "flags": 3})
+
+
 class EarlyRom(unittest.TestCase):
     def test_rebuild_without_changes(self):
         """Taking a ROM apart and putting it together again gives the same ROM, header checksums included."""

@@ -183,7 +183,8 @@ These changes are in 7.9 and 8.0 unless noted.
 | Pirate Lagoon (4) | model 4 | Recompiled only: drawn geometry, bounding boxes and visibility data are identical. |
 
 In both cutscenes 7.7 plays sound 0x29 with the first camera node and sound 0x22 (`COIN_COLLECT` in the sound name table) at the
-second node of a `sparklything` path. 7.9 and 8.0 drop both cues and play sound 0x29 at the third node of that path.
+second node of a `sparklything` path. 7.9 and 8.0 drop both cues and play sound 0x29 at the third node of that path. Sound 0x29 is a line
+spoken by Taj (sample `more_warden13`): in 7.7 he talks as soon as the scene starts, later builds wait for the sparkles.
 
 #### Memory
 
@@ -197,7 +198,9 @@ Star City from 133,472 to 115,936.
   `PigRocketeer`. The other object map of the level (19) is unchanged.
 
 Levels that are not named in this section, Hot Top Volcano included, have the same model and object maps in all five
-ROMs. If they behave differently, the cause is code.
+ROMs. If they behave differently, the cause is code or what is left in memory. One case is known: the exit hidden under the start of Hot Top
+Volcano ends in a black screen in 7.7 and in the Central Area in 7.9 and 8.0, see
+[unused_content.md](unused_content.md#objects-out-of-reach).
 
 ### Textures
 

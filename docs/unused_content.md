@@ -21,7 +21,7 @@ Confidence:
 | 7.7 used, 7.9/8.0 left over | Older landing markings of Spaceport Alpha, the "KI" logo and sun sign of Star City |
 | 7.9 and 8.0 | Japanese text, fonts, cheat names and title logo sit unused in the USA and Europe 8.0 ROMs; the English title logo is unused in the Japanese ROM |
 | 8.0 | The crash screen works without its cheat; object map 88 was emptied |
-| All | An unreachable level, four spare level models, 37 object types, eight portraits with stand-ins, signs for "Twilight City", a "PRO AM 64" logo, early dialogue |
+| All | An unreachable level, four spare level models, 38 object types, eight portraits with stand-ins, signs for "Twilight City", a "PRO AM 64" logo, early dialogue, 21 cutscenes |
 
 Different early artwork that is *not* in these ROMs is described in [star_fox_adventures_demo.md](star_fox_adventures_demo.md).
 
@@ -40,7 +40,11 @@ Different early artwork that is *not* in these ROMs is described in [star_fox_ad
 - **Code**: a function counts as unreferenced if no live function calls it, no code builds its address and no
   word in the data sections points to it.
 
-This is reading of data and code. Only level 0x10 was also run in an emulator, see below.
+- **Cutscenes**: the cutscene number of every `Animation` point, against every place that picks a number: the calls that load a
+  level or a menu background, exits, the tables in bank 15 and the points that chain to another cutscene.
+
+This is reading of data and code. Level 0x10, most of the unused cutscenes and the hidden exit of Hot Top Volcano were also run in
+an emulator, see below.
 
 ## Levels
 
@@ -74,9 +78,44 @@ Level names that never appear on screen: 0x16 "Character Select Test", 0x17 "RC 
 
 In 7.7 the fourth (Japanese) name of every level is the word "Japanese". 7.9 and 8.0 have real names.
 
+### Objects out of reach
+
+Same positions in all builds.
+
+- **Hot Top Volcano (0x07), object map 75: an exit under the start.** An `exit` of radius 64 at (-1517, 158, -2354), about 110 below the
+  racers on the grid. It has no destination (-1), and a racer who touches it makes the main loop ask for menu 8, which does not
+  exist. `menu_loop` then returns a word of its stack that nothing has set. The code is the same in every build, but the leftover
+  is not. In the emulator, with the racer moved onto the exit in a Tracks mode race: **`us_v77` and `pal_v77` stay on a black
+  screen; `jpn_v79`, `us_v80` and `pal_v80` load the Central Area**, which can then be driven in. As the value is a leftover, another
+  way of getting there may end elsewhere. How a racer can fall there in normal play was not tested.
+- **Dragon Boss and Dragon 2 (0x29, 0x36), object maps 44 and 55**: a golden balloon at (173, 164, -47) and a spare start point at
+  (-340, 188, 212). The lowest surface of the level above them is at 484 and 367, with nothing below.
+
+### Unused cutscenes
+
+A cutscene is the set of `Animation` points of a level that share a number. Twenty-one of them are never asked for. They are the same
+in all builds. Confidence: Proven.
+
+| Level, cutscene | What it shows |
+| --- | --- |
+| 0x24 "Sequence Area", 14 | Six points: dialogue message 6, "The sorcerer Wizpig has cast a wicked spell over Timber's Island...", in front of the sky. It then chains to 15, the real opening of a new game. Nothing else uses message 6 |
+| 0x00 Central Area, 15 | An earlier opening (30 points) in the ordinary hub, in daylight, with other camera positions and a magic carpet. The real opening in 0x24 has 84 points and shares none |
+| 0x00 Central Area, 1 and 0x24, 1 | The same camera flight over the island, eight points |
+| 0x01 Walrus Boss, 1 and 0x34 Walrus 2, 1 | The same flight along the course, 33 points |
+| 0x26 TrickyTops 1, 1 and 0x2E TrickyTops 2, 1 | The same flight along the course, 14 points. Number 1 is the preview the track menu shows, and boss courses are not in that menu |
+| 0x26 and 0x2E, 21 | One point that places a car |
+| 0x15 "Front End", 1 | The Rareware logo standing in the sky |
+| 0x15 "Front End", 2 | Diddy flying past in a plane |
+| 0x27 "Options Background", 1 | A small trophy turning in the sky |
+| 0x07 Hot Top Volcano, 0x08 Whale Bay, 0x13 Boulder Canyon, 0x1E Treasure Caves, 11 | An older award scene: Taj, as the object `GBParkwarden`, next to the winner. No other scene uses this object |
+| The same four levels, 12 | Sparkles, a white flash, and a golden balloon appears. The game plays number 10 after a win |
+
+All but the four boss course flights, number 21 and the award scenes of the last three levels were seen in the emulator (`us_v77`), by changing the
+table of title screen demos.
+
 ## Objects
 
-37 of the 304 object types are never placed or spawned. Numbers are header id and, in brackets, the id object maps use; names are
+38 of the 304 object types are never placed or spawned. Numbers are header id and, in brackets, the id object maps use; names are
 the ones in the ROM. Confidence: No reference found (all spawn calls were read, but some take their id from tables).
 
 | Object | Looks like / behaviour |
@@ -86,9 +125,9 @@ the ones in the ROM. Confidence: No reference found (all spawn calls were read, 
 | 57 [34] Reeds | Bulrushes |
 | 58 [16] smoke | Smoke source; only user of behaviour 6 |
 | 59 [23] Dinosaur1 | Yellow dinosaur with green stripes |
-| 61 [104] Dinosaur3 | Head and neck of a long-necked dinosaur |
+| 61 [104] Dinosaur3 | Head and neck of a long-necked dinosaur. The start point marker, object 97 `setuppoint`, uses the same model (241) |
 | 219 [179] AnimDinosaur2 | Animated version of a dinosaur |
-| 64 [33] Signs | Wooden signs, one with a balloon, the rest blank |
+| 64 [33] Signs | Four wooden signs: a balloon, "30", "60" and "100" |
 | 66 [62] Mist | Mist sprite |
 | 71 [279] piglog | Log |
 | 72 [79] boulder | Boulder |
@@ -105,15 +144,20 @@ the ones in the ROM. Confidence: No reference found (all spawn calls were read, 
 | 114 [45] wballoonpop | Pop of a balloon; behaviour 23 |
 | 129 [116] BonusGem | Spinning purple gem |
 | 158 [202] SpaceShip2 | Green cargo ship with the number 14 |
+| 164 [171] SelectionHill | Piece of ground with a plank fence. Named in a cutscene, but never spawned, see below |
 | 165 [172] Widescreen | Black bar |
 | 186 [37] audioseq | Editor icon, music notes; behaviour 20 |
 | 194 [167] Leefan | Steel fan |
-| 199 [59] dome3, 201 [47] dome5, 213 [273] dome17 | Sky domes: snow and clouds; planets; plain blue to purple |
+| 199 [59] dome3, 201 [47] dome5, 213 [273] dome17 | Sky domes: blue sky with a sun and green hills; planets; plain blue to purple |
 | 214 [142] selectionshadow | Shadow |
 | 218 [270] DoorOpener | Behaviour 113 |
 | 260 [169] GoldBaloonSprit | Flat golden balloon |
 | 261 [259], 262 [230], 263 [231] SpaceColumn1-3 | Temple columns with a different figure on each |
 | 277 [8] hittester | Behaviour 70 |
+
+"SelectionHill" is named by one `Animation` point, in object map 131 (level 0x3B, "Walrus Boss Anim 1"). But that point is the second of its path, and
+the game spawns only what the first point (order 0) names, here "sparklything" (`animation_spawn_actors`, `obj_init_animation`; all
+builds). Its name suggests an older character selection (a reading). Its texture list also has 318, a white rail fence, which no triangle uses.
 
 271 [283] "MagnetFX" is not on the list: code spawns it with its id split over two bytes.
 
@@ -132,12 +176,12 @@ No object header, HUD table or menu table names these, and no code loads a model
 | 238, 243 | White faceted ball; flat wooden block with a green top |
 | 262, 263 | Red and yellow chevron strip; six-sided ring in the same colours |
 | 265-269 | Portrait cards of Bumper, Drumstick, Krunch, Pipsy and Tiptup |
-| 270-276 | Seven shiny balloons with a bow tie: orange, yellow, blue, green, turquoise, red, magenta |
-| 278-281 | Four white and green balloons |
+| 270-276 | Seven shiny balloons, each with the face of a character on the front: Krunch (orange), Bumper (yellow), Tiptup (blue), Timber (green), Banjo (turquoise), Drumstick (red), Pipsy (magenta). None for Diddy, Conker or T.T. |
+| 278-281 | Four white and green balloons with the numbers 1 to 4 on the front |
 | 284 | Turtle figure (reading: Tiptup) |
 | 285 | Solid Rare logo |
 | 303 | Forked lightning |
-| 374 | Red and yellow hot-air balloon; one of its textures is a **"PRO AM 64"** logo |
+| 374 | Red and yellow hot-air balloon with three logos in turn around it, each three times: **"PRO AM 64"**, "Nintendo" and the Rare "R" |
 | 379 | Blue dome with stars |
 
 ## Sprites
@@ -154,7 +198,7 @@ No object header, HUD table or menu table names these, and no code loads a model
 | 95 | **"PRO AM 64"** over chequered flags. It is in the HUD table (entry 40), but no code draws that entry. No reference found |
 | 99 | Balloon string, 20 frames |
 | 124, 131, 132 | Water lily; torch with eyes; red ball |
-| 134 | Sign beginning "ANCIENT L" |
+| 134 | Wooden sign "ANCIENT LAKE"; the sign in the game is 3D texture 144 |
 | 139, 140 | "EXIT" and traffic light icons |
 | 152, 153 | Red and blue star balloons on a gift box |
 | 159, 160 | Spinning gold coin with the Rare "R", 11 frames; silver coin seen from the side |
@@ -190,8 +234,8 @@ Referenced by no level or object model: 168 of 1401 in 7.7, 187 of 1416 in 7.9 a
 | --- | --- |
 | 36 | Small early "DIDDY KONG RACING" logo |
 | 1061 | "PRO AM 64" logo (on the unused balloon, model 374) |
-| **1288** | Sign **"TWILIGHT CITY"**. No level has this name; Star City is the only city, so it may be an older name (Probable) |
-| 1187-1190 | Signs "WHALE BAY", "TREASURE CAVES", "CRESCENT ISLAND" and "PIRATE LAGOON" |
+| **1288** | Sign **"TWILIGHT CITY"**. No level has this name. It is an older name of Star City (Proven, all builds): the voice for that level has this name too, see [below](#old-track-names). The sign lies among those of Future Fun Land (1285-1289), where Star City is the missing one |
+| 1187-1190 | Plain signs "WHALE BAY", "TREASURE CAVES", "CRESCENT ISLAND" and "PIRATE LAGOON"; the finished ones are 1267-1270 (level model 15) |
 | 97, 98; 758-761 | N64 logo in two halves; "Nintendo" outline logo |
 | 361-364, 393-396, 462-465, 488-491, 515-518, 631-634, 647-650 | Faces for balloons: Banjo, Drumstick, Bumper, Krunch, Pipsy, Timber, Tiptup |
 | 536-551 | Balloon faces with the numbers 1 to 4 |
@@ -201,6 +245,22 @@ Referenced by no level or object model: 168 of 1401 in 7.7, 187 of 1416 in 7.9 a
 | 1114-1116, 1119, 1123, 1124, 1298-1301; 1118 | Spaceship panels; a ringed planet |
 | 1336-1363 | Exact copies of menu pictures from the 2D bank (vehicles, T.T., ON, OFF, player labels) |
 | 13, 53, 194, 460, 595, 727, 746, 1238, 1243, 1245, 1247 | Exact copies of 3D textures that are used |
+
+**Older pad of Taj.** Texture 594, a sun, is used by level model 40 only ("WizPig Mouth Seq", level 0x2A), a copy of the island for a cutscene. It lies
+on the same corner points where the island models 0, 37, 53 and 54 have 248, an elephant's head. So the pad most likely showed a sun first
+(Probable). Whether the cutscene ever shows it was not checked.
+
+<a id="old-track-names"></a>
+**Old track names.** `gTTVoiceLines` has the sound that the track menu plays for each level number. In all builds three of them still carry another name in the
+sound table than the level has now:
+
+| Level | Sound | Name | Sample |
+| --- | --- | --- | --- |
+| 33 Star City | 0x125 | `TWILIGHTCITY` | `dean_twilight` |
+| 31 Haunted Woods | 0x11E | `JEWELMINES` | `dean_jewel` |
+| 25 Smokey Castle | 0x12E | `TCHESTCASTLE` | `dean_treasure_chest` |
+
+That the names are old is Proven for Star City (the sign agrees) and Probable for the other two. What the recordings say was not checked.
 
 <details><summary>Full list</summary>
 
@@ -235,7 +295,8 @@ The loader supports colour-indexed textures, but no build contains one and the p
 ## Dialogue
 
 Bank 6 holds 85 messages per language: English, German, French and, from 7.9 on, Japanese. 26 of the 85 are never requested.
-Nothing places the InfoPoint object, the one object made to show any message by number.
+Nothing places the InfoPoint object, the one object made to show any message by number. Message 6, the first version of the story, is
+not in this count: an `Animation` point asks for it, but only in an [unused cutscene](#unused-cutscenes).
 
 Two facts support the list. The Japanese version leaves 18 of the 26 blank, and the French one 15.
 
@@ -313,6 +374,9 @@ reference found):
 | 0x10B, 0x10D, 0x10E | LAND_GRASS, SKID_STONES, SKID_SAND | `land_grass1`, `kids_laugh`, `plane_swoop` |
 | 0x224 | DRAGON_FLAP2 | `wing_flap1` |
 
+**A trap that throws racers up.** Sound 0x139 SPRING_TRAP (`spring_trap`) is only played by the handling of attack type 5, for cars and for
+hovercraft: the racer stops and is thrown into the air. Nothing sets this type, see [unused numbers](#unused-numbers).
+
 **Two missing characters.** All character voices come in groups of twelve, C1 to C12, but the game has ten characters. C11 and
 C12 are silent except for 0x85, 0x86, 0x91, 0x92, 0x9D, 0x9E, 0x220 and 0x221, which hold walrus samples (`wally_*`).
 
@@ -334,8 +398,8 @@ Sample 78 has no id of its own but plays as part of 0x130; samples 81 and 87 are
 | 1 | 8649305321 | Control Drumstick | Set by finding Drumstick | Proven |
 | 2 | 0986754321 | Mirrored tracks | Set by Adventure Two | Proven |
 | 3 | 1234567890 | **High Speed Racing** | **No code tests this bit** | Proven |
-| 9 | 8846325012 | **Print coords** | Works, but nothing sets it: prints the position of the racer as three numbers | Proven |
-| 26 | EOLAOBFENRLONE | Free Balloon | Can be typed; the credits never show it | Proven |
+| 9 | 8846325012 | **Print coords** | Works, but nothing sets it: prints the position of player 1 as three numbers once the race has started | Proven |
+| 26 | EOLAOBFENRLONE | Free Balloon | Can be typed; the credits never show it. Opening a save file adds one balloon and removes the cheat from both words below, so it has to be typed again for the next one | Proven |
 | 27 | EPC | EPC Lock Up Display | as above, see [debug features](#debug-features) | Proven |
 | 28 | DODGYROMMER | ROM checksum | as above; prints the checksum of the ROM | Proven |
 
@@ -366,8 +430,8 @@ allowed combination has the placeholder, so normal play cannot show it. Proven.
 | Matrix printout | `debug_print_fixed_matrix_values`, `debug_print_float_matrix_values` | Unreferenced functions |
 | "Duplicate checkpoint" message | Printed on screen if a course has the same checkpoint twice. Not tested whether a course in the ROM does | One `render_printf` call in `objects.c` code |
 | "BBB" message | In the main loop behind a counter that stops at 10,000,000 and a test for more than 20,000,000, so never printed | `thread3_main` |
-| Invisible geometry | Level triangles with batch flag 0x100 are skipped. In `us_v77` the test is at 80029748 | Not a switch, only a place to patch |
-| Editor objects | Start points, cameras, triggers and similar objects have models and icons ("HIT", "EXIT", "MODE", "CHECK", camera, fog, "AI") that are never drawn. `us_v77` tests their flags at 80012D70 | as above |
+| Invisible geometry | Level triangles with batch flag 0x100 are skipped. The test is at 80029748 in 7.7 and 7.9 and at 80029788 in 8.0 | Not a switch, only a place to patch |
+| Editor objects | Start points, cameras, triggers and similar objects have models and icons ("HIT", "EXIT", "MODE", "CHECK", camera, fog, "AI") that are never drawn. Their flags are tested at 80012D70 in every build | as above |
 
 ## Unreferenced code
 
@@ -432,5 +496,9 @@ Most look like the arguments of print calls that were compiled out (Probable).
 | Vehicle 3 (flying car) | The racer table has a row for it that repeats the cars, and two places in the code test for it. No level, trigger or code selects it | No reference found |
 | Vehicle 4 (loop) | **Used**: mode change triggers in Walrus Cove and Darkmoon Caverns select it for the loops. Only its racer table row, again a copy of the cars, is spare | Proven |
 | Menus 2, 4, 7, 9, 0x10, 0x12, 0x1B | Never passed to `menu_init` or `load_menu_with_level_background` in any build | Proven |
-| Menus 8 and 0x16 | The main loop still asks for them in two branches, but `menu_init` has no screen for them | Probable: whether the branches can run was not settled |
+| Menu 8 | `menu_init` and `menu_loop` have no case for it, but the main loop asks for it when a racer takes an exit without destination. One such exit exists, [under Hot Top Volcano](#objects-out-of-reach) | Seen in the emulator in all builds |
+| Menu 0x16 | The main loop still asks for it in one branch, but `menu_init` has no screen for it | Probable: whether the branch can run was not settled |
+| Attack type 5 | The attack handlers of cars and hovercraft have a case for it, with a sound of its own (0x139). All 14 instructions that set the type of an attack write 1, 2, 4 or 6 | Proven |
+| Screen transition 6 | A blend from the last fade colour to the next, next to the plain fade (0), barn doors (1, 2, 5), circle (3) and waves (4). All fixed transitions are 0 or 3, and in an `Animation` point the value 6 means a coloured flash instead | Proven |
+| Three white fades | One fade in and one fade out in the menu data (both 18 frames) and one fade of 20 frames in the main loop's data. All the fades in use there are black | Proven |
 | Camera mode 2 | Neither set nor handled | No reference found |

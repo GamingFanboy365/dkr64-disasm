@@ -9,23 +9,49 @@ included. Everything below was measured on the files with the tools here.
 | `TEX.bin`, `TEX.tab` | **Yes.** A complete, early texture bank |
 | `FRONTTEXT.bin`, `FRONTTEXT.tab` | **Yes.** The menu text in a wording of its own, probably an earlier one |
 | `TRACKS.bin`, `TRACKS.tab` | **Two of four models, yes:** the Dragon Forest hub and the "Front End" room. The other two are in no version of the game |
+| `PARTICLES.bin`, `PARTICLES.tab` | **Yes.** The particle table with nine entries more than the game |
+| `TRIGGERS.bin`, `TRIGGERS.tab` | **Yes.** The particle behaviours, 120 instead of 75 |
+| `WEATHERTEX.bin` | **Yes, the list, with other numbers.** The six pictures for weather effects |
 | `DB_TEXTURES`, `DB_TEXTAB`, `DB_PALETTES` | **No link found.** Pictures for some racing game, but no picture and no format in common |
 
-These were found by searching the files on the disc, apart from audio streams and video, for 16-byte runs that also occur in
-the unpacked banks of `us_v77`, and by looking at the files that stood out. Data compressed on the disc in another way would be missed.
-Two more files stood out but belong to the sequel: `MUSIC.bin` reuses 70 of the 233 instrument samples of the ROM
-unchanged, and `FONTS.bin` shares part of the character table of the font "SubtitleFont".
+How the disc was searched:
+
+- All files apart from audio streams and video, and also the 4,513 different data blocks that are compressed on the disc with zlib or with
+  the N64 game's own format, for 16-byte runs that also occur in the unpacked banks of the five ROMs.
+- Small files in the root folder for 12-byte runs, which is how the particle tables turned up.
+- All files except the largest streams and videos for names from the game, and the space between the files. Neither gave anything.
+
+Not searched: 68 files that are compressed with LZO (parts of levels of the sequel), and sounds and pictures that were converted to GameCube
+formats, which cannot match byte by byte.
+
+What looks related but belongs to the sequel: `MUSIC.bin` reuses 70 of the 233 instrument samples of the ROM unchanged, `FONTS.bin` shares part of the
+character table of the font "SubtitleFont", and `STORYBOARD.bin` is compressed in the format of Diddy Kong Racing but holds 92 drawings
+for the sequel.
+
+### Dates
+
+The file `out` on the disc is a directory listing made by a developer (in 2000, going by its dates). It has the same sizes as on the
+disc for all of these files:
+
+| Date in the listing | Files |
+| --- | --- |
+| 6 January 1999 | `TEX.bin`, `TRACKS.bin`, `FRONTTEXT.bin`, `WEATHERTEX.bin` |
+| 22 February 1999 | `PARTICLES.bin`, `TRIGGERS.bin` |
+
+6 January 1999 is the oldest date in the list and is shared by eight files, so it is probably the day on which old files were copied, not the day on which they
+were made. The files have not changed between then and the demo.
 
 ## Extracting them
 
-From your own disc image, or from a folder with the six files:
+From your own disc image, or from a folder with the files:
 
 ```bash
 make demo-assets DEMO=path/to/demo.iso
 ```
 
-writes the textures as PNG, the menu text and the two level models as glTF to `assets/star_fox_demo/`, which git ignores. With a
-ROM in `baseroms/`, the models get textures and `menu_text/differences.txt` lists the changed strings.
+writes the textures as PNG, the menu text, the particle tables as JSON and the two level models as glTF to `assets/star_fox_demo/`, which git ignores. With a
+ROM in `baseroms/`, the models get textures and `menu_text/differences.txt` lists the changed strings, and the
+particle tables show the released values next to their own.
 
 ## What is in no version of the game
 
@@ -37,7 +63,10 @@ Compared with all five builds, not only one:
 | `FRONTTEXT.bin` | 8 strings: English 99, 100 and 151, French 151, German 133, 177, 182 and 183. See [the table](#fronttextbin-menu-text) |
 | `TRACKS.bin` | Models 2 and 3, most likely made after the game. Models 0 and 1 are in all five |
 
-"Not in" means that no texture of the same size has the same pixels. The unmatched textures were also searched for as pieces of larger
+| `PARTICLES.bin` | 9 particles, 70-78. 22 more have other settings than in the game, and 39 only another picture number |
+| `TRIGGERS.bin` | 45 behaviours, 67-111, almost all unfinished. 25 more differ in one or more values |
+
+For textures, "not in" means that no texture of the same size has the same pixels. The unmatched textures were also searched for as pieces of larger
 released pictures (sprites, menu pictures, 3D textures), row by row: only three 3D textures (645, 736, 830) turned up
 that way, all with tiny changes. 97 textures are too plain or too transparent for that second search. Two of the identical ones, 521 and 783, exist only in
 `us_v77` and `pal_v77`; later builds replaced them.
@@ -52,13 +81,14 @@ put into your own ROM:
 make early-rom DEMO=path/to/demo.iso          # writes build/us_v77_early.z64
 ```
 
-This replaces the menu text, the race position numbers, "FINISH", "GO!", and 20 textures of the 3D bank whose older design is known: arrow
-signs in pink instead of blue, Bumper's eyes, the brown fence, sky, water and walls. It works with `us_v77` and `pal_v77`,
+This replaces the menu text, the race position numbers, "FINISH", "GO!", and 22 textures of the 3D bank whose older design is known: arrow
+signs in pink instead of blue, Bumper in blue around the eyes and on the head, sky, ivy, rock, water and walls. It works with `us_v77` and `pal_v77`,
 whose tables have the same layout as the files of the demo. **The result is not a prototype**, only the released game with older
 pictures and words. Checked in the emulator with `us_v77`: it starts, passes the menus and runs a race on Ancient Lake. "FINISH" was only
 checked as a picture.
 
-The other textures have no obvious place in the released game.
+Of the 232 early 3D textures, 38 more are [older versions of a released texture](#older-versions), mostly at another size; the tool does not use them. 15 share only a motif
+with a released one, and 156 have no counterpart.
 
 # TEX.bin: early textures
 
@@ -115,9 +145,9 @@ Large pictures are cut into strips, which are put together again here with the p
 | 502 | 11BD60 | Wooden sign reading "ICICLE ISLAND", a name no released level has |
 | 514-517 | 1242E0-125B40 | Four-part sign reading "DINO PARK" in yellow on green |
 | 484-486 | 10E320-110360 | Pink and yellow arrow sign in three parts; blue and yellow in the released game (31, 163-165) |
-| 553, 554 | 13E2C0, 13F2E0 | Fence of brown wood on grass; 553 is grey in the released game (318) |
+| 553, 554 | 13E2C0, 13F2E0 | Fence of brown wood on grass; Both are grey in the released game (318), where nothing draws them |
 | 504-506 | 11D1A0-11E1E0 | Painted scenery: night sky with stars, green bushes, a window in a cloud |
-| 558-563, 565, 566, 680, 681 | 142360-148CC0, 1A2580, 1A2DA0 | Blue character with a red belt, large eyes, a dark nose and yellow goggles (reading: an earlier Bumper; the eyes, 561, differ from his released ones, 466, only in the colour around them) |
+| 558-563, 565, 566, 680, 681 | 142360-148CC0, 1A2580, 1A2DA0 | Blue character with a red belt, large eyes, a dark nose and yellow goggles: an earlier **Bumper** in blue. Entries 558-570 are the released textures 337-351 of his models in the same order, and six of them (562, 564, 567-570) are identical |
 | 669, 670, 682, 726, 763, 769, 773 | 19C020-1E2620 | Further versions of a blue and white face with a dark nose, drawn at different sizes |
 | 616-619 | 16F180-1709E0 | Orange and cream face with a small black eye |
 | 673-676 | 19E4A0-19FD00 | Pink skin, an oval black eye, nostrils and a small mouth |
@@ -125,11 +155,31 @@ Large pictures are cut into strips, which are put together again here with the p
 | 689, 691 | 1A76A0, 1A86E0 | Red cloth with a white pocket and three yellow buttons; "64" in blue on a white disc on red |
 | 697, 700, 703, 706, 709, 714, 719, 777 | 1AC3A0-1E56A0 | The skin of a dinosaur in brown. The same nostril, stripes and folds are in the released game in yellow (textures 942, 945, 946, 948, 1050; objects `Dinosaur3` and `SeaMonster`), and the yellow set is in this file too |
 | 746-758 | 1D4EC0-1DA640 | Red and yellow faces, a snout, a daisy on turquoise cloth |
-| 797-800 | 1FF560-200DC0 | Blue backpack with red straps and yellow buckles; the C-shaped buckle on a green and blue belt (reading: Banjo) |
+| 797-800 | 1FF560-200DC0 | Blue backpack with red straps and yellow buckles; the C-shaped buckle on a green and blue belt (Banjo: 797 is the older design of 352, the backpack of his models) |
 | 807-810 | 205EA0-208F00 | Horizontal traffic light: green lit, all dark, red lit, yellow lit |
 | 737 | 1CDBA0 | Wooden sign reading "GOING DOWN" with an arrow |
-| 787 | 1F8C20 | "RAREWARE" in orange letters |
-| 628-662 | 177500-198940 | Four panoramic skies and horizons: snowy mountains, ice, sunset, water at sunset |
+| 787 | 1F8C20 | "RAREWARE" in orange letters, for the Rare logo; pale yellow in the released game (1066) |
+| 628-639, 647-650, 655-662 | 177500-198940 | Panoramas in four parts each: blue sky, snowy mountains, ice, a pink and grey sky and its water, and water at sunset. That last one mirrors the sunset 651-654, which is in the released game (885-888) |
+
+<a id="older-versions"></a>
+**Older versions of released textures.** These entries show the same thing as a texture of the 3D bank (`us_v77` numbers):
+
+| Entries | Released | Change |
+| --- | --- | --- |
+| 558/680, 559/681, 560/723, 565/724 | 337, 338, 339, 343 | Bumper: blue became grey; the two faces were halved in size |
+| 563, 566 | 341, 344 | Bumper: goggles and nose, halved in size |
+| 581/715, 582, 583, 585/770, 686, 803, 571/844 | 614, 661, 671, 694, 381, 473, 384 | Parts of vehicles and characters, halved in size |
+| 692, 786 | 932, 1063 | Rare logo: 64 pixels wide, now 32 |
+| 643, 556, 593 | 123, 324, 83 | Scenery, made smaller |
+| 520/780, 826 | 246, 453 | Ivy, redrawn; the same picture with a transparent background |
+| 554, 791, 823 | 318, 224, 256 | Recoloured: fence brown to grey, rock grey to orange, stone sand to grey (823 Probable) |
+| 526 | 256 | The same stone with sand drawn over all but the top |
+| 719 | 1140 | Eye of the dinosaur, brown to yellow |
+| 787, 797, 769 | 1066, 352, 346 | Redrawn: "RAREWARE", Banjo's backpack, Bumper's stripes (compared by eye) |
+| 711, 712 | 525, 437 | Plain pink and green of the green dinosaur (from their place in the file; Probable) |
+
+Two numbers with a slash are the same picture twice. The pairs were found by comparing brightness at the same size with all 1401 textures, then
+by eye. The file keeps the order of the released bank in many places, which confirms several of them.
 
 The development icons are there too (HIT, EXIT, MODE, CHECK, the 2D icons for camera, fog, AI, lights and sound). Most of
 those are pixel-identical in the released ROMs, see [unused_content.md](unused_content.md).
@@ -193,3 +243,28 @@ The theme looks like a kart race (a reading), but nothing ties the set to Diddy 
 ROMs (`us_v77`, `jpn_v79`) or in `TEX.bin`: the closest pairs are plain skin and ground colours. The format is not used by the game either. Whether
 it belonged to an early test for Diddy Kong Racing, to its successor, or to something else cannot be told from the
 files.
+
+# PARTICLES.bin, TRIGGERS.bin and WEATHERTEX.bin: effects
+
+`PARTICLES.bin` has the format of bank 41 of the ROM (24 bytes per particle), `TRIGGERS.bin` that of bank 43 (160 bytes per behaviour),
+`WEATHERTEX.bin` that of the weather list. All five ROMs have the same particles.
+
+**Particles.** The first 70 are those of the game in the same order: 9 are identical, 39 differ only in the number of their picture, and 22 in
+other values too, such as a lifetime of 100 instead of 120. Numbers 70-78 are extra: two pictures (122 and 123), each in
+dark grey, dark yellow, brown and white, and 122 in white a second time with half the size.
+
+**Behaviours.** The table is that of the game with 45 entries inserted:
+
+| Demo | Game | |
+| --- | --- | --- |
+| 0-66 | 0-66 | 42 identical, 25 with changed values |
+| 67-111 | - | One and the same default behaviour with small changes, so prepared but never filled in |
+| 112-119 | 67-74 | Identical |
+
+Entries 12 and 13 still have the values of that default in the demo and finished ones in the game, and 2 and 3 have no random variation yet. This speaks for a state
+before the release (Probable). Against it stands the date: the files were changed, or at least copied, in February 1999.
+
+**Weather.** 644, 646, 647, 129, 653, 657, where the game has 51, 52, 53, 34, 61, 68 (snow, two of rain, a sprite, and two more).
+None of these numbers fits the pictures in `TEX.bin`: 644 there is a brick wall with snow on it, 653 a sunset. So the list, and
+probably the particles too, were made for another state of the texture and sprite banks, which is not on the disc. That is also why
+`make early-rom` leaves them out.

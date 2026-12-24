@@ -167,7 +167,7 @@ load_object_header	objects	Returns an object header, loading it from ROM unless 
 try_free_object_header	objects	Drops one reference to an object header and frees it when no references remain.	
 normalise_time	objects	Scales a 60 Hz frame count to 5/6 on PAL so that timers last equally long.	objTvTimes
 track_spawn_objects	objects	Loads an object map and spawns its objects.	
-door_table_reset	objects	Clears the 16-entry table of door/trigger objects (D_8011AE08).	
+door_table_reset	objects	Clears the 16-entry table of door/trigger objects (gDoorTable).	
 door_table_set	objects	Registers an object in the door/trigger table at the given index if that slot is free.	
 door_table_add	objects	Registers an object in the first free door/trigger table slot and returns the slot number, or -1.	
 track_setup_racers	objects	Sets up the race type from the level header and spawns the racers on their start points.	
@@ -220,7 +220,7 @@ path_update_check	objects	Returns true while a rebuild of the checkpoints and an
 path_enable	objects	Requests that the checkpoints, spectate cameras and animation paths are rebuilt on the next object update.	
 get_race_countdown	objects	Returns the current race countdown timer.	
 get_race_start_timer	objects	Returns the timer that the countdown is set to before the race starts.	
-func_800113BC	objects	Returns D_8011ADBC, a counter advanced by the object update (unused).	
+get_time_since_countdown	objects	Returns the time since the race countdown ended, counted by the object update (unused).	
 play_footstep_sounds	objects	Plays a footstep sound and shakes the camera when an object's animation reaches given frames.	
 ignore_bounds_check	objects	Makes the next move_object call skip the level bounds check.	objMoveXYZnocheck
 move_object	objects	Moves an object by the given offsets, updating its level segment; returns whether it left the level.	objMoveXYZ
@@ -315,7 +315,7 @@ ainode_enable	objects	Requests that the AI node links are rebuilt.
 ainode_tail_set	objects	Stores the ID of the last AI node reached, keeping the previous one, if it changed.	
 ainode_tail	objects	Returns the AI node reached before the most recent one and writes its ID to the argument (unused).	
 ainode_get	objects	Returns the AI node with the given ID.	
-func_8001D248	objects	Unused empty function.	
+do_nothing_func_8001D248	objects	Unused empty function.	
 set_world_shading	objects	Sets the global shading properties used for the world.	
 add_shading_properties	objects	Adds values to the shading properties of an object (unused).	
 set_shading_properties	objects	Sets ambient, diffuse and light angles of a shading record and derives its light direction.	
@@ -356,7 +356,7 @@ cubic_spline_interpolation	objects	Evaluates a spline at x and also returns its 
 catmull_rom_derivative	objects	Returns the derivative of the Catmull-Rom spline at x.	
 lerp	objects	Linearly interpolates between two values.	
 lerp_and_get_derivative	objects	Linearly interpolates between two values and returns their difference as the derivative.	
-func_800228DC	objects	Unused empty function.	
+do_nothing_func_800228DC	objects	Unused empty function.	
 init_racer_for_challenge	objects	Prepares the player racer for a Taj Challenge race.	
 mode_init_taj_race	objects	Starts a Taj challenge race: moves the racers to the start and resets the race variables.	
 obj_taj_create_balloon	objects	Moves the matching golden balloon to Taj's position after a challenge.	
@@ -371,7 +371,7 @@ get_object_property_size	objects	Returns the size of the per-behaviour data an o
 run_object_init_func	objects	Runs the init function that matches a new object's behaviour ID.	
 obj_init_property_flags	objects	Returns the setup flags (shading, shadow, animation and so on) for a behaviour ID.	
 run_object_loop_func	objects	Runs the per-frame loop function that matches an object's behaviour ID.	
-func_8002458C	objects	Unused empty function.	
+do_nothing_func_8002458C	objects	Unused empty function.	
 get_object_history	objects	Returns the ring buffer of recently used object types, for the crash screen.	
 add_object_history	objects	Records an object type in the ring buffer read by the crash screen.	
 obj_shade_fast	obj_shade_fast	Lights a model's vertices from one ambient and one directional light (handwritten assembly).	
@@ -873,7 +873,7 @@ input_clamp_stick_y	joypad	Returns a player's vertical stick value with dead zon
 input_clamp_stick_mag	joypad	Applies the dead zone to a stick value and limits it to +/-70.	
 drm_disable_input	joypad	Anti-tamper penalty that masks out newly pressed and released buttons; called when the check in level_global_init fails.	joySetSecurity
 level_global_init	game	Builds the level table from the level headers, loads the level names and sums the code of viewport_rsp_set as an anti-tamper check.	
-func_8006ABB4	game	Returns a value from the level table, or 0xE10 if the level ID is invalid (unused).	
+leveltable_header_b0	game	Returns field 0xB0 of a level header from the level table, 3600 in every level, or 3600 for an invalid level ID (unused).	
 search_level_properties_forwards	game	Searches the level table forwards for a level with the given properties (unused).	
 search_level_properties_backwards	game	Searches the level table backwards for a level with the given properties (unused).	
 leveltable_non_challenge_count	game	Returns the number of tracks that aren't challenge maps (unused).	
@@ -1038,7 +1038,7 @@ mmSlotPrint	memory	Walks every slot of every memory pool without doing anything;
 mempool_print_stub	memory	Loops over the memory pools without doing anything (unused).	
 osMotorStop	libultra/io/motor	Stops the motor of a Rumble Pak.	
 osMotorStart	libultra/io/motor	Starts the motor of a Rumble Pak.	
-func_80071F80	libultra/io/motor	Builds the PIF command block that writes one value to the Rumble Pak motor address.	
+_MakeMotorData	libultra/io/motor	Builds the PIF command block that writes one value to the Rumble Pak motor address.	
 osMotorInit	libultra/io/motor	Checks for a Rumble Pak on a controller and prepares it for use.	
 input_get_id	save_data	Returns the controller number of a player for the save data code.	
 rumble_init	save_data	Resets the rumble state of all controllers and sets whether rumble is allowed.	
@@ -1132,7 +1132,7 @@ osScRemoveClient	libultra/sc/sched	Removes a client from the scheduler.
 osScGetCmdQ	libultra/sc/sched	Returns the queue on which the scheduler receives tasks.	
 osScGetInterruptQ	libultra/sc/sched	Returns the scheduler's interrupt message queue.	
 scGetAudioTaskTimers	libultra/sc/sched	Writes three audio task timing values measured by the scheduler to the arguments.	
-func_800795AC	libultra/sc/sched	Scheduler thread main loop: waits for retrace, RSP, RDP and reset messages and calls their handlers.	
+__scMain	libultra/sc/sched	Scheduler thread main loop: waits for retrace, RSP, RDP and reset messages and calls their handlers.	
 __scSchedule	libultra/sc/sched	Moves on to the next task: yields a running graphics task for waiting audio, or starts what can be scheduled.	
 dummy_80079808	libultra/sc/sched	Empty function.	
 dummy_80079810	libultra/sc/sched	Empty function.	
@@ -1144,7 +1144,7 @@ __scTaskComplete	libultra/sc/sched	Sends the completion message of a finished ta
 __scAppendList	libultra/sc/sched	Adds a task to the audio or graphics list of the scheduler.	
 __scExec	libultra/sc/sched	Starts an RSP and/or RDP task.	
 __scYield	libultra/sc/sched	Asks the running RSP graphics task to yield.	
-func_8007A0D4	libultra/sc/sched	Chooses the next RSP and RDP tasks that may run.	
+__scChooseTasks	libultra/sc/sched	Chooses the next RSP and RDP tasks that may run.	
 rsp_segment	set_rsp_segment	Sets the base address of an RSP segment.	segSetBase
 video_init	video	Sets up the framebuffers and the VI.	viInit
 fb_mode_set	video	Sets the current video mode to the id specified.	
@@ -1155,7 +1155,7 @@ fb_init_vi	video	Initialises the VI settings.	viSetTiming
 fb_alloc	video	Allocates one of the framebuffers.	
 video_delta_reset	video	Sets the video counters to their default values.	viFrameRateReset
 fb_update	video	Waits for the frame's graphics to finish, swaps the framebuffers and returns the number of video frames that passed.	viFrameSync
-video_set_max_delta	video	Sets the limit D_801262E4 on the video frames counted per update.	
+video_set_max_delta	video	Sets the limit gVideoMaxDelta on the video frames counted per update.	
 vi_refresh_rate	video	Returns the video refresh rate (unused).	
 fb_swap	video	Swaps the drawing and display framebuffers.	
 fb_memcpy	video	Copies memory byte by byte.	
@@ -1366,7 +1366,7 @@ credits_fade	menu	Draws the fading rectangle between the levels shown in the cre
 menu_credits_loop	menu	Runs the credits.	
 credits_free	menu	Unloads associated assets with the credits scene.	
 menu_camera_centre	menu	Moves the first camera to the centre of the scene and updates the viewport.	
-func_8009BE54	menu	Unused empty function.	
+do_nothing_func_8009BE54	menu	Unused empty function.	
 reset_controller_sticks	menu	Clears the menu stick inputs of every player.	
 update_controller_sticks	menu	Turns each player's stick position into menu directions, with a dead zone.	
 reset_character_id_slots	menu	Resets the character id number slots to the default.	
@@ -1452,7 +1452,7 @@ hud_bananas	game_ui	Renders the banana counter on screen.
 hud_treasure	game_ui	Draws the banked treasure of each player in the Smokey Castle challenge.	
 hud_silver_coins	game_ui	Renders the silver coin counter on the side of the screen.	
 hud_race_finish_1player	game_ui	Plays the finish fanfare and shows the finish position in single player races.	
-func_800A4C34	game_ui	Unused empty function.	
+do_nothing_func_800A4C34	game_ui	Unused empty function.	
 hud_race_position	game_ui	Renders the current race position of the racer.	
 hud_lap_count	game_ui	Displays the current lap number onscreen.	
 hud_wrong_way	game_ui	Shows the wrong way sign and lets T.T. complain when a player drives the wrong way.	
@@ -1719,7 +1719,7 @@ bgload_start	thread30_bgload	Requests that a level is loaded in the background.
 thread30_bgload	thread30_bgload	Background loading thread: waits for a request, then loads a level.	
 alHeapInit	libultra/audio/heapinit	Initialises an audio heap.	
 func_800C75A0	libultra/audio/bnkf	Empty function.	
-func_800C75B0	libultra/audio/bnkf	Turns the offsets inside one bank (instruments, sounds, wavetables) into pointers.	
+_bnkfPatchBank	libultra/audio/bnkf	Turns the offsets inside one bank (instruments, sounds, wavetables) into pointers.	
 alBnkfNew	libultra/audio/bnkf	Turns the offsets of an audio bank file into pointers.	
 alSeqFileNew	libultra/audio/bnkf	Turns the offsets of a sequence bank file into pointers.	
 alHeapDBAlloc	libultra/audio/heapalloc	Allocates aligned memory from an audio heap.	
@@ -1735,8 +1735,8 @@ alCSPGetState	libultra/audio/cspgetstate	Returns the state of a compressed seque
 alCSPSetBank	libultra/audio/cspsetbank	Sets the instrument bank of a compressed sequence player.	
 alCSeqGetLoc	libultra/audio/cseq	Stores the current position of a compressed sequence in a marker.	
 alCSeqSetLoc	libultra/audio/cseq	Moves a compressed sequence to a marker.	
-func_800C7BE0	libultra/audio/cseq	Reads the next byte of a compressed sequence track, following back references.	
-func_800C7CA4	libultra/audio/cseq	Reads a variable length number from a compressed sequence track.	
+__getTrackByte	libultra/audio/cseq	Reads the next byte of a compressed sequence track, following back references.	
+__readVarLen	libultra/audio/cseq	Reads a variable length number from a compressed sequence track.	
 alCSeqNextEvent	libultra/audio/cseq	Returns the next event of a compressed sequence.	
 alCSeqNew	libultra/audio/cseq	Initialises a compressed sequence from its data.	
 alCSeqNewMarker	libultra/audio/cseq	Creates a marker at a tick position of a compressed sequence.	
@@ -1789,20 +1789,20 @@ __ll_to_d	libultra/libc/llcvt	Converts a signed 64-bit integer to a double.
 __ll_to_f	libultra/libc/llcvt	Converts a signed 64-bit integer to a float.	
 __ull_to_d	libultra/libc/llcvt	Converts an unsigned 64-bit integer to a double.	
 __ull_to_f	libultra/libc/llcvt	Converts an unsigned 64-bit integer to a float.	
-func_800C9D40	libultra/libc/rmonPrintf	Output callback of rmonPrintf; discards the text and returns 1.	
+rmon_printf_discard	libultra/libc/rmonPrintf	Output callback of rmonPrintf; discards the text and returns 1.	
 rmonPrintf	libultra/libc/rmonPrintf	Formatted debug print of the OS library.	
 bcopy	libultra/libc/bcopy	Copies memory; overlapping areas are handled.	
 alFilterNew	libultra/audio/filter	Initialises the common part of an audio filter.	
 alEnvmixerPull	libultra/audio/env	Builds the audio commands that apply volume, pan and effect mix to a voice.	
 alEnvmixerParam	libultra/audio/env	Sets a parameter of an envelope mixer.	
-func_800CAC5C	libultra/audio/env	Builds the audio commands of one envelope mixer step, updating the volume ramps of a voice.	
+_pullSubFrame	libultra/audio/env	Builds the audio commands of one envelope mixer step, updating the volume ramps of a voice.	
 _frexpf	libultra/audio/env	Splits a float into a fraction and a power of two.	
 _ldexpf	libultra/audio/env	Multiplies a float by a power of two.	
-func_800CB2D4	libultra/audio/env	Computes the rate of a volume ramp from start and target volume and its length.	
-func_800CB498	libultra/audio/env	Returns the volume reached after a number of samples of a ramp.	
+_getRate	libultra/audio/env	Computes the rate of a volume ramp from start and target volume and its length.	
+_getVol	libultra/audio/env	Returns the volume reached after a number of samples of a ramp.	
 alLoadParam	libultra/audio/load	Sets a parameter of the sample loading filter, such as the wavetable.	
 alRaw16Pull	libultra/audio/load	Builds the audio commands that load uncompressed 16-bit samples.	
-func_800CBAC0	libultra/audio/load	Builds the audio commands that load and decode one stretch of ADPCM data.	
+_decodeChunk	libultra/audio/load	Builds the audio commands that load and decode one stretch of ADPCM data.	
 alAdpcmPull	libultra/audio/load	Builds the audio commands that load and decode ADPCM samples.	
 alResampleParam	libultra/audio/resample	Sets a parameter of the resampling filter.	
 alResamplePull	libultra/audio/resample	Builds the audio commands that resample a voice to its pitch.	
@@ -1820,7 +1820,7 @@ __osContGetInitData	libultra/io/controller	Decodes the replies of the controller
 __osPackRequestData	libultra/io/controller	Builds the PIF commands for a controller status or reset request.	
 osContStartReadData	libultra/io/contreaddata	Starts reading the state of all controllers.	
 osContGetReadData	libultra/io/contreaddata	Copies the controller states read last to the caller.	
-func_800CD14C	libultra/io/contreaddata	Builds the PIF commands that read all controllers.	
+__osPackReadData	libultra/io/contreaddata	Builds the PIF commands that read all controllers.	
 __osSpSetStatus	libultra/io/spsetstat	Writes the RSP status register.	
 osDpSetStatus	libultra/io/dpsetstat	Writes the RDP status register.	
 osSetTime	libultra/os/settime	Sets the 64-bit system time.	
@@ -1834,9 +1834,9 @@ __osSiRawStartDma	libultra/io/sirawdma	Starts a DMA transfer between RAM and the
 __osContAddressCrc	libultra/io/crc	Computes the 5-bit checksum of a pak address.	
 __osContDataCrc	libultra/io/crc	Computes the 8-bit checksum of a 32-byte pak data block.	
 __osContRamWrite	libultra/io/contramwrite	Writes a 32-byte block to a Controller Pak.	
-func_800CDB20	libultra/io/contramwrite	Builds the PIF command that writes a pak data block.	
+__osPackRamWriteData	libultra/io/contramwrite	Builds the PIF command that writes a pak data block.	
 __osContRamRead	libultra/io/contramread	Reads a 32-byte block from a Controller Pak.	
-func_800CDEE4	libultra/io/contramread	Builds the PIF command that reads a pak data block.	
+__osPackRamReadData	libultra/io/contramread	Builds the PIF command that reads a pak data block.	
 bcmp	libultra/libc/bcmp	Compares two blocks of memory.	
 memcpy	libultra/libc/string	Copies memory.	
 strlen	libultra/libc/string	Returns the length of a string.	
@@ -1859,7 +1859,7 @@ __ll_mod	libultra/libc/ll	Returns the signed 64-bit modulus.
 __ll_rshift	libultra/libc/ll	Shifts a signed 64-bit integer right.	
 osPfsInit	libultra/io/pfsinit	Initialises access to the file system of a Controller Pak.	
 __osPfsGetStatus	libultra/io/pfsinit	Reads the pak status of one controller.	
-func_800CEEE0	libultra/io/pfsreadwritefile	Finds the next page of a Controller Pak file, loading the page table of another bank if needed.	
+__osPfsGetNextPage	libultra/io/pfsreadwritefile	Finds the next page of a Controller Pak file, loading the page table of another bank if needed.	
 osPfsReadWriteFile	libultra/io/pfsreadwritefile	Reads or writes part of a Controller Pak file.	
 osPfsFreeBlocks	libultra/io/pfsfreeblocks	Returns the free space of a Controller Pak in bytes.	
 osPfsChecker	libultra/io/pfschecker	Checks and repairs the file system of a Controller Pak.	
@@ -1875,7 +1875,7 @@ __osBlockSum	libultra/io/pfsdeletefile	Sums the bytes of a page of a Controller 
 osPfsFindFile	libultra/io/pfssearchfile	Finds a Controller Pak file by its codes and names.	
 osPfsAllocateFile	libultra/io/pfsallocatefile	Creates a Controller Pak file.	
 __osPfsDeclearPage	libultra/io/pfsallocatefile	Reserves free pages for a new Controller Pak file.	
-func_800D1728	libultra/io/pfsallocatefile	Clears the first blocks of a newly reserved page (__osPfsClearPage in later library sources).	
+__osPfsClearPage	libultra/io/pfsallocatefile	Clears the first blocks of a newly reserved page (__osPfsClearPage in later library sources).	
 osInvalDCache	libultra/os/invaldcache	Invalidates a range of the data cache.	
 osWritebackDCacheAll	libultra/os/writebackdcacheall	Writes the whole data cache back to RAM.	
 osDpGetStatus	libultra/io/dpgetstat	Reads the RDP status register.	
@@ -1888,7 +1888,7 @@ osViSetEvent	libultra/io/visetevent	Selects the queue and interval for retrace m
 osSpTaskYielded	libultra/io/sptaskyielded	Returns whether an RSP task yielded or finished.	
 osViGetCurrentFramebuffer	libultra/io/vigetcurrframebuf	Returns the framebuffer on display.	
 osViGetNextFramebuffer	libultra/io/vigetnextframebuf	Returns the framebuffer shown after the next retrace.	
-func_800D1EF0	libultra/io/sptask	Copies an RSP task and converts its addresses to physical ones.	
+_VirtualToPhysicalTask	libultra/io/sptask	Copies an RSP task and converts its addresses to physical ones.	
 osSpTaskLoad	libultra/io/sptask	Loads an RSP task header and boot code into RSP memory.	
 osSpTaskStartGo	libultra/io/sptask	Starts the loaded RSP task.	
 osGetTime	libultra/os/gettime	Returns the 64-bit system time.	
@@ -1922,7 +1922,7 @@ __osAiDeviceBusy	libultra/io/ai	Returns whether the audio interface is busy.
 osJamMesg	libultra/os/jammesg	Sends a message to the front of a queue.	
 osPiGetCmdQueue	libultra/io/pigetcmdq	Returns the command queue of the PI manager.	
 alCopy	libultra/audio/copy	Copies memory in the audio library.	
-func_800D38A0	libultra/libc/xprintf	Formats one conversion of _Printf (_Putfld in other library sources).	
+_Putfld	libultra/libc/xprintf	Formats one conversion of _Printf (_Putfld in other library sources).	
 _Printf	libultra/libc/xprintf	Core of the formatted print functions.	
 __osSetSR	libultra/os/setsr	Writes the CPU status register.	
 __osGetSR	libultra/os/getsr	Reads the CPU status register.	

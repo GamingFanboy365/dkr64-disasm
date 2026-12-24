@@ -82,7 +82,7 @@ A last symbol, `__NOPS_NEEDED`, is only padding after the code.
 | 3 | 10 | `thread3_main` | `thread1_main` | The game |
 | 30 | 8 | `thread30_bgload` | `bgload_init` | Loads the level behind a menu while the menu keeps running |
 | 4 | 12 | `__amMain` | `amCreateAudioMgr` | Audio |
-| 5 | 13 | `func_800795AC` | `osCreateScheduler` | Hands graphics and audio tasks to the RSP and RDP |
+| 5 | 13 | `__scMain` | `osCreateScheduler` | Hands graphics and audio tasks to the RSP and RDP |
 | 0 | 255 | `thread0_Main` | `thread0_create` | Crash handler |
 | 0 | 150 | `__osDevMgrMain` | `osCreatePiManager` | Cartridge access |
 | 0 | 254 | `viMgrMain` | `osCreateViManager` | Video interrupts |
