@@ -124,8 +124,8 @@ make early-rom DEMO=path/to/demo.iso          # writes build/us_v77_early.z64
 This replaces the menu text, the race position numbers, "FINISH", "GO!", and 22 textures of the 3D bank whose older design is known: arrow
 signs in pink instead of blue, Bumper in blue around the eyes and on the head, sky, ivy, rock, water and walls. It works with `us_v77` and `pal_v77`,
 whose tables have the same layout as the files of the demo. **The result is not a prototype**, only the released game with older
-pictures and words. Checked in the emulator with `us_v77`: it starts, passes the menus and runs a race on Ancient Lake. "FINISH" was only
-checked as a picture.
+pictures and words. Checked in the emulator with both versions: it starts, passes the menus and runs a race on Ancient Lake up to the finish (the
+lap counter was set by hand). "FINISH" only appears at the end of a time trial; other races show the position instead.
 
 Of the 232 early 3D textures, 38 more are [older versions of a released texture](#older-versions), mostly at another size; the tool does not use them. 15 share only a motif
 with a released one, and 156 have no counterpart.
