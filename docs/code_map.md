@@ -259,24 +259,24 @@ that `gRacerObjectTable` gives for the id.
 | 0 | Car | `update_car` | ten, from `KremCar` to `diddycar` |
 | 1 | Hovercraft | `update_hovercraft` | ten, from `KremlinHover` to `diddyhover` |
 | 2 | Plane | `update_plane` | ten, from `KremPlane` to `diddyplane` |
-| 3 | Unknown, see below | `update_carpet` | same as car |
+| 3 | Floating car, unused | `update_carpet` | same as car |
 | 4 | Car in a loop | `update_loop_the_loop` | same as car |
 | 5 | Tricky | `update_tricky` | `Trickytops` |
 | 6 | Bluey | `update_bluey` | `Walrus` |
 | 7 | Smokey | `update_smokey` | `Dragonboss` |
-| 8 | Unused boss | `update_smokey` | `Terryboss` |
-| 9 | Unused boss | none | `SnowballBoss` |
+| 8 | Pterodactyl, unused boss | `update_smokey` | `Terryboss` |
+| 9 | Snowball, unused boss | none | `SnowballBoss` |
 | 10 | Taj's carpet | `update_carpet` | `FlyingCarpet` |
 | 11 | Bubbler | `update_bubbler` | `octopus` |
 | 12 | Wizpig on foot | `update_wizpig` | `Wizpig` |
 | 13 | Wizpig on the rocket | `update_rocket` | `WizpigRocket` |
 
 - `gBossVehicles` lists the ten boss races as pairs of player and boss vehicle: Tricky, Bluey, Smokey, Tricky, Bluey, Bubbler, Bubbler, Smokey,
-  Wizpig, rocket. Ids 8 and 9 are not in it, although they have objects. `Terryboss` would be driven by Smokey's code, while
-  `SnowballBoss` has no update function.
+  Wizpig, rocket. Ids 8 and 9 are not in it, although they have objects. `Terryboss` is driven by Smokey's code and can
+  race in a test, while `SnowballBoss` has no update function and stays at the start; see [unused_content.md](unused_content.md#unused-numbers).
 - Object `modechange` puts a racer into vehicle 4 at the start of a loop, and a second one restores the old vehicle. There are three of each.
 - For id 3, `render_3d_model` has a test of its own. No level header has it as default,
-  no `modechange` object carries it, and we found no code that sets it. It may be a dropped vehicle, but that is a guess.
+  no `modechange` object carries it, and we found no code that sets it. Set by hand it works: the usual cars, floating without wheels. So it is probably a dropped vehicle.
 - Several boss functions call the function of an ordinary vehicle with a changed `vehicleID` and put the old id back afterwards.
 - Which of car, hovercraft and plane can be chosen is a 3-bit mask in the level header (`leveltable_vehicle_usable`; bit 0 car, 1 hovercraft, 2 plane).
   From version 7.9 on, two tracks lose one vehicle in multiplayer, see [versions_code.md](versions_code.md).

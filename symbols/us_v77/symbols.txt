@@ -1,6 +1,7 @@
 entrypoint = 0x80000400; // type:func
 
 // audio.c .text
+
 audio_init = 0x80000450; // type:func
 sound_volume_reset = 0x80000890; // type:func
 sound_volume_change = 0x80000968; // type:func
@@ -74,6 +75,7 @@ sound_reverb_set = 0x80002608; // type:func
 sound_reverb_enabled = 0x80002630; // type:func
 
 //audiomgr.c .text
+
 amCreateAudioMgr = 0x80002660; // type:func
 audioStartThread = 0x80002A50; // type:func
 audioStopThread = 0x80002A74; // type:func
@@ -85,6 +87,7 @@ __amDmaNew = 0x80003008; // type:func
 __clearAudioDMA = 0x80003040; // type:func
 
 //audiosfx.c .text
+
 sndp_set_global_volume = 0x80003160; // type:func
 sndp_get_global_volume = 0x8000317C; // type:func
 sndp_set_active_sound_limit = 0x8000318C; // type:func
@@ -111,6 +114,7 @@ sndp_get_group_volume = 0x80004A3C; // type:func
 sndp_set_group_volume = 0x80004A60; // type:func
 
 // audio_vehicle.c .text
+
 racer_sound_init = 0x80004B40; // type:func
 racer_sound_update = 0x800050D0; // type:func
 racer_sound_car = 0x80005254; // type:func
@@ -125,6 +129,7 @@ racer_sound_check = 0x80007F94; // type:func
 log = 0x80007FA4; // type:func
 
 // audio_spatial.c .text
+
 audspat_init = 0x80008040; // type:func
 audspat_jingle_off = 0x80008140; // type:func
 audspat_jingle_on = 0x80008168; // type:func
@@ -148,6 +153,7 @@ audspat_point_stop_by_index = 0x8000A2E8; // type:func
 audspat_debug_render_line = 0x8000A414; // type:func
 
 // seqplayer.c .text
+
 dummy_8000A710 = 0x8000A710; // type:func
 __mapVoice = 0x8000A71C; // type:func
 __unmapVoice = 0x8000A7C4; // type:func
@@ -166,6 +172,7 @@ __seqpStopOsc = 0x8000AEFC; // type:func
 set_voice_limit = 0x8000B010; // type:func
 
 // objects.c .text
+
 racerfx_alloc = 0x8000B020; // type:func
 racerfx_free = 0x8000B290; // type:func
 boost_build_cone = 0x8000B38C; // type:func
@@ -389,10 +396,12 @@ get_object_history = 0x80024594; // type:func
 add_object_history = 0x800245B4; // type:func
 
 // obj_shade_fast.c .text
+
 obj_shade_fast = 0x800245F0; // type:func
 calc_dynamic_lighting_for_object_2 = 0x80024744; // type:func
 
 // tracks.c .text
+
 set_scene_viewport_num = 0x800249E0; // type:func
 init_track = 0x800249F0; // type:func
 render_scene = 0x80024D54; // type:func
@@ -466,11 +475,13 @@ update_perspective_and_envmap = 0x80030FA0; // type:func
 compute_scene_camera_transform_matrix = 0x80031018; // type:func
 
 // collision.c .text
+
 generate_collision_candidates = 0x80031130; // type:func
 compute_grid_overlap_mask = 0x800314DC; // type:func
 resolve_collisions = 0x80031600; // type:func
 
 // lights.c .text
+
 lights_free = 0x80031B60; // type:func
 lights_init = 0x80031BB8; // type:func
 light_add_from_level_object_entry = 0x80031CAC; // type:func
@@ -490,6 +501,7 @@ light_distance_calc = 0x80033A14; // type:func
 light_direction_calc = 0x80033C08; // type:func
 
 // object_functions.c .text
+
 obj_init_scenery = 0x80033CC0; // type:func
 obj_loop_scenery = 0x80033DD0; // type:func
 obj_init_fireball_octoweapon = 0x80033F44; // type:func
@@ -662,6 +674,7 @@ obj_loop_levelname = 0x80042A90; // type:func
 obj_loop_wizghosts = 0x80042CD0; // type:func
 
 // racer.c .text
+
 racer_ai_decide = 0x80042D20; // type:func
 increment_ai_behaviour_chances = 0x80043ECC; // type:func
 racer_AI_pathing_inputs = 0x80044170; // type:func
@@ -747,6 +760,7 @@ drm_vehicle_traction = 0x8005C25C; // type:func
 racer_update_progress = 0x8005C270; // type:func
 
 //vehicle_tricky.c .text
+
 racer_special_init = 0x8005C2F0; // type:func
 update_tricky = 0x8005C364; // type:func
 set_boss_voice_clip_offset = 0x8005CA78; // type:func
@@ -756,22 +770,28 @@ racer_boss_finish = 0x8005CB68; // type:func
 fade_when_near_camera = 0x8005D048; // type:func
 
 // vehicle_bluey.c .text
+
 update_bluey = 0x8005D0D0; // type:func
 
 // vehicle_smokey.c .text
+
 update_smokey = 0x8005D820; // type:func
 spawn_boss_hazard = 0x8005E204; // type:func
 
 // vehicle_bubbler.c .text
+
 update_bubbler = 0x8005E4C0; // type:func
 
 // vehicle_wizpig.c .text
+
 update_wizpig = 0x8005EA90; // type:func
 
 // vehicle_rocket .c .text
+
 update_rocket = 0x8005F310; // type:func
 
 // object_models.c .text
+
 allocate_object_model_pools = 0x8005F850; // type:func
 object_model_init = 0x8005F99C; // type:func
 model_instance_init = 0x8005FCD0; // type:func
@@ -787,9 +807,11 @@ model_anim_init = 0x80061A00; // type:func
 obj_clamp_animation = 0x80061C0C; // type:func
 
 // obj_animate.c .text
+
 obj_animate = 0x80061D30; // type:func
 
 // csplayer.c .text
+
 alCSPNew = 0x80062290; // type:func
 __CSPVoiceHandler = 0x80062408; // type:func
 __CSPPostNextSeqEvent = 0x800629CC; // type:func
@@ -800,17 +822,21 @@ __CSPRepostEvent = 0x80063984; // type:func
 __setUsptFromTempo = 0x80063A34; // type:func
 
 // unknown_064690.c .text
+
 alSeqpSendCtrl5F = 0x80063A90; // type:func
 
 // seqchannel.c .text
+
 alSeqChOff = 0x80063AF0; // type:func
 alSeqChOn = 0x80063B44; // type:func
 
 // alCSPSetFadeIn.c .text
+
 alCSPSetFadeIn = 0x80063BA0; // type:func
 alCSPGetFadeIn = 0x80063C00; // type:func
 
 // reverb.c .text
+
 alFxPull = 0x80063C30; // type:func
 alFxParam = 0x80063F94; // type:func
 alFxParamHdl = 0x80063FAC; // type:func
@@ -823,6 +849,7 @@ alFxReverbSet = 0x8006492C; // type:func
 _alFxEnabled = 0x8006493C; // type:func
 
 // alFxNew.c .text
+
 init_lpfilter = 0x80064950; // type:func
 alFxNew = 0x80064A08; // type:func
 alEnvmixerNew = 0x80064E54; // type:func
@@ -833,6 +860,7 @@ alMainBusNew = 0x80065084; // type:func
 alSaveNew = 0x800650E4; // type:func
 
 // synthesizer.c .text
+
 alSynNew = 0x80065130; // type:func
 alAudioFrame = 0x80065494; // type:func
 __allocParam = 0x80065668; // type:func
@@ -844,28 +872,34 @@ _timeToSamples = 0x800657C4; // type:func
 __nextSampleTime = 0x800657EC; // type:func
 
 // alSynAllocFX.c .text
+
 alSynAllocFX = 0x80065860; // type:func
 
 // alAuxBusPull.c .text
+
 alAuxBusPull = 0x80065900; // type:func
 alAuxBusParam = 0x800659D4; // type:func
 alSynMoveAuxBus = 0x80065A80; // type:func
 
 // alSynSetPan.c .text
+
 alSynSetPan = 0x80065B20; // type:func
 
 // alSynStartVoiceParams.c .text
+
 set_stereo_pan_mode = 0x80065BD0; // type:func
 get_stereo_pan_mode = 0x80065BDC; // type:func
 modify_panning = 0x80065BEC; // type:func
 alSynStartVoiceParams = 0x80065C38; // type:func
 
 // main.c .text
+
 mainproc = 0x80065D40; // type:func
 thread1_main = 0x80065D98; // type:func
 thread3_verify_stack = 0x80065E30; // type:func
 
 // camera.c .text
+
 cam_init = 0x80065EA0; // type:func
 cam_set_zoom = 0x80066060; // type:func
 enable_pal_viewport_height_adjust = 0x80066098; // type:func
@@ -927,6 +961,7 @@ debug_print_fixed_matrix_values = 0x80069F64; // type:func
 debug_print_float_matrix_values = 0x8006A03C; // type:func
 
 // controller.c .text
+
 si_mesg = 0x8006A100; // type:func
 input_init = 0x8006A10C; // type:func
 input_update = 0x8006A1C4; // type:func
@@ -943,6 +978,7 @@ input_clamp_stick_mag = 0x8006A624; // type:func
 drm_disable_input = 0x8006A6A0; // type:func
 
 // game.c .text
+
 level_global_init = 0x8006A6B0; // type:func
 leveltable_header_b0 = 0x8006ABB4; // type:func
 search_level_properties_forwards = 0x8006AC00; // type:func
@@ -975,6 +1011,7 @@ level_properties_get = 0x8006C2F0; // type:func
 level_get_start_flag = 0x8006C300; // type:func
 
 // thread3_main.c .text
+
 thread3_main = 0x8006C330; // type:func
 init_game = 0x8006C3E0; // type:func
 main_game_loop = 0x8006C60C; // type:func
@@ -1036,6 +1073,7 @@ is_controller_missing = 0x8006F4C8; // type:func
 drm_validate_imem = 0x8006F4EC; // type:func
 
 // math_util.c .text
+
 interrupts_disable = 0x8006F510; // type:func
 interrupts_enable = 0x8006F53C; // type:func
 set_gIntDisFlag = 0x8006F564; // type:func
@@ -1084,6 +1122,7 @@ set_breakpoint = 0x80070AD8; // type:func
 dmacopy_doubleword = 0x80070B04; // type:func
 
 // memory.c .text
+
 mempool_init_main = 0x80070B30; // type:func
 mempool_new_sub = 0x80070B78; // type:func
 mempool_init = 0x80070BE4; // type:func
@@ -1115,12 +1154,14 @@ mmSlotPrint = 0x80071C74; // type:func
 mempool_print_stub = 0x80071CE8; // type:func
 
 // osMotor.c .text
+
 osMotorStop = 0x80071D30; // type:func
 osMotorStart = 0x80071E58; // type:func
 _MakeMotorData = 0x80071F80; // type:func
 osMotorInit = 0x800720DC; // type:func
 
 // save_data.c .text
+
 input_get_id = 0x80072250; // type:func
 rumble_init = 0x80072298; // type:func
 rumble_exists = 0x800722E8; // type:func
@@ -1179,6 +1220,7 @@ string_to_font_codes = 0x80076A38; // type:func
 get_file_type = 0x80076AF4; // type:func
 
 // asset_loading.c .text
+
 pi_init = 0x80076BA0; // type:func
 asset_table_load = 0x80076C58; // type:func
 asset_table_load_zipped = 0x80076CF0; // type:func
@@ -1189,10 +1231,12 @@ asset_table_size = 0x80076F30; // type:func
 dmacopy = 0x80076F78; // type:func
 
 // borders.c .text
+
 divider_draw = 0x80077050; // type:func
 divider_clear_coverage = 0x80077268; // type:func
 
 // rcp.c .text
+
 gfxtask_run_xbus = 0x80077450; // type:func
 gfxtask_run_xbus_2 = 0x800775B0; // type:func
 gfxtask_run_fifo = 0x80077734; // type:func
@@ -1215,6 +1259,7 @@ texrect_draw = 0x80078AB8; // type:func
 texrect_draw_scaled = 0x80078D00; // type:func
 
 // sched.c .text
+
 osCreateScheduler = 0x80079350; // type:func
 osScAddClient = 0x80079480; // type:func
 osScRemoveClient = 0x800794E4; // type:func
@@ -1235,10 +1280,12 @@ __scExec = 0x80079FA8; // type:func
 __scYield = 0x8007A080; // type:func
 
 // set_rsp_segment.c .text
+
 __scChooseTasks = 0x8007A0D4; // type:func
 rsp_segment = 0x8007A2D0; // type:func
 
 // video.c .text
+
 video_init = 0x8007A310; // type:func
 fb_mode_set = 0x8007A4C0; // type:func
 fb_mode = 0x8007A4CC; // type:func
@@ -1254,6 +1301,7 @@ fb_swap = 0x8007AB9C; // type:func
 fb_memcpy = 0x8007ABFC; // type:func
 
 // textures_sprites.c .text
+
 tex_init_textures = 0x8007AC70; // type:func
 tex_disable_modes = 0x8007AE0C; // type:func
 tex_enable_modes = 0x8007AE28; // type:func
@@ -1293,10 +1341,12 @@ update_pulsating_light_data = 0x8007F460; // type:func
 gfx_init_basic_xlu = 0x8007F594; // type:func
 
 // screen_asset.c .text
+
 screenimage_load = 0x8007F640; // type:func
 screenimage_draw = 0x8007F714; // type:func
 
 // menu.c .text
+
 load_menu_text = 0x8007F900; // type:func
 menu_button_free = 0x8007FF88; // type:func
 menu_button_alloc = 0x8007FFEC; // type:func
@@ -1525,6 +1575,7 @@ is_tt_unlocked = 0x8009ECB8; // type:func
 is_drumstick_unlocked = 0x8009ECD0; // type:func
 
 // game_ui.c .text
+
 hud_init = 0x8009ECF0; // type:func
 hud_init_element = 0x8009F034; // type:func
 hud_free = 0x800A003C; // type:func
@@ -1581,6 +1632,7 @@ hud_reset_race_start = 0x800AB1C8; // type:func
 hud_visibility = 0x800AB1D4; // type:func
 
 // weather.c .text
+
 weather_init = 0x800AB1F0; // type:func
 weather_clip_planes = 0x800AB308; // type:func
 weather_free = 0x800AB35C; // type:func
@@ -1611,6 +1663,7 @@ rain_sound = 0x800ADBC8; // type:func
 rain_render = 0x800ADCBC; // type:func
 
 // particles.c .text
+
 reset_particles = 0x800AE270; // type:func
 reset_particles_with_assets = 0x800AE2A0; // type:func
 particle_free_dummy = 0x800AE2D8; // type:func
@@ -1664,6 +1717,7 @@ increase_emitter_opacity = 0x800B4668; // type:func
 decrease_emitter_opacity = 0x800B46BC; // type:func
 
 // unused_string.c .text
+
 strcpy = 0x800B4710; // type:func
 strcat = 0x800B4744; // type:func
 strcasecmp = 0x800B4794; // type:func
@@ -1671,6 +1725,7 @@ strncasecmp = 0x800B4848; // type:func
 memset = 0x800B490C; // type:func
 
 // printf.c .text
+
 _itoa = 0x800B4940; // type:func
 sprintfSetSpacingCodes = 0x800B4A08; // type:func
 sprintf = 0x800B4A14; // type:func
@@ -1691,10 +1746,12 @@ debug_text_origin = 0x800B6EE0; // type:func
 debug_text_newline = 0x800B6F04; // type:func
 
 // audio_assert.c .text
-func_800B6F30 = 0x800B6F30; // type:func
+
+do_nothing_func_800B6F30 = 0x800B6F30; // type:func
 __assert = 0x800B6F40; // type:func
 
 // thread0_epc.c .text
+
 thread0_create = 0x800B6F50; // type:func
 thread0_Main = 0x800B6FC4; // type:func
 enable_interupts_on_main = 0x800B70D0; // type:func
@@ -1707,9 +1764,11 @@ mode_lockup = 0x800B77D4; // type:func
 render_epc_lock_up_display = 0x800B7810; // type:func
 
 // stack_pointer.c .text
+
 stack_pointer = 0x800B7D10; // type:func
 
 // waves.c .text
+
 waves_free = 0x800B7D20; // type:func
 waves_alloc = 0x800B7EB4; // type:func
 waves_init_header = 0x800B8134; // type:func
@@ -1742,6 +1801,7 @@ wavegen_update = 0x800BFE98; // type:func
 obj_loop_wavepower = 0x800BFFDC; // type:func
 
 // fade_transition.c .text
+
 enable_new_screen_transitions = 0x800C0170; // type:func
 disable_new_screen_transitions = 0x800C0180; // type:func
 check_fadeout_transition = 0x800C018C; // type:func
@@ -1766,6 +1826,7 @@ transition_update_blank = 0x800C27A0; // type:func
 transition_render_blank = 0x800C28E8; // type:func
 
 // game_text.c .text
+
 init_dialogue_text = 0x800C29F0; // type:func
 free_message_box = 0x800C2AB4; // type:func
 set_subtitles = 0x800C2AF4; // type:func
@@ -1784,6 +1845,7 @@ dialogue_challenge_loop = 0x800C3564; // type:func
 parse_text_commands = 0x800C38B4; // type:func
 
 // font.c .text
+
 load_fonts = 0x800C3C00; // type:func
 set_kerning = 0x800C4164; // type:func
 load_font = 0x800C4170; // type:func
@@ -1823,9 +1885,11 @@ render_dialogue_box = 0x800C5B58; // type:func
 parse_string_with_number = 0x800C5F60; // type:func
 
 // osCreatePiManager.c .text
+
 osCreatePiManager = 0x800C6000; // type:func
 
 // gzip.c .text
+
 gzip_init = 0x800C6170; // type:func
 byteswap32 = 0x800C61AC; // type:func
 gzip_size_uncompressed = 0x800C61DC; // type:func
@@ -1833,6 +1897,7 @@ gzip_inflate = 0x800C6218; // type:func
 gzip_huft_build = 0x800C6274; // type:func
 
 // asm/gzip.s .text
+
 gzip_inflate_block = 0x800C68C0; // type:func
 gzip_inflate_dynamic = 0x800C69C4; // type:func
 gzip_inflate_fixed = 0x800C6DDC; // type:func
@@ -1840,9 +1905,11 @@ gzip_inflate_stored = 0x800C6F34; // type:func
 gzip_inflate_codes = 0x800C7040; // type:func
 
 // __osLeoInterrupt.c .text
+
 __osLeoInterrupt = 0x800C7340; // type:func
 
 // thread30_bgload.c .text
+
 bgload_init = 0x800C7350; // type:func
 bgload_kill = 0x800C73BC; // type:func
 bgload_active = 0x800C73E0; // type:func
@@ -1852,14 +1919,18 @@ bgload_start = 0x800C7458; // type:func
 thread30_bgload = 0x800C74A0; // type:func
 
 // alHeapInit.c .text
+
 alHeapInit = 0x800C7560; // type:func
 
 // alBnkfNew.c .text
+
+do_nothing_func_800C75A0 = 0x800C75A0; // type:func
 _bnkfPatchBank = 0x800C75B0; // type:func
 alBnkfNew = 0x800C76A4; // type:func
 alSeqFileNew = 0x800C77A8; // type:func
 
 // alHeapDBAlloc.c .text
+
 alHeapDBAlloc = 0x800C77F0; // type:func
 alCSPSetVol = 0x800C7850; // type:func
 alCSPGetTempo = 0x800C7890; // type:func
@@ -1920,9 +1991,11 @@ sqrtf = 0x800C9AD0; // type:func
 alSynSetPriority = 0x800C9AE0; // type:func
 
 // __NOPS_NEEDED
+
 __NOPS_NEEDED = 0x800C9AF0; // type:func
 
 // llcvt.c .text
+
 __d_to_ll = 0x800C9B30; // type:func
 __f_to_ll = 0x800C9B4C; // type:func
 __d_to_ull = 0x800C9B68; // type:func
@@ -1933,10 +2006,12 @@ __ull_to_d = 0x800C9CD4; // type:func
 __ull_to_f = 0x800C9D08; // type:func
 
 // rmonPrintf.c .text
+
 rmon_printf_discard = 0x800C9D40; // type:func
 rmonPrintf = 0x800C9D54; // type:func
 
 // bcopy
+
 bcopy = 0x800C9DA0; // type:func
 alFilterNew = 0x800CA0B0; // type:func
 alEnvmixerPull = 0x800CA0D0; // type:func
@@ -1986,6 +2061,7 @@ __osPackRamReadData = 0x800CDEE4; // type:func
 bcmp = 0x800CE050; // type:func
 
 // libc/string.c .text
+
 memcpy = 0x800CE170; // type:func
 strlen = 0x800CE19C; // type:func
 strchr = 0x800CE1C4; // type:func
@@ -2012,11 +2088,13 @@ osPfsReadWriteFile = 0x800CEFDC; // type:func
 osPfsFreeBlocks = 0x800CF3E0; // type:func
 
 // osPfsChecker.c .text
+
 osPfsChecker = 0x800CF530; // type:func
 corrupted_init = 0x800CFBF4; // type:func
 corrupted = 0x800CFDA8; // type:func
 
 // osPfsReFormat
+
 osPfsReFormat = 0x800CFF90; // type:func
 osPfsNumFiles = 0x800D0390; // type:func
 bzero = 0x800D04E0; // type:func
@@ -2036,6 +2114,7 @@ osCreateViManager = 0x800D1990; // type:func
 viMgrMain = 0x800D1B08; // type:func
 
 // osViSetMode
+
 osViSetMode = 0x800D1CA0; // type:func
 osViBlack = 0x800D1D10; // type:func
 osViSetEvent = 0x800D1D80; // type:func
@@ -2074,6 +2153,7 @@ __osCleanupThread = 0x800D35A0; // type:func
 __osProbeTLB = 0x800D35B0; // type:func
 
 // __osAiDeviceBusy
+
 __osAiDeviceBusy = 0x800D3670; // type:func
 osJamMesg = 0x800D36A0; // type:func
 osPiGetCmdQueue = 0x800D37F0; // type:func
@@ -2092,27 +2172,33 @@ osPiRawReadIo = 0x800D4790; // type:func
 __osSetHWIntrRoutine = 0x800D47F0; // type:func
 
 // guMtxUtil
+
 guMtxF2L = 0x800D4840; // type:func
 guMtxIdentF = 0x800D4940; // type:func
 guMtxIdent = 0x800D49C8; // type:func
 guMtxL2F = 0x800D49F8; // type:func
 
 // cosf
+
 cosf = 0x800D4AB0; // type:func
 
 // sinf
+
 sinf = 0x800D4C20; // type:func
 
 // osSetTimer
+
 osSetTimer = 0x800D4DE0; // type:func
 
 // osTimer
+
 __osTimerServicesInit = 0x800D4EC0; // type:func
 __osTimerInterrupt = 0x800D4F4C; // type:func
 __osSetTimerIntr = 0x800D50C4; // type:func
 __osInsertTimer = 0x800D5138; // type:func
 
 // si
+
 __osSiDeviceBusy = 0x800D52C0; // type:func
 __osSumcalc = 0x800D52F0; // type:func
 __osIdCheckSum = 0x800D534C; // type:func
@@ -2124,6 +2210,7 @@ __osPfsRWInode = 0x800D5CBC; // type:func
 __osPfsSelectBank = 0x800D5FDC; // type:func
 
 // dp
+
 __osDpDeviceBusy = 0x800D6050; // type:func
 __osViGetCurrentContext = 0x800D6080; // type:func
 __osViSwapContext = 0x800D6090; // type:func
@@ -2141,10 +2228,12 @@ _Ldtob = 0x800D6F10; // type:func
 __osSetCompare = 0x800D7460; // type:func
 
 // ldiv
+
 lldiv = 0x800D7470; // type:func
 ldiv = 0x800D7570; // type:func
 
 // ucode_text us v77
+
 aspMainTextStart = 0x800D7600; // size:0xEC0 name_end:aspMainTextEnd
 rspbootTextStart = 0x800D84C0; // size:0xD0 name_end:rspbootTextEnd
 rspF3DDKRDramStart = 0x800D8590; // size:0x1200 name_end:rspF3DDKRDramEnd
@@ -2153,6 +2242,7 @@ rspF3DDKRXbusStart = 0x800DA970; // size:0x1200 name_end:rspF3DDKRXbusEnd
 rspUnknown2Start = 0x800DBB70; // size:0xAC0 name_end:rspUnknown2End
 
 // audio.c .data
+
 gMusicPlayer = 0x800DC630;
 gJinglePlayer = 0x800DC634;
 gMusicBaseVolume = 0x800DC638;
@@ -2166,12 +2256,13 @@ gMusicSliderVolume = 0x800DC654;
 gDelayedSoundsCount = 0x800DC658;
 gMusicNextSeqID = 0x800DC65C;
 gJingleNextSeqID = 0x800DC660;
-D_800DC664 = 0x800DC664;
-D_800DC668 = 0x800DC668;
+unused_800DC664 = 0x800DC664;
+unused_800DC668 = 0x800DC668;
 gGlobalMusicVolume = 0x800DC66C;
 gBlockVoiceLimitChange = 0x800DC670;
 
 // audiomgr.c .data
+
 audFrameCt = 0x800DC680;
 nextDMA = 0x800DC684;
 curAcmdList = 0x800DC688;
@@ -2180,6 +2271,7 @@ gRaceCheckFinishChecksum = 0x800DC690;
 gRaceCheckFinishFuncLength = 0x800DC694;
 
 // audiosfx.c .data
+
 gLastAudioBuffer = 0x800DC698;
 gLastAudioBufferSize = 0x800DC69C;
 gAudioFirstTime = 0x800DC6A0;
@@ -2189,14 +2281,17 @@ gSoundGlobalVolume = 0x800DC6C0;
 gNumActiveSounds = 0x800DC6C4;
 
 // audio_vehicle.c .data
+
 gVehicleSounds = 0x800DC6D0;
 gBackgroundSoundSwapTimer = 0x800DC6D4;
 resetAmbient = 0x800DC6D8;
 
 // audio_spatial.c .data
+
 gNumAudioPoints = 0x800DC6E0;
 
 // objects.c .data
+
 gTajChallengeTransition = 0x800DC6F0;
 gBalloonCutsceneTransition = 0x800DC6F8;
 gObjectHistoryIndex = 0x800DC700;
@@ -2223,10 +2318,8 @@ gBoostTris = 0x800DC754;
 gShieldEffectObject = 0x800DC75C;
 gBoostObjOverrideID = 0x800DC760;
 gMagnetEffectObject = 0x800DC764;
-gBoostConeRingOffsets = 0x800DC768;
-D_800DC76C = 0x800DC76C;
-gRacerObjectTable = 0x800DC7A8;
-D_800DC7B8 = 0x800DC7B8; // type:s16 size:0x66
+gBoostConeRingOffsets = 0x800DC768; // size:0x40
+gRacerObjectTable = 0x800DC7A8; // size:0x78
 gBossVehicles = 0x800DC820; // size:0x14
 unused_800DC834 = 0x800DC834;
 gDemoCharacterIDs = 0x800DC840;
@@ -2236,19 +2329,21 @@ gRaceEndFade = 0x800DC858;
 gRaceEndTransition = 0x800DC860;
 
 // tracks.c .data
-D_800DC870 = 0x800DC870;
+
+unused_800DC870 = 0x800DC870;
 gFullFadeToBlack = 0x800DC874;
 gCircleFadeToBlack = 0x800DC87C;
 gGroundShadeTable = 0x800DC884;
 gFrustumPlanePoints = 0x800DC8AC;
 gCurrentLevelModel = 0x800DC918;
 gCurrentLevelHeader2 = 0x800DC91C;
-D_800DC920 = 0x800DC920;
+unused_800DC920 = 0x800DC920;
 gVoidData = 0x800DC924;
-D_800DC928 = 0x800DC928;
+unused_800DC928 = 0x800DC928;
 gFlashySkyTriangles = 0x800DC92C;
 
 // lights.c .data
+
 gActiveLights = 0x800DC950;
 gActiveLightAttrs = 0x800DC954;
 gMaxLights = 0x800DC958;
@@ -2258,6 +2353,7 @@ gLightDirs = 0x800DC964;
 gShadeBufferCount = 0x800DC968;
 
 // object_functions.c .data
+
 gTajTransformTransitionEnd = 0x800DC970;
 gTajTransition = 0x800DC978;
 gCharacterFlagVertices = 0x800DC980;
@@ -2276,6 +2372,7 @@ gButterflyTriangles = 0x800DCAA8;
 gButterflyVertexPositions = 0x800DCB28;
 
 // racer.c .data
+
 gObjLoopGoldenBalloonLength = 0x800DCB50;
 gAntiPiracyHeadroll = 0x800DCB54;
 unused_800DCB58 = 0x800DCB58;
@@ -2297,31 +2394,40 @@ gObjLoopGoldenBalloonChecksum = 0x800DCDD0;
 gDoorFadeTransition = 0x800DCDD4;
 
 // vehicle_tricky.c .data
+
 gTrickyVoiceTable = 0x800DCDE0;
 
 // vehicle_bluey.c .data
+
 gBlueyVoiceTable = 0x800DCE00;
 
 // vehicle_smokey.c .data
+
 gSmokeyVoiceTable = 0x800DCE20;
 
 // vehicle_bubbler.c .data
+
 gBubblerVoiceTable = 0x800DCE40;
 
 // vehicle_wizpig.c .data
+
 gWizpigVoiceTable = 0x800DCE60;
 
 // vehicle_rocket.c .data
+
 gRocketVoiceTable = 0x800DCE80;
 
 // object_models.c .data
+
 gRenderSceneChecksum = 0x800DCEA0;
 gRenderSceneFuncLength = 0x800DCEA4;
 
 // al/reverb.c .data
+
 alFXEnabled = 0x800DCEB0;
 
 // al/alSynStartVoiceParams .data
+
 gFxParamsSmallRoom = 0x800DCEC0;
 gFxParamsBigRoom = 0x800DCF28;
 gFxParamsEcho = 0x800DCFB0;
@@ -2331,21 +2437,24 @@ gFxParamsNone = 0x800DD028;
 gStereoPanMode = 0x800DD050;
 
 // camera.c .data
+
 gAntiPiracyViewport = 0x800DD060;
-gScreenViewports = 0x800DD064;
+gScreenViewports = 0x800DD064; // size:0xD0
 gViewportWithBG = 0x800DD134;
 gVehiclePartVertex = 0x800DD138;
 gViewportStack = 0x800DD148;
 gPerspectiveCameraTransform = 0x800DD288;
 gPerspectiveModelTransform = 0x800DD2A0;
-gOrthoMatrixF = 0x800DD2B8;
+gOrthoMatrixF = 0x800DD2B8; // size:0x40
 gCameraZoomLevels = 0x800DD2F8;
 
 // controller.c .data
+
 sNoControllerPluggedIn = 0x800DD300;
 gButtonMask = 0x800DD304;
 
 // game.c .data
+
 gTempLevelNames = 0x800DD310;
 gCurrentDefaultVehicle = 0x800DD314;
 gTwoPlayerAdvRace = 0x800DD318;
@@ -2357,35 +2466,37 @@ gLevelPropertiesPopped = 0x800DD32C;
 gLevelStartFlag = 0x800DD330;
 
 // thread3_main.c .data
+
 sDebugRomBuildInfo = 0x800DD340; // size:0xC
 gBuildString = 0x800DD34C; // type:asciz size:0x28
 sAntiPiracyTriggered = 0x800DD374; // type:s8
-D_800DD378 = 0x800DD378;
+unused_800DD378 = 0x800DD378;
 gSaveDataFlags = 0x800DD37C;
 gScreenStatus = 0x800DD380;
 sControllerStatus = 0x800DD384;
-D_800DD388 = 0x800DD388;
+unused_800DD388 = 0x800DD388;
 gSkipGfxTask = 0x800DD38C;
 gDrumstickSceneLoadTimer = 0x800DD390;
 gLevelLoadTimer = 0x800DD394;
 gPauseLockTimer = 0x800DD398;
 gFutureFunLandLevelTarget = 0x800DD39C;
 gDmemInvalid = 0x800DD3A0;
-D_800DD3A4 = 0x800DD3A4;
+unused_800DD3A4 = 0x800DD3A4;
 gNumF3dCmdsPerPlayer = 0x800DD3B0; // size:0x10
 gNumHudVertsPerPlayer = 0x800DD3C0; // size:0x10
 gNumHudMatPerPlayer = 0x800DD3D0; // size:0x10
 gNumHudTrisPerPlayer = 0x800DD3E0; // size:0x10
 gDrawFrameTimer = 0x800DD3F0;
 gLevelUnloadTransition = 0x800DD3F4;
-D_800DD3FC = 0x800DD3FC;
-sLogicUpdateRate = 0x800DD404;
+unused_800DD3FC = 0x800DD3FC;
+sLogicUpdateRate = 0x800DD404; // size:0x4
 gDrumstickSceneTransition = 0x800DD408;
-D_800DD410 = 0x800DD410;
+sUnusedVehicleNames = 0x800DD410;
 gLevelFadeOutTransition = 0x800DD41C;
 gLevelFadeOutSlowTransition = 0x800DD424;
 
 // math_util_data .data
+
 gIntDisFlag = 0x800DD430;
 gCurrentRNGSeed = 0x800DD434;
 gPrevRNGSeed = 0x800DD438;
@@ -2393,12 +2504,14 @@ gSineTable = 0x800DD43C;
 gArcTanTable = 0x800DDC3E;
 
 // save_data.c .data
+
 gPakFileList = 0x800DE440;
 gN64FontCodes = 0x800DE444;
 sControllerPaksPresent = 0x800DE488;
 gRumbleKillTimer = 0x800DE48C;
 
 // rcp.c .data
+
 gGfxTaskMesgNums = 0x800DE490;
 sBGPrimColourR = 0x800DE4B0;
 sBGPrimColourG = 0x800DE4B4;
@@ -2422,6 +2535,7 @@ dTextureRectangleScaledOpa = 0x800DE6A8;
 dTextureRectangleScaledXlu = 0x800DE6E8;
 
 //sched.c .data
+
 gSchedDefaultMesg = 0x800DE730;
 gBootBlackoutMesg = 0x800DE738;
 gAudTaskTimer0 = 0x800DE740;
@@ -2431,16 +2545,18 @@ gAudTaskTimer3 = 0x800DE74C;
 gRetraceCounter32 = 0x800DE750;
 gCurRSPTaskCounter = 0x800DE754;
 gCurRDPTaskCounter = 0x800DE758;
-D_800DE75C = 0x800DE75C;
-gRetraceCounter64 = 0x800DE760;
+unused_800DE75C = 0x800DE75C;
+gRetraceCounter64 = 0x800DE760; // size:0x10
 
 // video.c .data
+
 gVideoDepthBuffer = 0x800DE770;
-D_800DE774 = 0x800DE774;
-D_800DE778 = 0x800DE778;
-gVideoModeResolutions = 0x800DE77C;
+unused_800DE774 = 0x800DE774;
+unused_800DE778 = 0x800DE778;
+gVideoModeResolutions = 0x800DE77C; // size:0x44
 
 // textures_sprites.c .data
+
 gTexColourTag = 0x800DE7C0;
 gSpriteOpaque = 0x800DE7C4;
 dRenderSettingsVtxAlpha = 0x800DE7C8;
@@ -2459,9 +2575,11 @@ dBasicRenderSettingsZBOn = 0x800DF3D8;
 dBasicRenderModes = 0x800DF410;
 
 // screen_asset.c .data
+
 gRdpSetModeScreenAsset = 0x800DF440;
 
 // menu.c .data
+
 gInAdvModeTrophyRace = 0x800DF450;
 gTrackSelectWoodFrameHeightScale = 0x800DF454;
 gResetTitleScale = 0x800DF458;
@@ -2499,7 +2617,7 @@ gTrackIdToLoad = 0x800DF4D4;
 unused_800DF4D8 = 0x800DF4D8;
 gNextTajChallengeMenu = 0x800DF4DC;
 gNeedToCloseDialogueBox = 0x800DF4E0;
-gDoneTalkingToNPC = 0x800DF4E4; // size:0x5
+gDoneTalkingToNPC = 0x800DF4E4; // size:0x8
 gDialogueOptionTangible = 0x800DF4EC;
 unused_800DF4F0 = 0x800DF4F0;
 sMenuImageProperties = 0x800DF510; // size:0x240
@@ -2529,7 +2647,7 @@ gTitleCinematicTextColours = 0x800DF9F8;
 unused_800DFA0C = 0x800DFA0C;
 gOptionMenuStrings = 0x800DFA10; // size:0x1C
 gOptionMenuTextures = 0x800DFA2C; // size:0xC
-gOptionMenuImageIndices = 0x800DFA38; // size:0x2
+gOptionMenuImageIndices = 0x800DFA38; // size:0x4
 gAudioMenuStrings = 0x800DFA3C; // size:0x80
 gMusicTestSongIndex = 0x800DFABC;
 gSfxVolumeSliderValue = 0x800DFAC0;
@@ -2624,7 +2742,7 @@ gTracksMenuArrowPositionsNTSC = 0x800E06C4;
 gTracksMenuArrowPositionsPAL = 0x800E06D4;
 gTwoPlayerRacerCountMenu = 0x800E06E4;
 gTracksMenuAdventureButton = 0x800E0700;
-gTracksMenuBgTextureIndices = 0x800E0710; // type:s16 size:0x1E
+gTracksMenuBgTextureIndices = 0x800E0710; // type:s16 size:0x20
 gTracksMenuBgTextures = 0x800E0730;
 gTTVoiceLines = 0x800E0758;
 gTrackSelectObjectIndices = 0x800E07C4;
@@ -2645,9 +2763,8 @@ gPlayerPauseOptionsTextColour = 0x800E09A0;
 sBadControllerPakMenuText = 0x800E09B0;
 sControllerPakFullMenuText = 0x800E09C4;
 sNoControllerPakMenuText = 0x800E09D8;
-sCorruptDataMenuText = 0x800E09EC;
-sInsertControllerPakMenuText = 0x800E0A04;
-D_800E0A10 = 0x800E0A10;
+sCorruptDataMenuText = 0x800E09EC; // size:0x18
+sInsertControllerPakMenuText = 0x800E0A04; // size:0x10
 sInsertRumblePakMenuText = 0x800E0A14;
 gRaceResultsObjectIndices = 0x800E0A24;
 gRaceResultsImageIndices = 0x800E0A40;
@@ -2698,7 +2815,7 @@ gTrophyRankingsObjectIndices = 0x800E1024;
 gTrophyRaceImageIndices = 0x800E1040;
 gTrophyRankingsTitle = 0x800E1048;
 gTrophyRankingsRacers = 0x800E1088;
-gTrophyRankingsRawIconPositions = 0x800E13A8; // type:s16 size:0x108
+gTrophyRankingsRawIconPositions = 0x800E13A8; // type:s16 size:0x114
 gTrophyRankingsIconPositions = 0x800E14BC;
 gDrawTexDinoDomainGhostBg = 0x800E153C; // size:0x58
 gDrawTexSherbetIslandGhostBg = 0x800E1594; // size:0x58
@@ -2745,11 +2862,12 @@ gGameStatusObjectIndices = 0x800E1E2C;
 gGameStatusImageIndices = 0x800E1E40;
 
 // game_ui.c .data
+
 unused_800E1E60 = 0x800E1E60;
 gHudElementBase = 0x800E1E64;
 gHudPresets2P = 0x800E25C4;
 gHudPresets4P = 0x800E2684;
-gHudAudioData = 0x800E2770;
+gHudAudioData = 0x800E2770; // size:0x20
 gShowCourseDirections = 0x800E2790;
 gHudInfoMode = 0x800E2794;
 gHudToggleSettings = 0x800E27A4;
@@ -2762,6 +2880,7 @@ sRecordVel = 0x800E2838;
 unused_800E283C = 0x800E283C;
 
 // weather.c .data
+
 gWeatherPresets = 0x800E2850;
 gSnowPhysics = 0x800E28D4;
 gSnowGfx = 0x800E28D8;
@@ -2780,17 +2899,10 @@ gLensPreset3 = 0x800E2A30;
 gLensFlare = 0x800E2A80;
 gLensFlareOff = 0x800E2A84;
 gLensFlareOverrideObjs = 0x800E2A88;
-gRainQuad = 0x800E2A8C;
-D_800E2A90 = 0x800E2A90;
-D_800E2A94 = 0x800E2A94;
-D_800E2A98 = 0x800E2A98;
-D_800E2A9C = 0x800E2A9C;
-D_800E2AA0 = 0x800E2AA0;
-D_800E2AA4 = 0x800E2AA4;
-D_800E2AA8 = 0x800E2AA8;
+gRainQuad = 0x800E2A8C; // size:0x20
 gRainVertices = 0x800E2AAC;
 gRainSplashSegments = 0x800E2B4C;
-gRainGfx = 0x800E2C2C;
+gRainGfx = 0x800E2C2C; // size:0x30
 gWeatherType = 0x800E2C5C;
 gLightningFrequency = 0x800E2C60;
 gLightningFrequencyStep = 0x800E2C64;
@@ -2809,6 +2921,7 @@ gWeatherSoundMask = 0x800E2C94;
 gThunderTransition = 0x800E2C98;
 
 // particles.c .data
+
 gNumTriangleParticles = 0x800E2CA0;
 gTriangleParticleBufferFull = 0x800E2CA4;
 gTriangleParticleBuffer = 0x800E2CA8;
@@ -2824,7 +2937,7 @@ gLineParticleBuffer = 0x800E2CCC;
 gNumPointParticles = 0x800E2CD0;
 gPointParticleBufferFull = 0x800E2CD4;
 gPointParticleBuffer = 0x800E2CD8;
-D_800E2CDC = 0x800E2CDC;
+gParticleSpawnGate = 0x800E2CDC;
 gParticleVertexBuffer = 0x800E2CE0;
 gParticleTriangleBuffer = 0x800E2CE4;
 gParticlesAssetTableCount = 0x800E2CE8;
@@ -2854,22 +2967,26 @@ gVehicleDustColours = 0x800E2EC4;
 gCurrentHovercraftParticleOpacity = 0x800E2EEC;
 
 // printf.c .data
+
 gSprintfSpacingCode = 0x800E2EF0;
 gDebugFontCoords = 0x800E2EF4;
 dDebugFontSettings = 0x800E2FB8;
 
 // thread0_epc.c .data
+
 sLockupStatus = 0x800E3020;
 sLockupPage = 0x800E3024;
 sLockupDelay = 0x800E3028;
 objStatusString = 0x800E302C; // size:0xC
 
 // waves.c .data
+
+unused_800E3038 = 0x800E3038;
 gWaveHeightTable = 0x800E3040;
 gWaveHeightIndices = 0x800E3044;
 gWaveUVTable = 0x800E3048;
-gWaveEdgeBlendTables = 0x800E304C;
-gWaveVertices = 0x800E3070;
+gWaveEdgeBlendTables = 0x800E304C; // size:0x24
+gWaveVertices = 0x800E3070; // size:0x10
 gWaveTriangles = 0x800E3080;
 gWaveFlatTriangles = 0x800E3090;
 gWaveTextureHeader = 0x800E30D0;
@@ -2893,6 +3010,7 @@ gWaveGenObjs = 0x800E3194;
 gWaveGeneratorObj = 0x800E3198;
 
 // fade_transition.c .data
+
 gTransitionsDisabled = 0x800E31A0;
 sLevelTransitionDelayTimer = 0x800E31A4;
 gTransitionInvert = 0x800E31A8;
@@ -2901,8 +3019,8 @@ sTransitionFadeTimer = 0x800E31B0;
 gTransitionEndTimer = 0x800E31B4;
 sTransitionFadeDuration = 0x800E31B8;
 gTransitionFadeIn = 0x800E31BC;
-sTransitionVtx = 0x800E31C0;
-sTransitionTris = 0x800E31C8;
+sTransitionVtx = 0x800E31C0; // size:0x8
+sTransitionTris = 0x800E31C8; // size:0x8
 sTransitionTaskNum = 0x800E31D0;
 dTransitionFadeSettings = 0x800E31D8;
 gTransitionBarnHorizontalCoords = 0x800E3230;
@@ -2924,6 +3042,7 @@ gTransitionWaveTris = 0x800E3554;
 dTransitionShapeSettings = 0x800E3648;
 
 // game_text.c .data
+
 gTextTableExists = 0x800E3670;
 gTextDisplayNumber = 0x800E3674;
 gTextboxDelay = 0x800E3678;
@@ -2931,6 +3050,7 @@ gDelayedTextID = 0x800E367C;
 gSubtitleSetting = 0x800E3680;
 
 // font.c .data
+
 dDialogueBoxBegin = 0x800E3690;
 dDialogueBoxDrawModes = 0x800E36C8;
 sDialogueBoxIsOpen = 0x800E36E8;
@@ -2939,44 +3059,55 @@ sDialogueBoxDimensions = 0x800E3710;
 __osPiDevMgr = 0x800E3740; // size:0x1C
 
 // gzip.c .data
+
+pad_800E375C = 0x800E375C;
 gHuftTable = 0x800E3760;
 gPackedHeader = 0x800E3764;
 gzip_inflate_input = 0x800E3768;
 gzip_inflate_output = 0x800E376C;
 
 // thread30_bgload.c .data
+
 gThread30NeedToLoadLevel = 0x800E3770;
 gThread30LevelIdToLoad = 0x800E3774;
 gThread30CutsceneIdToLoad = 0x800E3778;
 gThread30LoadDelay = 0x800E377C;
 
 // al/sl.c .data
+
 alGlobals = 0x800E3780;
 
 // osAiSetNextBuffer.c .data
+
 hdwrBugFlag = 0x800E3790;
 
 // al/env .data
 
 // STATIC VAR
+
 eqpower = 0x800E37A0; // size:0x100
 
 // osInitialize.c .data
-osClockRate = 0x800E38A0;
+
+osClockRate = 0x800E38A0; // size:0x8
 __osShutdown = 0x800E38A8;
 __OSGlobalIntMask = 0x800E38AC;
 gLeoFound = 0x800E38B0;
 
 // controller.c .data
+
 __osContinitialized = 0x800E38C0;
 
 // siacs.c .data
+
 __osSiAccessQueueEnabled = 0x800E38D0;
 
 // osViMgr .data
+
 __osViDevMgr = 0x800E38E0;
 
 // vitbl .data
+
 osViModeTable = 0x800E3900;
 osViModeNtscLpn1 = 0x800E4620;
 osViModePalLpn1 = 0x800E4670;
@@ -2987,12 +3118,14 @@ osViModeMpalLan1 = 0x800E47B0;
 __osPiAccessQueueEnabled = 0x800E4800;
 
 // osSpTaskYielded .data
-vi = 0x800E4810;
+
+vi = 0x800E4810; // size:0x60
 __osViCurr = 0x800E4870;
 __osViNext = 0x800E4874;
 osViClock = 0x800E4878;
 
 // __osViSwapContext .data
+
 __osThreadTail = 0x800E4880;
 __osRunQueue = 0x800E4888;
 __osActiveQueue = 0x800E488C;
@@ -3001,22 +3134,27 @@ __osFaultedThread = 0x800E4894;
 __osHwIntTable = 0x800E48A0;
 
 // xprintf.c
+
 _spaces = 0x800E48C0; // type:asciz
 _zeroes = 0x800E48E4; // type:asciz
 
 // osTimer.c .data
+
 __osTimerList = 0x800E4910;
 
 // xlitob .data
+
 ldigs = 0x800E4920; // type:asciz
 udigs = 0x800E4934; // type:asciz
 
 // audio.c .rodata
+
 sAudioErrorString_01 = 0x800E4950; // defined:true type:asciz
 sAudioErrorString_02 = 0x800E4980; // defined:true type:asciz
 sAudioErrorString_03 = 0x800E49BC; // defined:true type:asciz
 
 // audiomgr .rodata
+
 D_800E49F0 = 0x800E49F0;
 D_800E4A58 = 0x800E4A58;
 D_800E4A74 = 0x800E4A74;
@@ -3030,9 +3168,11 @@ D_800E4B5C = 0x800E4B5C;
 D_800E4B80 = 0x800E4B80;
 
 // audiosfx .rodata
+
 jpt_800E4BB0 = 0x800E4BB0;
 
 // audio_vehicle .rodata
+
 D_800E4BF0 = 0x800E4BF0; // type:f32
 D_800E4BF8 = 0x800E4BF8; // type:f64
 D_800E4C00 = 0x800E4C00; // type:f32
@@ -3061,6 +3201,7 @@ D_800E4CF0 = 0x800E4CF0; // type:f32
 D_800E4CF4 = 0x800E4CF4; // type:f32
 
 // audio_spatial .rodata
+
 D_800E4D00 = 0x800E4D00;
 D_800E4D18 = 0x800E4D18;
 D_800E4D58 = 0x800E4D58;
@@ -3078,9 +3219,11 @@ D_800E4F14 = 0x800E4F14;
 // D_800E4F20 = 0x800E4F20; // type:f64
 
 // al/seqplayer .rodata
+
 D_800E4F30 = 0x800E4F30; // type:asciz size:0x24
 
 // objects .rodata
+
 sObjectOutofMemString = 0x800E4F60; // defined:true
 sDoorNumberErrorString = 0x800E4F7C; // defined:true
 sObjectScopeErrorString = 0x800E4F98; // defined:true
@@ -3134,6 +3277,7 @@ D_800E5678 = 0x800E5678; // type:f32
 D_800E5680 = 0x800E5680; // type:f64
 
 // tracks .rodata
+
 gTrackClippingErrorString = 0x800E5DF8;
 gTrackHeightOverflowString = 0x800E5E18;
 D_800E5E38 = 0x800E5E38;
@@ -3151,6 +3295,7 @@ D_800E5E98 = 0x800E5E98; // type:f64
 // D_800E5EB8 = 0x800E5EB8; // type:f64
 
 // D_800E5F40 = 0x800E5F40;
+
 D_800E5F48 = 0x800E5F48;
 D_800E5F4C = 0x800E5F4C;
 D_800E5F50 = 0x800E5F50;
@@ -3160,6 +3305,7 @@ D_800E5F58 = 0x800E5F58;
 // collision .rodata
 
 // D_800E5F5C = 0x800E5F5C;
+
 D_800E5F60 = 0x800E5F60; // type:f32
 D_800E5F64 = 0x800E5F64; // type:f32
 D_800E5F68 = 0x800E5F68; // type:f32
@@ -3173,6 +3319,7 @@ D_800E5F70 = 0x800E5F70; // type:f32
 //object_functions .rodata
 
 // 800e5fa0
+
 D_800E6020 = 0x800E6020; // type:f64
 D_800E6048 = 0x800E6048;
 D_800E6140 = 0x800E6140; // type:f64
@@ -3186,6 +3333,7 @@ D_800E6244 = 0x800E6244;
 D_800E6248 = 0x800E6248;
 
 // racer.c
+
 gRacerDebugCoords = 0x800E6280;
 gChecksumOverflowString = 0x800E6290;
 gRacerBackString = 0x800E62A0;
@@ -3344,11 +3492,13 @@ D_800E6A04 = 0x800E6A04; // type:s32 size:0xC padding
 // 0x800E6AB0 // size:0x20
 
 // vehicle_rocket
+
 D_800E6B00 = 0x800E6B00; // type:f64
 D_800E6B08 = 0x800E6B08; // type:f64
 D_800E6B10 = 0x800E6B10; // type:f64
 
 // object_models
+
 D_800E6B20 = 0x800E6B20;
 D_800E6B4C = 0x800E6B4C;
 D_800E6B64 = 0x800E6B64;
@@ -3357,6 +3507,7 @@ D_800E6BC0 = 0x800E6BC0;
 D_800E6BE0 = 0x800E6BE0;
 
 // al/csplayer
+
 D_800E6C20 = 0x800E6C20;
 
 // al/reverb
@@ -3364,6 +3515,7 @@ D_800E6C20 = 0x800E6C20;
 // 0x800E6E70 // size:0x30
 
 // camera .rodata
+
 D_800E6F00 = 0x800E6F00;
 D_800E6F44 = 0x800E6F44;
 D_800E709C = 0x800E709C;
@@ -3381,6 +3533,7 @@ D_800E709C = 0x800E709C;
 // sDebugUsernameString = 0x800E7128; //type:asciz
 
 // thread3_main .rodata
+
 D_800E7134 = 0x800E7134; // type:asciz
 
 //sDebugCarString = 0x800E713C; //type:asciz
@@ -3408,6 +3561,7 @@ D_800E7134 = 0x800E7134; // type:asciz
 //D_800E7374 = 0x800E7374;
 
 // memory .rodata
+
 D_800E73A8 = 0x800E73A8;
 D_800E73D0 = 0x800E73D0;
 D_800E7400 = 0x800E7400;
@@ -3494,6 +3648,7 @@ D_800E762C = 0x800E762C; // type:asciz
 //D_800E77F0 = 0x800E77F0; // type:f64
 
 // sched .rodata
+
 D_800E7800 = 0x800E7800; // type:asciz "(Audio task)"
 D_800E7810 = 0x800E7810; // type:asciz "(Game task)"
 D_800E781C = 0x800E781C; // type:asciz "(DI task)\n"
@@ -3517,6 +3672,7 @@ D_800E7958 = 0x800E7958; // type:asciz "\tdata_size\t\t= %u\n"
 // video size: 0x1A0
 
 // textures_sprites .rodata
+
 D_800E7B30 = 0x800E7B30; // type:asciz
 D_800E7B60 = 0x800E7B60; // type:asciz
 D_800E7B88 = 0x800E7B88; // type:asciz
@@ -3570,12 +3726,14 @@ D_800E7C50 = 0x800E7C50; // type:asciz
 //D_800E84E8 = 0x800E84E8;
 
 //D_800E84F0 = 0x800E84F0;
+
 jpt_800E84F4 = 0x800E84F4;
 jpt_800E8508 = 0x800E8508;
 D_800E8520 = 0x800E8520;
 jpt_800E8574 = 0x800E8574;
 
 // game_ui .rodata
+
 D_800E8640 = 0x800E8640; // type:asciz defined:True
 D_800E8648 = 0x800E8648; // type:asciz defined:True
 D_800E8650 = 0x800E8650; // type:asciz defined:True
@@ -3617,6 +3775,7 @@ D_800E87E0 = 0x800E87E0; // type:f64
 // weather.c .rodata size:0x50
 
 // particles.c .rodata size:0x3C0
+
 D_800E8840 = 0x800E8840;
 D_800E887C = 0x800E887C;
 D_800E88BC = 0x800E88BC;
@@ -3637,6 +3796,7 @@ D_800E8B10 = 0x800E8B10;
 D_800E8B44 = 0x800E8B44;
 
 // printf.c .rodata size:0x270
+
 _itoa_lower_digits = 0x800E8C00; // type:asciz force_not_migration:true defined:true
 _itoa_upper_digits = 0x800E8C28; // type:asciz force_not_migration:true defined:true
 _vsprintf_emptystr = 0x800E8C50; // type:asciz force_not_migration:true defined:true
@@ -3648,10 +3808,12 @@ jpt_800E8D88 = 0x800E8D88;
 jpt_800E8E58 = 0x800E8E58;
 
 // thread0_epc.c .rodata size:0x2F0
+
 D_800E8E70 = 0x800E8E70; // type:asciz force_not_migration:true defined:true
 D_800E8EA0 = 0x800E8EA0; // type:asciz force_not_migration:true defined:true
 
 // waves.c .rodata size:0x170
+
 D_800E9160 = 0x800E9160;
 D_800E91AC = 0x800E91AC;
 D_800E91E4 = 0x800E91E4;
@@ -3661,6 +3823,7 @@ D_800E92A0 = 0x800E92A0;
 D_800E92A4 = 0x800E92A4;
 
 // gzip .rodata
+
 gzip_border = 0x800E93C0;
 gzip_cplens = 0x800E93D4;
 gzip_cplext = 0x800E9412;
@@ -3670,13 +3833,16 @@ gzip_mask_bits = 0x800E948C;
 D_800E94AE = 0x800E94AE;
 
 // osSetIntMask .rodata
+
 __osRcpImTable = 0x800E94D0;
 
 // exception .rodata
+
 __osIntOffTable = 0x800E9670;
 __osIntTable = 0x800E9690; // size:0x24
 
 // xprintf  .rodata
+
 length_str = 0x800E96C0; // type:asciz "hlL" defined:true
 flags_str = 0x800E96C4; // type:asciz " +-#0" defined:true
 flags_arr = 0x800E96CC; // type:u32 size:0x18 defined:true
@@ -3698,6 +3864,7 @@ _Ldtob_1e8 = 0x800E98B8; // type:f64
 __libm_qnan_f = 0x800E98C0; // type:f64
 
 // ucode_data
+
 aspMainDataStart = 0x800E98D0; // size:0x2D0 name_end:aspMainDataEnd
 rspF3DDKRDataDramStart = 0x800E9BA0; // size:0x800 name_end:rspF3DDKRDataDramEnd
 rspF3DDKRDataFifoStart = 0x800EA3A0; // size:0x800 name_end:rspF3DDKRDataFifoEnd
@@ -3705,6 +3872,7 @@ rspF3DDKRDataXbusStart = 0x800EABA0; // size:0x800 name_end:rspF3DDKRDataXbusEnd
 rspUnknown2DataStart = 0x800EB3A0; // size:0xBC0 name_end:rspUnknown2DataEnd
 
 // audio.c .bss
+
 gAudioHeapStack = 0x800EBF60; // size:0x29D88
 gALHeap = 0x80115CE8;
 gSequenceTable = 0x80115CF8;
@@ -3739,12 +3907,14 @@ gSpatialSoundMask = 0x80115F84;
 gRacerSoundMask = 0x80115F88;
 
 // audiomgr.c .bss
+
 gAudioSched = 0x80115F90;
 gAudioHeap = 0x80115F94;
-__am = 0x80115F98;
+__am = 0x80115F98; // size:0x288
 gAudioSchedClient = 0x80116220;
+gAudioThreadStack = 0x80116230;
 dmaState = 0x80119230;
-dmaBuffs = 0x80119240;
+dmaBuffs = 0x80119240; // size:0x3E8
 minFrameSize = 0x80119628;
 frameSize = 0x8011962C;
 maxFrameSize = 0x80119630;
@@ -3755,15 +3925,18 @@ audDMAMessageQ = 0x80119AF0;
 audDMAMessageBuf = 0x80119B08;
 
 // audiosfx .bss
+
 gSoundPlayer = 0x80119BD0;
 gSoundGroupVolume = 0x80119C28;
 
 // audio_vehicle .bss
+
 gBackgroundRacerSounds = 0x80119C30;
 gRacerSound = 0x80119C38;
 gSoundRacerObj = 0x80119C3C;
 
 // audio_spatial .bss
+
 gSpatialSoundTable = 0x80119C40;
 gAudioPoints = 0x80119C44;
 gSoundMaskHeap = 0x80119C48;
@@ -3771,15 +3944,16 @@ gLastFreePointIndex = 0x80119C4C;
 gFreeAudioPoints = 0x80119C50;
 gAudioLines = 0x80119C58; // size:0xA80
 gReverbLines = 0x8011A6D8; // size:0x540
-gJinglesOff = 0x8011AC18;
-D_8011AC1C = 0x8011AC1C;
+gJinglesOff = 0x8011AC18; // size:0x8
 
 // objects .bss
+
 gObjectHistory = 0x8011AC20; // size:0x100
 gIsMixedVehicleRace = 0x8011AD20;
 gCutsceneSignalIndex = 0x8011AD21;
 gCutsceneSignalCounts = 0x8011AD22; // size:0x2
-D_8011AD24 = 0x8011AD24; // size:0x2
+gSkipContactEntries = 0x8011AD24; // size:0x2
+gBossRaceID = 0x8011AD25;
 gInitChannel20Actors = 0x8011AD26;
 gObjectModelScaleY = 0x8011AD28;
 unused_8011AD2C = 0x8011AD2C;
@@ -3809,7 +3983,7 @@ gAssetsObjectHeadersTable = 0x8011AD64;
 gAssetsObjectHeadersTableLength = 0x8011AD68;
 gAssetsMiscSection = 0x8011AD6C;
 gAssetsMiscTable = 0x8011AD70;
-D_8011AD74 = 0x8011AD74;
+pad_8011AD74 = 0x8011AD74;
 gRecordedDisplayLists = 0x8011AD78;
 gAssetsMiscTableLength = 0x8011ADA0;
 gRecordedDisplayListCount = 0x8011ADA4;
@@ -3857,7 +4031,7 @@ gObjectCurrDisplayList = 0x8011AE8C;
 gObjectCurrMatrix = 0x8011AE90;
 gObjectCurrVertexList = 0x8011AE94;
 gObjectMapSpawnList = 0x8011AE98;
-gObjectMapSize = 0x8011AEA0;
+gObjectMapSize = 0x8011AEA0; // size:0x8
 gObjectMapID = 0x8011AEA8;
 gObjectMap = 0x8011AEB0;
 gAssetsLvlObjTranslationTable = 0x8011AEB8;
@@ -3885,17 +4059,14 @@ gRaceIntroSkipState = 0x8011AF00;
 gAINodes = 0x8011AF04;
 gAINodeTail = 0x8011AF08;
 gInitAINodes = 0x8011AF10;
-D_8011AF14 = 0x8011AF14;
-gElevationHeights = 0x8011AF18;
-D_8011AF2C = 0x8011AF2C;
+pad_8011AF14 = 0x8011AF14;
+gElevationHeights = 0x8011AF18; // size:0x18
 gWorldShading = 0x8011AF30;
-D_8011AF34 = 0x8011AF34;
+pad_8011AF34 = 0x8011AF34;
 unused_8011AF38 = 0x8011AF38;
 gActiveMidiFade = 0x8011AF60;
 gEnvmapTexCoords = 0x8011AF68;
-gEnvmapPos = 0x8011AFE8;
-D_8011AFEE = 0x8011AFEE;
-D_8011AFF0 = 0x8011AFF0;
+gEnvmapPos = 0x8011AFE8; // size:0xC
 gCollisionContacts = 0x8011AFF4;
 gBoostVertCount = 0x8011AFF8;
 gNumOfBoostVerts = 0x8011AFFC;
@@ -3907,11 +4078,10 @@ gBoostEffectObjects = 0x8011B020;
 gBoostVehicleIDs = 0x8011B048;
 gBoostTypes = 0x8011B058;
 gBoostEffectIdle = 0x8011B068;
-gRacerFXData = 0x8011B078;
-D_8011B07B = 0x8011B07B;
-D_8011B080 = 0x8011B080;
+gRacerFXData = 0x8011B078; // size:0x28
 
 // tracks .bss
+
 gTrackDL = 0x8011B0A0;
 gTrackMtxPtr = 0x8011B0A4;
 gTrackVtxPtr = 0x8011B0A8;
@@ -3920,13 +4090,13 @@ gSceneActiveCamera = 0x8011B0B0;
 gSceneCurrentPlayerID = 0x8011B0B4;
 gSkydomeSegment = 0x8011B0B8;
 gIsNearCurrBBox = 0x8011B0BC;
-D_8011B0C0 = 0x8011B0C0;
+unused_8011B0C0 = 0x8011B0C0;
 gDisableShadows = 0x8011B0C4;
 gShadowHeapFlip = 0x8011B0C8;
 gShadowIndex = 0x8011B0CC;
 gWaterEffectIndex = 0x8011B0D0;
 gSceneStartSegment = 0x8011B0D4;
-D_8011B0D8 = 0x8011B0D8;
+unused_8011B0D8 = 0x8011B0D8;
 gSceneRenderSkyDome = 0x8011B0DC;
 gDrawLevelSegments = 0x8011B0E0;
 gVoidColourR = 0x8011B0E1;
@@ -3942,16 +4112,16 @@ gAntiAliasing = 0x8011B0FC;
 gTTCamPlayerID = 0x8011B100;
 gTTCamID = 0x8011B104;
 gTTCamSmoothTimer = 0x8011B108;
-D_8011B10C = 0x8011B10C;
+unused_8011B10C = 0x8011B10C;
 gTrackTexAnimOffset = 0x8011B110;
 gTrackTexAnimFlags = 0x8011B114;
 gShadowPointCount = 0x8011B118;
-D_8011B11C = 0x8011B11C;
+unused_8011B11C = 0x8011B11C;
 gShadowPoints = 0x8011B120;
 gShadowEdgePointCounts = 0x8011B320; // size:0x10
 gShadowEdgePoints = 0x8011B330;
 gShadowPolyCount = 0x8011C230;
-D_8011C234 = 0x8011C234;
+unused_8011C234 = 0x8011C234;
 gShadowPolys = 0x8011C238;
 gShadowWaveTriangles = 0x8011C3B8;
 gShadowWavePlanes = 0x8011C8B8;
@@ -3983,10 +4153,10 @@ gPrevCameraY = 0x8011D318;
 gPrevCameraZ = 0x8011D31C;
 gShadowHeapTris = 0x8011D320;
 gCurrShadowTris = 0x8011D330;
-D_8011D334 = 0x8011D334;
+unused_8011D334 = 0x8011D334;
 gShadowHeapVerts = 0x8011D338;
 gCurrShadowVerts = 0x8011D348;
-D_8011D34C = 0x8011D34C;
+unused_8011D34C = 0x8011D34C;
 gShadowHeapData = 0x8011D350;
 gCurrShadowHeapData = 0x8011D360;
 gShadowTail = 0x8011D364;
@@ -4005,7 +4175,7 @@ gVoidPoints = 0x8011D478;
 gVoidEdgePointIndices = 0x8011D47C;
 gVoidVerts = 0x8011D480;
 gVoidCurrVerts = 0x8011D488;
-D_8011D48C = 0x8011D48C;
+unused_8011D48C = 0x8011D48C;
 gVoidTris = 0x8011D490;
 gVoidCurrTris = 0x8011D498;
 gVoidEdgeCount = 0x8011D49C;
@@ -4022,12 +4192,14 @@ gVoidPointLimit = 0x8011D4BA;
 gVoidPrimLimit = 0x8011D4BC;
 
 // lights .bss
+
 gLightDistance = 0x8011D4C0;
 gLightDiffX = 0x8011D4C4;
 gLightDiffY = 0x8011D4C8;
 gLightDiffZ = 0x8011D4CC;
 
 // object_functions .bss
+
 gNPCPosY = 0x8011D4D0;
 gTajSoundMask = 0x8011D4D4;
 gTTSoundMask = 0x8011D4D8;
@@ -4036,11 +4208,12 @@ gTajDialogueChoice = 0x8011D4E0;
 gTajSoundID = 0x8011D4E2;
 
 // racer .bss
+
 gCurrentCourseHeight = 0x8011D4F0;
 gCurrentRacerWaterPos = 0x8011D4F8;
 gRacerWaveType = 0x8011D504;
 gCameraObject = 0x8011D508;
-D_8011D50C = 0x8011D50C;
+pad_8011D50C = 0x8011D50C;
 gCurrentRacerTransform = 0x8011D510;
 gCurrentRacerInput = 0x8011D528;
 gCurrentButtonsPressed = 0x8011D52C;
@@ -4053,7 +4226,7 @@ gRaceOpeningTimer = 0x8011D544;
 gRacerCollisionOffsetX = 0x8011D548;
 gRacerCollisionOffsetZ = 0x8011D54C;
 gCarLandingSoundID = 0x8011D550;
-gCarLandingForce = 0x8011D552;
+gCarLandingForce = 0x8011D552; // size:0x2
 gCurrentCarSteerVel = 0x8011D554;
 gRacerRollTarget = 0x8011D558;
 gCurrentPlayerIndex = 0x8011D55C;
@@ -4073,21 +4246,21 @@ gRacerInputBlocked = 0x8011D584;
 gStartBoostTime = 0x8011D585;
 gDialogueCameraAngle = 0x8011D586;
 gEggChallengeFlags = 0x8011D588; // size:0x4
-gChallengeTargetedBy = 0x8011D58C;
-gGhostData = 0x8011D590;
+gChallengeTargetedBy = 0x8011D58C; // size:0x4
+gGhostData = 0x8011D590; // size:0xC
 gCurrentGhostIndex = 0x8011D59C;
 gPrevGhostNodeIndex = 0x8011D59D;
 gGhostNodeDelay = 0x8011D59E;
-gGhostNodeCount = 0x8011D5A0;
+gGhostNodeCount = 0x8011D5A0; // size:0x8
 gGhostNodeFull = 0x8011D5A8;
 gGhostMapID = 0x8011D5AC;
-gRacerWaveCount = 0x8011D5AE;
-D_8011D5AF = 0x8011D5AF;
+gRacerWaveCount = 0x8011D5AE; // size:0x2
 gRacerCurrentWave = 0x8011D5B0;
 gChallengeRacerElevations = 0x8011D5B4;
 gBossSpeedupTimer = 0x8011D5B8;
 
 // vehicle_tricky .bss
+
 gPlayerBoostNoAccelTime = 0x8011D5BA;
 gPlayerBoostCounted = 0x8011D5BB;
 gPlayerPrevBalloonLevel = 0x8011D5BC;
@@ -4097,26 +4270,32 @@ gBossSoundIDOffset = 0x8011D5C8;
 gTrickyStartBoost = 0x8011D5CC;
 
 // vehicle_bluey .bss
+
 gBlueyCutsceneTimer = 0x8011D5D0;
 gBlueyStartBoost = 0x8011D5D1;
 
 // vehicle_smokey .bss
+
 gSmokeyCutsceneTimer = 0x8011D5E0;
 gSmokeyStartBoost = 0x8011D5E1;
 
 // vehicle_bubbler .bss
+
 gBubblerCutsceneTimer = 0x8011D5F0;
 gBubblerStartBoost = 0x8011D5F1;
 
 // vehicle_wizpig .bss
+
 gWizpigCutsceneTimer = 0x8011D600;
 gWizpigStartBoost = 0x8011D601;
 
 // vehicle_rocket .bss
+
 gRocketCutsceneTimer = 0x8011D610;
 gRocketStartBoost = 0x8011D611;
 
 // object_models .bss
+
 gObjectModelTable = 0x8011D620;
 gModelCache = 0x8011D624;
 gFreeModelCacheSlots = 0x8011D628;
@@ -4129,20 +4308,24 @@ gModelAnimOffsetID = 0x8011D640;
 gAnimVertexDeltas = 0x8011D644;
 
 // main .bss
+
 gThread1Stack = 0x8011D650;
-gThread3Stack = 0x8011D758;
+gThread1StackEnd = 0x8011D750;
+gThread3Stack = 0x8011D758; // size:0x2008
 gThread1 = 0x8011F760;
 gThread3 = 0x8011F910;
 
 // entrypoint .bss
+
 entrypointThreadStack = 0x8011FAC0;
 
 // camera .bss
-gCameras = 0x80120AC0;
+
+gCameras = 0x80120AC0; // size:0x220
 gViewportLayout = 0x80120CE0;
 gActiveCameraID = 0x80120CE4;
 gNumCameras = 0x80120CE8;
-D_80120CEC = 0x80120CEC;
+pad_80120CEC = 0x80120CEC;
 gCameraTransform = 0x80120CF0;
 gMtxOriginID = 0x80120D08;
 gSpriteAnimMode = 0x80120D0C;
@@ -4152,12 +4335,12 @@ gAdjustViewportHeight = 0x80120D15;
 gNoCamShake = 0x80120D18;
 gModelMatrixStackPos = 0x80120D1C;
 gCameraMatrixPos = 0x80120D20;
-D_80120D24 = 0x80120D24;
+pad_80120D24 = 0x80120D24;
 gCameraRelPosStackX = 0x80120D28;
 gCameraRelPosStackY = 0x80120D40;
 gCameraRelPosStackZ = 0x80120D58;
 perspNorm = 0x80120D6C;
-gModelMatrixF = 0x80120D70;
+gModelMatrixF = 0x80120D70; // size:0x18
 gModelMatrix = 0x80120D88;
 gModelMatrixStorage = 0x80120DA0;
 gPerspectiveMatrixF = 0x80120EE0;
@@ -4170,17 +4353,19 @@ gCurrentModelMatrixF = 0x80121060;
 gCurrentMVPMatrixF = 0x801210A0;
 
 // controller .bss
+
 sSIMesgQueue = 0x801210E0;
 sSIMesgBuf = 0x801210F8;
 gSIMesg = 0x801210FC;
-gControllerStatus = 0x80121100;
-gControllerCurrData = 0x80121110;
+gControllerStatus = 0x80121100; // size:0x10
+gControllerCurrData = 0x80121110; // size:0x18
 gControllerPrevData = 0x80121128;
 gControllerButtonsPressed = 0x80121140;
 gControllerButtonsReleased = 0x80121148;
-sPlayerID = 0x80121150;
+sPlayerID = 0x80121150; // size:0x10
 
 // game .bss
+
 gTempAssetTable = 0x80121160;
 gMapId = 0x80121164;
 gCurrentLevelHeader = 0x80121168;
@@ -4194,17 +4379,18 @@ gAIBehaviourTable = 0x801211C0;
 gLevelPropertyStack = 0x801211C8;
 
 // thread3_main .bss
+
 gDisplayLists = 0x801211F0;
 gCurrDisplayList = 0x801211F8;
-D_801211FC = 0x801211FC;
-gMatrixHeap = 0x80121200;
+unused_801211FC = 0x801211FC;
+gMatrixHeap = 0x80121200; // size:0x8
 gGameCurrMatrix = 0x80121208;
-gVertexHeap = 0x80121210;
+gVertexHeap = 0x80121210; // size:0x8
 gGameCurrVertexList = 0x80121218;
-gTriangleHeap = 0x80121220;
+gTriangleHeap = 0x80121220; // size:0x8
 gGameCurrTriList = 0x80121228;
-D_80121230 = 0x80121230;
-gLevelSettings = 0x80121250;
+unused_80121230 = 0x80121230;
+gLevelSettings = 0x80121250; // size:0x10
 gMainSched = 0x80121260;
 gSchedStack = 0x801214E8;
 gSPTaskNum = 0x801234E8;
@@ -4226,7 +4412,7 @@ gMenuVehicleID = 0x8012351C;
 sBootDelayTimer = 0x80123520;
 gLevelLoadType = 0x80123524;
 gNextMap = 0x80123525;
-D_80123526 = 0x80123526;
+unused_80123526 = 0x80123526;
 gCurrNumF3dCmdsPerPlayer = 0x80123528;
 gCurrNumHudMatPerPlayer = 0x8012352C;
 gCurrNumHudTrisPerPlayer = 0x80123530;
@@ -4235,25 +4421,28 @@ gNMISched = 0x80123538;
 gNMIOSMesg = 0x80123544;
 gNMIMesgQueue = 0x80123548;
 gNMIMesgBuf = 0x80123560;
-D_80123568 = 0x80123568;
+unused_80123568 = 0x80123568;
 
 // memory .bss
-gMemoryPools = 0x80123580;
+
+gMemoryPools = 0x80123580; // size:0x40
 gNumberOfMemoryPools = 0x801235C0;
-D_801235C4 = 0x801235C4;
+unused_801235C4 = 0x801235C4;
 gFreeQueue = 0x801235C8;
 gFreeQueueCount = 0x80123DC8;
 gFreeQueueTimer = 0x80123DCC;
 
 // osMotor .bss
+
 _MotorStopData = 0x80123DD0;
 _MotorStartData = 0x80123ED0;
 _motorstopbuf = 0x80123FD0;
 _motorstartbuf = 0x80123FF0;
 
 // save_data .bss
+
 sControllerMesgQueue = 0x80124010;
-D_80124014 = 0x80124014;
+pad_80124014 = 0x80124014;
 pfs = 0x80124018;
 gRumble = 0x801241B8;
 sRumbleTable = 0x801241E0;
@@ -4267,6 +4456,7 @@ gSaveBitsByte = 0x801241F0;
 gSaveBitsMask = 0x801241F4;
 
 // asset_loading .bss
+
 gAssetsDmaIoMesg = 0x80124200;
 gDmaMesg = 0x80124218;
 gDmaMesgQueue = 0x80124220;
@@ -4275,6 +4465,7 @@ gPIMesgQueue = 0x80124278;
 gAssetsLookupTable = 0x80124290;
 
 // rcp .bss
+
 gDramStack = 0x801242A0;
 gGfxTaskOutputBuffer = 0x801246A0;
 gRCPMesgQueue = 0x80125EA0;
@@ -4298,18 +4489,20 @@ gGfxTaskBuf2 = 0x80126020;
 osScInterruptQ = 0x80126100;
 
 // sc/sched .bss
+
 gCurRSPTaskIsSet = 0x80126110; // type:s32 size:0x4
 gCurRDPTaskIsSet = 0x80126114; // type:s32 size:0x4
 gYieldTime = 0x80126118; // type:u64 size:0x8
 gRSPAudTaskFlushTime = 0x80126120; // type:u32 size:0x4
 gRSPAudTaskDoneTime = 0x80126124; // type:u32 size:0x4
-D_80126128 = 0x80126128; // type:s32 size:0x48
+unused_80126128 = 0x80126128; // type:s32 size:0x48
 
 // video .bss
+
 gVideoRefreshRate = 0x80126170;
 gVideoAspectRatio = 0x80126174;
 gVideoHeightRatio = 0x80126178;
-D_8012617C = 0x8012617C;
+unused_8012617C = 0x8012617C;
 gVideoMesgBuf = 0x80126180;
 gVideoMesgQueue = 0x801261A0;
 gTvViMode = 0x80126260;
@@ -4324,18 +4517,19 @@ gVideoLastFramebuffer = 0x801262D8;
 gVideoCurrDepthBuffer = 0x801262DC;
 gVideoLastDepthBuffer = 0x801262E0;
 gVideoMaxDelta = 0x801262E4;
-D_801262E8 = 0x801262E8;
+unused_801262E8 = 0x801262E8;
 gVideoDeltaCounter = 0x80126308;
 gVideoDeltaTime = 0x80126309;
 gVideoSched = 0x80126310;
 
 // textures_sprites ,bss
+
 gTextureAssetTable = 0x80126320;
 gTextureCache = 0x80126328;
 gCiPalettes = 0x8012632C;
 gNumberOfLoadedTextures = 0x80126330;
-D_80126334 = 0x80126334;
-gTextureTableSize = 0x80126338;
+unused_80126334 = 0x80126334;
+gTextureTableSize = 0x80126338; // size:0x8
 gCiPalettesSize = 0x80126340;
 gFirstTexIsLoaded = 0x80126344;
 gSpriteOffsetTable = 0x80126348;
@@ -4357,6 +4551,7 @@ gForceFlags = 0x80126382;
 gUseDirectionalLighting = 0x80126384;
 
 // menu .bss
+
 gCourseInitials = 0x80126390;
 gFLapInitials = 0x80126394;
 gAdventureSaveGhost = 0x80126398;
@@ -4378,7 +4573,7 @@ gActivePlayersArray = 0x801263D4; // size:0x4
 gOpacityDecayTimer = 0x801263D8;
 gCharselectStatus = 0x801263DC;
 gMenuStage = 0x801263E0;
-D_801263E4 = 0x801263E4;
+pad_801263E4 = 0x801263E4;
 gPlayersCharacterArray = 0x801263E8;
 gCharacterIdSlots = 0x801263F0;
 gRankingsPoints = 0x801263F8;
@@ -4407,19 +4602,15 @@ gSaveFileIndex3 = 0x8012648C;
 gSaveFileIndex2 = 0x80126490;
 gFileConfirm = 0x80126494;
 gGhostMenuOption = 0x80126498;
-D_8012649C = 0x8012649C;
+pad_8012649C = 0x8012649C;
 gSavefileInfo = 0x801264A0; // size:0x30
 gCpakGhostData = 0x801264D0; // size:0x4
 gGhostMenuTotal = 0x801264D4; // size:0x4
-gDialogueSubmenu = 0x801264D8; // size:0x1
-gGhostLevelIDsPak = 0x801264DC; // size:0x4
-D_801264E0 = 0x801264E0;
-D_801264E1 = 0x801264E1;
+gDialogueSubmenu = 0x801264D8; // size:0x4
+gGhostLevelIDsPak = 0x801264DC; // size:0x6
 sCurrentMenuID = 0x801264E2;
-gGhostCharacterIDsPak = 0x801264E4;
-D_801264E8 = 0x801264E8;
-gGhostVehicleIDsPak = 0x801264EC;
-D_801264F0 = 0x801264F0; // size:0x8
+gGhostCharacterIDsPak = 0x801264E4; // size:0x8
+gGhostVehicleIDsPak = 0x801264EC; // size:0xC
 gGhostChecksumIDsPak = 0x801264F8;
 sDialogueOptionMax = 0x80126504;
 gGhostLevelIDsMenu = 0x80126508;
@@ -4434,18 +4625,17 @@ gMultiplayerSelectedNumberOfRacersCopy = 0x80126548;
 gMenuAssets = 0x80126550; // size:0x200
 gMenuAssetActive = 0x80126750;
 gTrackmenuType = 0x801267D0;
-D_801267D4 = 0x801267D4;
+pad_801267D4 = 0x801267D4;
 gMenuButtons = 0x801267D8; // size:0x14
 gCinematicParams = 0x801267EC;
 buttonsPressed = 0x801267F0;
 gCinematicPortraits = 0x80126804;
 gMenuSoundMasks = 0x80126808; // size:0x10
-gMenuStickX = 0x80126818; // size:0xA
+gMenuStickX = 0x80126818; // size:0xC
 gCinematicEnd = 0x80126824;
 sUnused_80126828 = 0x80126828;
-D_8012682C = 0x8012682C;
-gMenuStickY = 0x80126830; // size:0xA
-D_8012683A = 0x8012683A;
+pad_8012682C = 0x8012682C;
+gMenuStickY = 0x80126830; // size:0xC
 gCinematicSkipA = 0x8012683C;
 gTrackTTSoundMask = 0x80126840;
 gCinematicSkipB = 0x80126844;
@@ -4465,7 +4655,7 @@ gTitleCinematicTextTrail = 0x80126878;
 gTitleCinematicTimer = 0x801268D8;
 unused_801268DC = 0x801268DC;
 gOpeningNameID = 0x801268E0;
-D_801268E4 = 0x801268E4;
+pad_801268E4 = 0x801268E4;
 gTrackSelectIDs = 0x801268E8;
 gFFLUnlocked = 0x80126918;
 unused_8012691C = 0x8012691C;
@@ -4509,12 +4699,12 @@ gSaveMenuRumbleNagSet = 0x80126A6C;
 gDeviceStatusStrings = 0x80126A70;
 gSaveMenuMessageLines = 0x80126A74;
 gSaveMenuMessageOption = 0x80126A78;
-D_80126A7C = 0x80126A7C;
+pad_80126A7C = 0x80126A7C;
 gSaveMenuText = 0x80126A80; // size:0x10
 gPostRace1Player = 0x80126A90;
 gPostRaceTimer = 0x80126A94;
 gTracksSaveGhost = 0x80126A98;
-D_80126A9C = 0x80126A9C;
+pad_80126A9C = 0x80126A9C;
 gBootPakData = 0x80126AA0; // size:0x40
 sCurrentControllerPakAllFileNames = 0x80126AE0;
 sCurrentControllerPakAllFileExtensions = 0x80126B20;
@@ -4566,6 +4756,7 @@ gUnlockedCheatIDs = 0x80126C80;
 gFileNew = 0x80126CC0;
 
 // game_ui .bss
+
 gMinimapOpacity = 0x80126CD0;
 gMinimapFade = 0x80126CD1;
 gShowHUD = 0x80126CD2;
@@ -4634,9 +4825,11 @@ gStopwatchMessageColour = 0x80127194;
 unused_80127198 = 0x80127198;
 
 // os_yield_data .bss
+
 gGfxTaskYieldData = 0x801271B0;
 
 // weather .bss
+
 gSnowDensity = 0x80127BB0;
 gSnowParticleCount = 0x80127BB4;
 gWeather = 0x80127BB8;
@@ -4657,11 +4850,13 @@ gLensFlarePos = 0x80127C30;
 gLensFlareSwitches = 0x80127C40;
 
 // particles .bss
+
 gParticleUpdateRate = 0x80127C80;
-D_80127C84 = 0x80127C84;
+unused_80127C84 = 0x80127C84;
 gHovercraftParticleOpacities = 0x80127C88;
 
 // printf
+
 gTexture = 0x80127CA0; // size:0xC
 gDebugTextX = 0x80127CAC;
 gDebugTextY = 0x80127CAE;
@@ -4676,11 +4871,12 @@ gDebugBoundsY2 = 0x80127CC8;
 gDebugFontTexture = 0x80127CCC;
 gDebugScreenWidth = 0x80127CD0;
 gDebugScreenHeight = 0x80127CD2;
-D_80127CD4 = 0x80127CD4;
+unused_80127CD4 = 0x80127CD4;
 gDebugPrintBufferStart = 0x80127CD8;
 gDebugPrintBufferEnd = 0x801285D8;
 
 // thread0_epc
+
 gEPCStack = 0x801285E0;
 gEPCThread = 0x801295E0;
 gEPCMesgQueue = 0x80129790;
@@ -4693,6 +4889,7 @@ gEpcInfoStack2 = 0x80129BB0; // size:0x400
 gObjectStackTrace = 0x80129FB0; // size:0x10
 
 // waves .bss
+
 gWaveDL = 0x80129FC0;
 gWaveMtx = 0x80129FC4;
 gWaveController = 0x80129FC8; // size:0x50
@@ -4729,13 +4926,13 @@ gWaveTileCountZ = 0x8012A0DC;
 gNumberOfLevelSegments = 0x8012A0E0;
 gWaveTileRowMasks = 0x8012A0E8;
 gWaveBlockIDs = 0x8012A1E8;
-gWaveActiveTiles = 0x8012A5E8;
-D_8012A600 = 0x8012A600;
+gWaveActiveTiles = 0x8012A5E8; // size:0x138
 gWavePowerBase = 0x8012A720;
 gWaveMagnitude = 0x8012A724;
 gWavePowerDivisor = 0x8012A728;
 
 // fade_transition
+
 gCurFadeTransition = 0x8012A730;
 gCurFadeRed = 0x8012A734;
 gCurFadeGreen = 0x8012A735;
@@ -4761,6 +4958,7 @@ gTransitionVertexTarget = 0x8012A778;
 gTransitionVertexCount = 0x8012A77C;
 
 // game_text .bss
+
 gGameTextTable = 0x8012A780;
 gCloseTextMessage = 0x8012A784;
 gTextCloseTimerFrames = 0x8012A785;
@@ -4772,7 +4970,7 @@ gTextJustOpened = 0x8012A78A;
 unused_8012A78C = 0x8012A78C;
 gTextPage = 0x8012A78E;
 gTextTableEntries = 0x8012A790;
-D_8012A792 = 0x8012A792;
+pad_8012A792 = 0x8012A792;
 gGameTextTableEntries = 0x8012A798;
 gCurrentText = 0x8012A7A0;
 gTextBufferIndex = 0x8012A7A4;
@@ -4786,13 +4984,14 @@ gDialogueYPos2 = 0x8012A7B4;
 gShowSubtitles = 0x8012A7B6;
 gSubtitleLineCount = 0x8012A7B8;
 gCurrentTextID = 0x8012A7BA;
-D_8012A7BC = 0x8012A7BC;
+pad_8012A7BC = 0x8012A7BC;
 gSubtitleProperties = 0x8012A7C0;
 gCurrentMessageText = 0x8012A7C8;
 gCurrentTextProperties = 0x8012A7D0;
 gSubtitleBufferIndex = 0x8012A7D4;
 
 // font
+
 gNumberOfFonts = 0x8012A7E0;
 gFonts = 0x8012A7E4;
 gDialogueBoxBackground = 0x8012A7E8;
@@ -4801,40 +5000,48 @@ gCompactKerning = 0x8012A7F0;
 sDialogueBoxCloseTimer = 0x8012A7F4;
 
 // osCreatePiManager .bss
+
 piThread = 0x8012A800;
 piThreadStack = 0x8012A9B0;
 piEventQueue = 0x8012AAB0;
 piEventBuf = 0x8012AAC8;
 
 // gzip .bss
+
 gzip_bit_buffer = 0x8012AAD0;
 gzip_num_bits = 0x8012AAD4;
 gHuftTablePos = 0x8012AAD8;
 
 // thread30_bgload .bss
+
 leoDiskStack = 0x8012AAE0;
 gThread30 = 0x8012AAF0;
 gThread30MesgQueue = 0x8012ACA0; // type:OSMesgQueue size:0x18
 gThread30Message = 0x8012ACB8; // type:OSMesg size:0x4
+unused_8012ACBC = 0x8012ACBC;
 gThread30Stack = 0x8012ACC0; // type:u64 size:0x2000
 __osFinalrom = 0x8012CCC0; // type:u32 size:0x4
 
 // osSetEventMesg .bss
+
+pad_8012CCC4 = 0x8012CCC4;
 __osEventStateTab = 0x8012CCD0;
 
 // controller .bss
-__osContPifRam = 0x8012CD50;
+
+__osContPifRam = 0x8012CD50; // size:0x40
 __osContLastCmd = 0x8012CD90;
 __osMaxControllers = 0x8012CD91;
 __osEepromTimer = 0x8012CD98;
 __osEepromTimerQ = 0x8012CDB8;
 __osEepromTimerMsg = 0x8012CDD0;
-__osPfsPifRam = 0x8012CDE0;
+__osPfsPifRam = 0x8012CDE0; // size:0x40
 
 // siacs .bss
+
 siAccessBuf = 0x8012CE20;
 __osSiAccessQueue = 0x8012CE28;
-__osEepPifRam = 0x8012CE40;
+__osEepPifRam = 0x8012CE40; // size:0x40
 viThread = 0x8012CE80;
 gViMgrStack = 0x8012D030;
 viEventQueue = 0x8012D130;
@@ -4850,5 +5057,5 @@ __osCurrentTime = 0x8012D220; // type:u64
 __osBaseCounter = 0x8012D228;
 __osViIntrCount = 0x8012D22C;
 __osTimerCounter = 0x8012D230;
-D_8012D238 = 0x8012D238;
+pad_8012D238 = 0x8012D238;
 __osThreadSave = 0x8012D240; // type:OSThread size:0x1B0

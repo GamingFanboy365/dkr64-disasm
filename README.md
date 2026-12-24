@@ -16,11 +16,11 @@ Every build is split into named source files and reassembles to a byte-identical
 <!-- progress:begin -->
 | Version | Documentation progress | ROM match | Functions named | Functions described | Globals named |
 |---|---|---|---|---|---|
-| `us_v77` USA (En,Fr) | `███████████████████░` **97.4%** | 100% | 99.8% | 100.0% | 92.4% |
-| `pal_v77` Europe (En,Fr,De) | `███████████████████░` **96.3%** | 100% | 98.7% | 98.7% | 91.6% |
-| `jpn_v79` Japan | `███████████████████░` **96.0%** | 100% | 98.7% | 98.7% | 90.7% |
-| `us_v80` USA (En,Fr) (Rev 1) | `███████████████████░` **96.5%** | 100% | 98.9% | 98.9% | 91.7% |
-| `pal_v80` Europe (En,Fr,De) (Rev 1) | `███████████████████░` **96.4%** | 100% | 98.9% | 98.9% | 91.6% |
+| `us_v77` USA (En,Fr) | `████████████████████` **100.0%** | 100% | 100.0% | 100.0% | 100.0% |
+| `pal_v77` Europe (En,Fr,De) | `████████████████████` **100.0%** | 100% | 100.0% | 100.0% | 100.0% |
+| `jpn_v79` Japan | `████████████████████` **100.0%** | 100% | 100.0% | 100.0% | 100.0% |
+| `us_v80` USA (En,Fr) (Rev 1) | `████████████████████` **100.0%** | 100% | 100.0% | 100.0% | 100.0% |
+| `pal_v80` Europe (En,Fr,De) (Rev 1) | `████████████████████` **100.0%** | 100% | 100.0% | 100.0% | 100.0% |
 <!-- progress:end -->
 
 How these are counted: [docs/progress.md](docs/progress.md).

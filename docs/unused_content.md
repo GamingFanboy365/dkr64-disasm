@@ -55,19 +55,37 @@ an emulator, see below.
 | Level model 10 | Grassland with a dirt road, a yellow brick temple, orange cliffs, waterfalls and pools; 1852 triangles. Its outline is minimap sprite 11 | In no level header. Headers are the only source of model numbers | Proven |
 | Level model 43 | Sea inside a ring of rock with three sandy islands; 884 triangles | as above | Proven |
 | Level model 44 | Course through a lake of lava with three volcano cones; 1040 triangles | as above | Proven |
-| Level model 45 | Snow-covered spiral mountain, the winter twin of the first boss course (model 39); 1016 triangles | as above | Proven |
+| Level model 45 | Snow-covered spiral mountain, a lower winter version of the first boss course (model 39): 392 of its 516 corner points are the same, but its top is at height 5216 instead of 8030; 1016 triangles | as above | Proven |
 | Object map 57 | 35 checkpoints, 16 fir trees, 9 zippers, one start point. 60 of 61 positions fit the ground of the first Wizpig race (model 42) and 20 are shared with its map 38: an older layout of that race | In no level header | Proven unused; purpose Probable |
 | Object map 63 | 22 checkpoints and a start point. Shares 18 positions with the Bubbler races (maps 43, 54) | In no level header | Proven unused; purpose Probable |
 | Object map 69 | One `Animation` point that would spawn the walrus boss | In no level header | Proven |
 | Object maps 10, 127, 133 (no objects), 81, 99 (0 bytes) | Empty slots | In no level header | Proven |
 | Minimap sprites 7, 9, 11 | Three finished course outlines without the chequered start mark | In no level model header | Proven |
 
-These look unused but are not: 0x15 "Front End" (shown behind the logos), 0x24 "Sequence Area" (the opening of a new game),
+These look unused but are not: 0x15 "Front End" (its sky and objects are seen behind the logos), 0x24 "Sequence Area" (the opening of a new game),
 and the trophy scenes 0x2F-0x33.
+
+**A room that is never seen.** Level model 16, a box whose sides are grids in different colours, belongs to levels 0x15 "Front End", 0x27 "Options
+Background", 0x2B "Ammy Seq" and 0x2C "Stopwatch Ammy". All four have race type 7, and for that type `render_scene` clears
+`gDrawLevelSegments`, so the level itself is skipped and only sky and objects are drawn. Proven, all builds.
 
 **Level 0x10 still works.** In `us_v77`, writing 0x10 to `gTrackIdToLoad` before a race starts loads it (tested with
 [`tools/emu.py`](debugging.md)). The car can be driven, a minimap is drawn, there is a clock but no lap counter, and the
-PigRocketeer flies its loop overhead. In places the canyon wall has holes that show white.
+PigRocketeer flies its loop overhead. White patches in the canyon wall are not holes: 86 of the 469 triangles of the model have no texture and white
+corner colours. The model is the same in all builds.
+
+### Older versions of the island
+
+Some cutscenes play on copies of the Central Area (model 0) that were made before it was finished. Same models in all builds; that they are older is
+Probable, the differences are Proven.
+
+| Model, level | Corner points shared | Differences from model 0 |
+| --- | --- | --- |
+| 37, 0x24 "Sequence Area" | 924 of 1101 with model 0 | The land beyond the tunnel to Snowflake Mountain is a plain green field instead of a walled snow area. The rim near (0, 520, -1250) has a gap that is closed in model 0. The tunnel to Dino Domain bends another way and ends in orange rock |
+| 40, 0x2A "WizPig Mouth Seq" | 655 of 666 with model 37, only 592 with model 0 | The same tunnel to Dino Domain as in 37, and the [older pad of Taj](#older-pad). Probably the oldest of the three |
+
+Object map 37 of level 0x24 has an `exit` to Dragon Forest at (-581, 218, 4756), beyond the end of the model (z 4044). In the Central Area
+this exit is at (609, 592, 4137). With 0x24 written to `gTrackIdToLoad` before a race (`us_v77`), the level loads and the car can be driven.
 
 ### Working names
 
@@ -76,7 +94,8 @@ Level names that never appear on screen: 0x16 "Character Select Test", 0x17 "RC 
 "Lastbitb". The bosses are called "Walrus Boss", "Sherbet Boss" and "Dragon Boss" there; their return races "Walrus 2",
 "Sherbet 2" and "Dragon 2".
 
-In 7.7 the fourth (Japanese) name of every level is the word "Japanese". 7.9 and 8.0 have real names.
+In 7.7 the fourth (Japanese) name is the word "Japanese" for 44 of the 65 levels; the rest repeat a Latin name. 7.9 and 8.0 share one list with real
+names for 30 levels and nothing for the other 35.
 
 ### Objects out of reach
 
@@ -246,6 +265,7 @@ Referenced by no level or object model: 168 of 1401 in 7.7, 187 of 1416 in 7.9 a
 | 1336-1363 | Exact copies of menu pictures from the 2D bank (vehicles, T.T., ON, OFF, player labels) |
 | 13, 53, 194, 460, 595, 727, 746, 1238, 1243, 1245, 1247 | Exact copies of 3D textures that are used |
 
+<a id="older-pad"></a>
 **Older pad of Taj.** Texture 594, a sun, is used by level model 40 only ("WizPig Mouth Seq", level 0x2A), a copy of the island for a cutscene. It lies
 on the same corner points where the island models 0, 37, 53 and 54 have 248, an elephant's head. So the pad most likely showed a sun first
 (Probable). Whether the cutscene ever shows it was not checked.
@@ -298,7 +318,8 @@ Bank 6 holds 85 messages per language: English, German, French and, from 7.9 on,
 Nothing places the InfoPoint object, the one object made to show any message by number. Message 6, the first version of the story, is
 not in this count: an `Animation` point asks for it, but only in an [unused cutscene](#unused-cutscenes).
 
-Two facts support the list. The Japanese version leaves 18 of the 26 blank, and the French one 15.
+Two facts support the list. The Japanese version leaves 18 of the 26 blank, and the French one 15. The only other blank messages are 6 and 7, in Japanese.
+7 is in use: it is the greeting with which the dialogue of Taj starts (`taj_menu_loop`, all builds).
 
 | Message | English text (shortened) |
 | --- | --- |
@@ -485,6 +506,8 @@ Strings without any reference include:
 - "ARGHHHHHHHHH", "BossLev problem" and "Block may be specified using 'P' on water group node."
 - "audio manager: RCP audio interface bug caused DMA from bad address - move audiomgr.c in the makelist!"
 - Names of interlaced 640 x 480 video modes, and "VERSION XXXXXXXX"
+- "CAR", "HOV" and "PLN" with a table that points to them (`sUnusedVehicleNames`), and "Swapping", next to each other: probably a message for
+  changing the vehicle
 - The build stamp with date, time and the name "L.Schuneman"; see [versions_code.md](versions_code.md)
 
 Most look like the arguments of print calls that were compiled out (Probable).
@@ -493,7 +516,8 @@ Most look like the arguments of print calls that were compiled out (Probable).
 
 | Item | State | Confidence |
 | --- | --- | --- |
-| Vehicle 3 (flying car) | The racer table has a row for it that repeats the cars, and two places in the code test for it. No level, trigger or code selects it | No reference found |
+| Vehicle 3 (flying car) | The racer table has a row for it that repeats the cars, and two places in the code test for it. No level, trigger or code selects it. It works: with 3 written to `gPlayerSelectVehicle` before a race (`us_v77`), all racers get their own cars, floating above the road without wheels, and the race runs normally | No reference found |
+| Vehicles 8 and 9 (bosses) | `Terryboss`, a pterodactyl, and `SnowballBoss`, a snowball. The racer table has both, but nothing selects the numbers and no map or code places the objects. Tested as above: with 8 the race runs and the player can fly, driven by the code of Smokey; with 9 the racers load but never move, as no function belongs to this number. The pterodactyls and snowballs met in levels are other objects (`pterodactyl`, `SnowBall`) | No reference found; test seen in the emulator |
 | Vehicle 4 (loop) | **Used**: mode change triggers in Walrus Cove and Darkmoon Caverns select it for the loops. Only its racer table row, again a copy of the cars, is spare | Proven |
 | Menus 2, 4, 7, 9, 0x10, 0x12, 0x1B | Never passed to `menu_init` or `load_menu_with_level_background` in any build | Proven |
 | Menu 8 | `menu_init` and `menu_loop` have no case for it, but the main loop asks for it when a racer takes an exit without destination. One such exit exists, [under Hot Top Volcano](#objects-out-of-reach) | Seen in the emulator in all builds |

@@ -1580,7 +1580,7 @@ debug_text_character	printf	Renders a character onscreen at the current debug te
 debug_text_bounds	printf	Sets the upper and lower boundaries of the debug text.	
 debug_text_origin	printf	Sets the print position of the text back to top left.	
 debug_text_newline	printf	Moves the print position of the text down one line.	
-func_800B6F30	printf	Unused empty function.	
+do_nothing_func_800B6F30	printf	Unused empty function.	
 __assert	libultra/debug/assert	Assertion handler; empty in this game.	
 thread0_create	thread0_epc	Creates and starts the crash handler thread.	diCpuTraceInit
 thread0_Main	thread0_epc	Crash handler thread: on a CPU fault or break, with the EPC cheat on, stops the other threads and saves the crash data; also creates the PI manager.	diCpuThread
@@ -1718,7 +1718,7 @@ bgload_timer	thread30_bgload	Returns the delay left before a background load sta
 bgload_start	thread30_bgload	Requests that a level is loaded in the background.	
 thread30_bgload	thread30_bgload	Background loading thread: waits for a request, then loads a level.	
 alHeapInit	libultra/audio/heapinit	Initialises an audio heap.	
-func_800C75A0	libultra/audio/bnkf	Empty function.	
+do_nothing_func_800C75A0	libultra/audio/bnkf	Empty function.	
 _bnkfPatchBank	libultra/audio/bnkf	Turns the offsets inside one bank (instruments, sounds, wavetables) into pointers.	
 alBnkfNew	libultra/audio/bnkf	Turns the offsets of an audio bank file into pointers.	
 alSeqFileNew	libultra/audio/bnkf	Turns the offsets of a sequence bank file into pointers.	

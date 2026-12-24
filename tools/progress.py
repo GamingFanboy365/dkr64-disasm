@@ -49,6 +49,7 @@ def measure(ver, described):
         "funcs": (len(named), len(funcs)),
         "docs": (sum(f[1] in described for f in funcs), len(funcs)),
         "data": (sum(not AUTO.match(d[1]) for d in data), len(data)),
+        "idle": sum(d[1].startswith(("unused_", "pad_")) for d in data),
         "bytes": (sum(f[2] for f in named), sum(f[2] for f in funcs)),
     }
 
@@ -82,7 +83,9 @@ def details(rows):
            "- **ROM match**: the disassembly reassembles to the original ROM, byte for byte.",
            "- **Functions named**: has a real name instead of `func_<address>`.",
            "- **Functions described**: has a description in [`symbols/functions.tsv`](../symbols/functions.tsv).",
-           "- **Globals named**: `.data` and `.bss` objects with a real name instead of `D_<address>`.",
+           "- **Globals named**: `.data` and `.bss` objects with a real name instead of `D_<address>`. "
+           "`unused_<address>` (nothing reads it) and `pad_<address>` (alignment) count as identified; "
+           f"there are {rows[0][1]['idle']} of them in `{rows[0][0].key}`.",
            "- **Documentation progress**: the mean of the last three.", "",
            "| Version | Functions named | Functions described | Globals named | Code bytes in named functions |",
            "|---|---|---|---|---|"]
