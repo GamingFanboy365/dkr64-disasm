@@ -283,7 +283,8 @@ sound table than the level has now:
 That the names are old is Proven for Star City (the sign agrees) and Probable for the other two. What the recordings say was not checked.
 
 **Old names of the game and of Krunch.** Two more samples in use keep a name that the game no longer shows. The sound of the title screen, 0x105 `PROAM64`, is
-sample `pro_am64`, like the unused "PRO AM 64" logos ([sprite 95](#sprites), texture 1061). The voice for choosing Krunch, 0x87 `C1_SELECT`, is `name_krash`; the
+sample `pro_am64`, like the unused "PRO AM 64" logos ([sprite 95](#sprites), texture 1061). Only the name is old: the voice says
+"Diddy Kong Racing". Probably the new recording took the place of an older one and kept its name. The voice for choosing Krunch, 0x87 `C1_SELECT`, is `name_krash`; the
 other nine are named after the characters as we know them, apart from the spellings "timba" and "ticktock". Names Proven in all builds; that "Krash" was Krunch's
 earlier name is Probable.
 
