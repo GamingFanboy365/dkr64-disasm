@@ -226,7 +226,7 @@
 0xD9780    ucode_text f3ddkr_dram
 0xDA980    ucode_text f3ddkr_fifo
 0xDBB70    ucode_text f3ddkr_xbus
-0xDCD60    ucode_text ucode_unknown_2
+0xDCD70    ucode_text ucode_unknown_2
 
 0xDD830    data       audio
 0xDD880    data       audiomgr
