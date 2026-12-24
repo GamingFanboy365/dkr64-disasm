@@ -49,7 +49,7 @@ N64 game. It was compared with all asset banks of `us_v77`, `jpn_v79` and `us_v8
 | Part of the game | On the disc |
 | --- | --- |
 | Textures | `TEX.bin`: 850, of which 427 are pixel-identical to released ones |
-| Level models | `TRACKS.bin`: 2 of 61, both as released |
+| Level models | `TRACKS.bin`: 2 of the 55 in `us_v77`, both as released |
 | Menu text | `FRONTTEXT.bin`: English, French and German |
 | Particle effects and behaviours | `PARTICLES.bin`, `TRIGGERS.bin` |
 | Weather texture list | `WEATHERTEX.bin` |
