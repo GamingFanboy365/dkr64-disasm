@@ -34,8 +34,8 @@ tested on a running game unless stated. Points that rest on interpretation are m
 | --- | --- | --- | --- | --- | --- |
 | 7.7 US to 7.7 EU | 1 | 0 | 0 | 0 | 0 |
 | 8.0 US to 8.0 EU | 1 | 0 | 0 | 0 | 0 |
-| 7.7 US to 7.9 JP | 90 | 10 | 7 | 3 | 2 |
-| 7.9 JP to 8.0 US | 77 | 7 | 9 | 2 | 1 |
+| 7.7 US to 7.9 JP | 90 | 10 | 7 | 13 | 2 |
+| 7.9 JP to 8.0 US | 77 | 7 | 9 | 2 | 11 |
 | 7.7 US to 8.0 US | 34 | 11 | 1 | 2 | 0 |
 | 7.7 EU to 8.0 EU | 34 | 11 | 1 | 2 | 0 |
 
@@ -123,7 +123,7 @@ in 81 functions, and the PAL branches are present even in the US and Japanese RO
 | `main_game_loop` | 8006C60C | frame copy of 0x29400 bytes instead of 0x25800 (264 lines, not 240) |
 | `viewport_main` | 80066CDC | viewport centres adjusted for the taller picture |
 | `trackbg_render_gradient` | 800289B8 | background gradient spans -180 to 180 instead of -150 to 150 |
-| `update_player_racer`, `racerfx_update`, `func_8001F460`, `func_8001C6C4`, `obj_loop_stopwatchman` | 8004DE38, 8000BADC, 8001F460, 8001C6C4, 800361E0 | time step multiplied by 1.2, so racers and animated objects keep their real speed at 50 Hz |
+| `update_player_racer`, `racerfx_update`, `obj_animate_path`, `npc_follow_ainodes`, `obj_loop_stopwatchman` | 8004DE38, 8000BADC, 8001F460, 8001C6C4, 800361E0 | time step multiplied by 1.2, so racers and animated objects keep their real speed at 50 Hz |
 | `normalise_time` | 8000C8B4 | converts a 60 Hz tick count to 50 Hz (times 5, divided by 6) |
 | `timetrial_ghost_read` | 80059E40 | playback of ghost slot 2 (the staff ghost) sped up by 1.2; the recorded data is on a 60 Hz clock |
 | `race_transition_adventure` | 8001A8F4 | balloon cutscene ends after 415 ticks instead of 540 |
@@ -156,19 +156,18 @@ Items here are found only in `jpn_v79`: 8.0 has the 7.7 behaviour again.
 | `main_game_loop` | 8006C60C | 8006C60C | 8006C6DC | 8006C84C | 8006C84C | One extra call per frame that ages the glyph cache. |
 
 The Japanese ROM streams its glyphs. Characters are stored as two bytes (0x80 plus a glyph index), and plain ASCII is
-converted to that form through a 96-entry table. The code sits directly after `parse_string_with_number` and does
-not have symbols of its own yet, so the comparison tool counts it as part of that function:
+converted to that form through a 96-entry table. The code sits directly after `parse_string_with_number`:
 
 | Address (7.9 JP) | Role |
 | --- | --- |
-| 800C6464 | start-up: allocates caches of 0x6C00, 0x400 and 0x9000 bytes, loads four font headers and 4 x 256 spacing values |
-| 800C663C | allocate the second glyph cache |
-| 800C67F4 | free it |
-| 800C6870 | switch between caches |
-| 800C68CC | look up a glyph, loading it if needed (128 slots) |
-| 800C7744 | emit one glyph |
-| 800C7804 | mark a glyph as used |
-| 800C78E0 | per-frame ageing of cached glyphs |
+| `jpfont_init` (800C6464) | start-up: allocates caches of 0x6C00, 0x400 and 0x9000 bytes, loads four font headers and 4 x 256 spacing values |
+| `jpfont_alloc_second_cache` (800C663C) | allocate the second glyph cache |
+| `jpfont_free_second_cache` (800C67F4) | free it |
+| `jpfont_select_cache` (800C6870) | switch between caches |
+| `jpfont_load_glyph` (800C68CC) | look up a glyph, loading it if needed (128 slots) |
+| `jpfont_draw_glyph` (800C7744) | emit one glyph |
+| `jpfont_mark_glyph_used` (800C7804) | mark a glyph as used |
+| `jpfont_age_caches` (800C78E0) | per-frame ageing of cached glyphs |
 
 Nearly every menu `_init` and `_free` function shows up as changed for this reason only: it allocates and frees the second
 glyph cache where the other builds load and unload the large font.
@@ -183,7 +182,7 @@ glyph cache where the other builds load and unload the large font.
 | `optionscreen_render` | 800841B8 | 800841B8 | 800846C8 | 800845F0 | 800845F0 | Draws the menu without that row, 12 pixels lower. |
 | `read_eeprom_settings` | 80074874 | 80074874 | 8007496C | 80074ACC | 80074ACC | Default settings also set the two language bits (0xC). |
 | `draw_text_with_shadow` | - | - | 80082BC8 | - | - | New helper that draws a string with a drop shadow; used for "OK?" prompts and results. |
-| `func_80083098` | 80083098 | 80083098 | 80083558 | 800834E8 | 800834E8 | Title cinematic: draws the Japanese track name above the English one (`gTitleCinematicTextJpn`, 800E142C). |
+| `titlescreen_render_names` | 80083098 | 80083098 | 80083558 | 800834E8 | 800834E8 | Title cinematic: draws the Japanese track name above the English one (`gTitleCinematicTextJpn`, 800E142C). |
 | `hud_main_time_trial` | 800A277C | 800A280C | 800A2D3C | 800A2CBC | 800A2D4C | Ghost and Controller Pak messages come from Japanese strings (`gHudTimeTrialJp_*`, from 800E42C8). |
 | `hud_finish_position` | 800A5F18 | 800A5FA8 | 800A64E0 | 800A6460 | 800A64F0 | Japanese "did not finish" text with its own offset. |
 | `trackmenu_render_2D` | 8008FA54 | 8008FAE8 | 8009005C | 8008FF0C | 8008FFA0 | Shadowed track names. |
@@ -270,7 +269,7 @@ The effect is that rumble polling no longer runs while a menu is using the Contr
 
 | Function | 7.7 US | 7.7 EU | 7.9 JP | 8.0 US | 8.0 EU | Effect |
 | --- | --- | --- | --- | --- | --- | --- |
-| `func_80059208` | 80059208 | 80059208 | 80059208 | 80059248 | 80059248 | The wrong-way check no longer counts for a racer who has finished. |
+| `racer_update_path_progress` | 80059208 | 80059208 | 80059208 | 80059248 | 80059248 | The wrong-way check no longer counts for a racer who has finished. |
 | `timetrial_ghost_read` | 80059E40 | 80059E40 | 80059E50 | 80059E90 | 80059E90 | A ghost fades out when its recording ends. |
 | `hud_time_trial_message` | 800A6DB4 | 800A6E44 | 800A73A4 | 800A72FC | 800A738C | The "race record" voice (sound 0x145) plays only on normal race tracks; other level types get "finish" (0x102). |
 | `hud_main_time_trial` | 800A277C | 800A280C | 800A2D3C | 800A2CBC | 800A2D4C | The message pointers are cleared when no message applies. 7.7 left them uninitialised. |
@@ -281,7 +280,7 @@ The effect is that rumble polling no longer runs while a menu is using the Contr
 | Function | 7.7 US | 7.7 EU | 7.9 JP | 8.0 US | 8.0 EU | Effect |
 | --- | --- | --- | --- | --- | --- | --- |
 | `trackmenu_setup_render` | 80090F30 | 80090FC4 | 8009157C | 800913E8 | 8009147C | With two or more players the hovercraft is no longer offered on Spaceport Alpha (level 15), nor the plane on Frosty Village (level 28). |
-| `func_80092188` | 80092188 | 8009221C | 80092850 | 800926A4 | 80092738 | The same rule in the later vehicle selection step. |
+| `trackmenu_setup_input` | 80092188 | 8009221C | 80092850 | 800926A4 | 80092738 | The same rule in the later vehicle selection step. |
 | `savemenu_write` | 80086AFC | 80086B90 | 8008703C | 80086F3C | 80086FD0 | Erasing the cartridge save also removes the unlocked T.T. cheat. Times copied from a Controller Pak are now marked for saving to the cartridge. |
 | `results_render` | 80096978 | 80096A0C | 8009706C | 80096E7C | 80096F10 | Four-player columns moved closer together: 56 pixels apart in 8.0 and 52 in Japan, 64 before. |
 | `render_subtitles` | 800C2B00 | 800C2B90 | 800C3104 | 800C3020 | 800C30B0 | The box grows upwards when there are two lines. |
@@ -308,8 +307,8 @@ and the shifted ids although it has no Japanese text on screen, which shows that
 | --- | --- | --- | --- | --- | --- | --- |
 | `thread0_Main` | 800B6FC4 | 800B7054 | 800B75C4 | 800B7524 | 800B75B4 | The crash handler acts on every CPU fault or `break`. Up to 7.9 it did nothing unless the crash-display cheat (bit 27, 0x8000000) was on. It stops the other threads and writes a crash record to the Controller Pak. |
 | `write_epc_data_to_cpak` | 800B71B0 | 800B7240 | 800B77B0 | 800B76EC | 800B777C | Same code; seven padding instructions after it are gone. |
-| `func_800159C8` | 800159C8 | 800159C8 | 800159C8 | 800159C8 | 800159C8 | Object collision: returns early when the distance is greater than 4000 in either direction. |
-| `func_8005B818` | 8005B818 | 8005B818 | 8005B844 | 8005B884 | 8005B884 | Computer racers that follow the spline are kept inside the level bounds: 1000 units of margin sideways, 3000 above and 500 below. |
+| `obj_collide_radius` | 800159C8 | 800159C8 | 800159C8 | 800159C8 | 800159C8 | Object collision: returns early when the distance is greater than 4000 in either direction. |
+| `update_offscreen_AI_racer` | 8005B818 | 8005B818 | 8005B844 | 8005B884 | 8005B884 | Computer racers that follow the spline are kept inside the level bounds: 1000 units of margin sideways, 3000 above and 500 below. |
 | `hud_init_element` | 8009F034 | 8009F0C4 | 8009F5F4 | 8009F574 | 8009F604 | Minimap opacity target 51 instead of 50 (61 instead of 60 on PAL). |
 | `ghostmenu_render` | 80099E8C | 80099F20 | 8009A500 | 8009A3C8 | 8009A45C | The "erase ghost" box is wider: x 92-228 instead of 104-216. |
 | `hud_finish_position` | 800A5F18 | 800A5FA8 | 800A64E0 | 800A6460 | 800A64F0 | "DID NOT FINISH" moved to a static array. No visible change. |

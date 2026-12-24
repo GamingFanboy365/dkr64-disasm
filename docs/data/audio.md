@@ -8,7 +8,8 @@ priority of 80 KEV_TRIG43 (64 to 100) and 587 TT_BEATMYTIME (64 to 100) is raise
 
 ## Sequences
 
-Volume (0-127) and tempo (beats per minute, 0 = as stored in the sequence) are the defaults from part 6. "Levels" lists the
+Volume (0-127) and tempo (beats per minute, 0 = as stored in the sequence) come from part 6. The tempo is only the base for later speed
+changes: a sequence starts at the tempo stored in it. "Levels" lists the
 level headers that select the sequence; cutscenes
 and menus select theirs from code or objects.
 

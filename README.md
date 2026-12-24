@@ -16,11 +16,11 @@ Every build is split into named source files and reassembles to a byte-identical
 <!-- progress:begin -->
 | Version | Documentation progress | ROM match | Functions named | Functions described | Globals named |
 |---|---|---|---|---|---|
-| `us_v77` USA (En,Fr) | `███████████░░░░░░░░░` **57.3%** | 100% | 91.4% | 0.0% | 80.7% |
-| `pal_v77` Europe (En,Fr,De) | `███████████░░░░░░░░░` **57.3%** | 100% | 91.4% | 0.0% | 80.6% |
-| `jpn_v79` Japan | `███████████░░░░░░░░░` **56.9%** | 100% | 90.9% | 0.0% | 80.0% |
-| `us_v80` USA (En,Fr) (Rev 1) | `███████████░░░░░░░░░` **57.3%** | 100% | 91.4% | 0.0% | 80.7% |
-| `pal_v80` Europe (En,Fr,De) (Rev 1) | `███████████░░░░░░░░░` **57.3%** | 100% | 91.4% | 0.0% | 80.7% |
+| `us_v77` USA (En,Fr) | `██████████████████░░` **93.1%** | 100% | 98.6% | 100.0% | 80.7% |
+| `pal_v77` Europe (En,Fr,De) | `██████████████████░░` **92.7%** | 100% | 98.6% | 99.0% | 80.6% |
+| `jpn_v79` Japan | `██████████████████░░` **92.4%** | 100% | 98.6% | 98.8% | 80.0% |
+| `us_v80` USA (En,Fr) (Rev 1) | `██████████████████░░` **92.6%** | 100% | 98.6% | 98.6% | 80.7% |
+| `pal_v80` Europe (En,Fr,De) (Rev 1) | `██████████████████░░` **92.6%** | 100% | 98.6% | 98.6% | 80.7% |
 <!-- progress:end -->
 
 How these are counted: [docs/progress.md](docs/progress.md).
@@ -46,9 +46,26 @@ make VERSION=us_v77
 `make -j4 check-all` builds and verifies all five versions; `make help` lists the rest.
 The disassembly appears in `asm/<version>/`.
 
+## Extracting the assets
+
+```bash
+make assets VERSION=us_v77
+```
+
+unpacks everything in your ROM to `assets/<version>/`, in about ten seconds:
+
+| Folder | Contents |
+|---|---|
+| `banks/` | textures, sprites and menu pictures assembled from their tiles, and fonts as PNG; all text; levels, objects and tables as JSON |
+| `models/` | 55 level models and 390 object models as glTF (`.glb`), textured, with their animations |
+| `audio/` | 1,017 sound and instrument samples as WAV, 66 pieces of music as MIDI, and a soundfont to play them with |
+
 ## Documentation
 
-* [ROM layout](docs/rom_layout.md) and [asset banks](docs/assets.md)
+* [ROM layout](docs/rom_layout.md) and [code map](docs/code_map.md); every function is described in
+  [`symbols/functions.tsv`](symbols/functions.tsv)
+* [Unused content](docs/unused_content.md)
+* Formats: [asset banks](docs/assets.md), [models](docs/formats_models.md), [audio](docs/formats_audio.md)
 * Differences between the five versions: [code](docs/versions_code.md), [assets](docs/versions_assets.md)
 * Tables: [levels](docs/data/levels.md), [objects](docs/data/objects.md), [music and sounds](docs/data/audio.md)
 * [Self checks](docs/self_checks.md): how the game detects changes to itself
@@ -58,7 +75,8 @@ The disassembly appears in `asm/<version>/`.
 ## Thanks
 
 A big thank you to **[DavidSM64/Diddy-Kong-Racing](https://github.com/DavidSM64/Diddy-Kong-Racing)** and everyone
-who contributed to it. Their CC0 decompilation is the source of most symbol names and of the file splits used here.
+who contributed to it. Their CC0 decompilation is the source of most symbol names, of the file splits and of many
+data structures used here, and its comments were the starting point for many function descriptions.
 
 ## License
 

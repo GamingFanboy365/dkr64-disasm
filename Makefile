@@ -31,7 +31,7 @@ help:
 	@echo "make setup                 create the python venv and import ROMs from baseroms/"
 	@echo "make [check] VERSION=...   disassemble, reassemble and compare with the original ROM"
 	@echo "make check-all             the same for every version"
-	@echo "make assets VERSION=...    unpack the asset banks to assets/<version>/banks/"
+	@echo "make assets VERSION=...    extract graphics, text, models and audio to assets/<version>/"
 	@echo "make progress              recompute the progress tracker (needs all five ROMs)"
 	@echo "make clean                 delete generated files (never touches baseroms/)"
 	@echo "versions: $(VERSIONS)"
@@ -86,6 +86,8 @@ $(ROM): $(ELF)
 
 assets: $(PYTHON)
 	$(PYTHON) tools/assets.py extract $(VERSION)
+	$(PYTHON) tools/models.py extract $(VERSION)
+	$(PYTHON) tools/audio.py extract $(VERSION)
 
 progress: check-all
 	@python3 tools/progress.py

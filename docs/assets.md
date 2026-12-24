@@ -71,7 +71,7 @@ for the entry counts of the five builds. `=` marks banks that are byte-identical
 | 40 / 41 | Table / particle descriptors, 24 bytes | 70 | = | `init_particle_assets` |
 | 42 / 43 | Table / particle behaviours, 160 bytes | 75 | 75 | `init_particle_assets` |
 | 44 | Fonts | 4 | 4 | `load_fonts` |
-| 45 / 46 | Table / Japanese fonts | 1 | 4 | only jpn_v79: `func_800C6464`, `func_800C68CC` |
+| 45 / 46 | Table / Japanese fonts | 1 | 4 | only jpn_v79: `jpfont_init`, `jpfont_load_glyph` |
 | 47 | Sprite ids for particles, s16 up to -1 | 12 | = | `init_particle_buffers` |
 | 48 / 49 | Table / T.T. ghosts | 20 | = | `timetrial_load_staff_ghost` / `load_tt_ghost` |
 
@@ -165,7 +165,7 @@ byte of the offset in bank 7 is 0x80 for subtitles and 0 for text boxes.
   the same screen, 0x0C starts the next screen and 0 ends the message. All subtitles of us_v77 begin with `01 FF FF FF FF 01 04`.
 - Text box: strings, and commands below 0x20. 1 new page; 2 end; 3 font; 4 box (left, top, right, bottom); 5 colour RGBA; 6 alignment (0
   centred, else left); 7 x position; 8 vertical skip; 9 line height; 10 close after so many seconds; 11 allow (1) or ignore (0) buttons;
-  12 sets the byte `D_8012A788` (us_v77), purpose not settled. Commands 3 to 12 are handled by `func_800C38B4` (us_v77).
+  12 sets the byte `D_8012A788` (us_v77), purpose not settled. Commands 3 to 12 are handled by `parse_text_commands` (us_v77).
 
 **Fonts** (bank 44): u32 count, then 0x400 bytes per font: name (0x00), fixed width, line height, width of a space, tab width (s16 from
 0x20), up to 32 2D texture ids (s16 from 0x40), and from 0x100 eight bytes for each of the 96 ASCII characters: texture index, advance, x and

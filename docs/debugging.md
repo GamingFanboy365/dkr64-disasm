@@ -39,4 +39,12 @@ Things to know:
 | 86 | 1 | 15 | logos |
 | 565 | 0 | 17 | title screen |
 | after Start | 3 | 16 | character select |
-| after A, A | 1C, 13 | 27 | game select |
+| after A, A | 1C | 27 | Controller Pak notice |
+| after A | 13 | 27 | game select |
+| Tracks | F | 5 | track select, with Ancient Lake as the preview |
+
+With these presses a race on Ancient Lake starts at frame 2071:
+
+```
+--press start@650,start@800,a@950,a@1100,a@1310,down@1400-1406,a@1440,a@1640,a@1800,a@1950,a@2050
+```
