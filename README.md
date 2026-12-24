@@ -60,6 +60,9 @@ unpacks everything in your ROM to `assets/<version>/`, in about ten seconds:
 | `models/` | 55 level models and 390 object models as glTF (`.glb`), textured, with their animations |
 | `audio/` | 1,017 sound and instrument samples as WAV, 66 pieces of music as MIDI, and a soundfont to play them with |
 
+The E3 2002 demo of Star Fox Adventures still contains some Diddy Kong Racing files. If you have it, `make demo-assets DEMO=path/to/demo.iso`
+extracts [those files](docs/star_fox_adventures_demo.md), and only those.
+
 ## Documentation
 
 * [ROM layout](docs/rom_layout.md) and [code map](docs/code_map.md); every function is described in
@@ -69,7 +72,8 @@ unpacks everything in your ROM to `assets/<version>/`, in about ten seconds:
 * Differences between the five versions: [code](docs/versions_code.md), [assets](docs/versions_assets.md)
 * Tables: [levels](docs/data/levels.md), [objects](docs/data/objects.md), [music and sounds](docs/data/audio.md)
 * [Self checks](docs/self_checks.md): how the game detects changes to itself
-* [Early textures](docs/early_textures.md) left in the Star Fox Adventures demo
+* [Diddy Kong Racing data in the Star Fox Adventures demo](docs/star_fox_adventures_demo.md): early textures, earlier menu text and
+  two level models, with an extractor
 * [Debugging](docs/debugging.md): scripted emulator runs with the symbol names
 
 ## Thanks

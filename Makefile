@@ -23,7 +23,7 @@ STAMP := $(BUILD)/.split
 ASM_O := $(patsubst %.s,$(BUILD)/%.o,$(shell find asm/$(VERSION) -name '*.s' 2>/dev/null))
 BIN_O := $(patsubst %.bin,$(BUILD)/%.o,$(shell find assets/$(VERSION) -maxdepth 1 -name '*.bin' 2>/dev/null))
 
-.PHONY: all help setup roms split build check check-all assets progress docs test clean
+.PHONY: all help setup roms split build check check-all assets demo-assets progress docs test clean
 
 all: check
 
@@ -32,6 +32,7 @@ help:
 	@echo "make [check] VERSION=...   disassemble, reassemble and compare with the original ROM"
 	@echo "make check-all             the same for every version"
 	@echo "make assets VERSION=...    extract graphics, text, models and audio to assets/<version>/"
+	@echo "make demo-assets DEMO=...  extract the leftovers in the Star Fox Adventures demo (disc image or folder)"
 	@echo "make progress              recompute the progress tracker (needs all five ROMs)"
 	@echo "make clean                 delete generated files (never touches baseroms/)"
 	@echo "versions: $(VERSIONS)"
@@ -88,6 +89,10 @@ assets: $(PYTHON)
 	$(PYTHON) tools/assets.py extract $(VERSION)
 	$(PYTHON) tools/models.py extract $(VERSION)
 	$(PYTHON) tools/audio.py extract $(VERSION)
+
+demo-assets:
+	@test -n "$(DEMO)" || { echo "usage: make demo-assets DEMO=<disc image or folder>"; exit 1; }
+	python3 tools/star_fox_demo.py "$(DEMO)" --version $(VERSION)
 
 progress: check-all
 	@python3 tools/progress.py

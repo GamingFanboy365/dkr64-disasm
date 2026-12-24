@@ -5,7 +5,7 @@ usage: compare_textures.py BIN TAB [--version us_v77] [--list] [--png DIR]
 
 BIN holds texture entries in Diddy Kong Racing's own format, TAB their big-endian 32-bit offsets (0xFFFFFFFF pads
 the end). Every entry is put in one of four classes: identical pixels, near (mean difference per channel up to 6 of
-255), different, or not a texture of this format. See docs/early_textures.md.
+255), different, or not a texture of this format. See docs/star_fox_adventures_demo.md.
 """
 import argparse
 import struct

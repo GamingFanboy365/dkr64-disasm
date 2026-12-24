@@ -23,7 +23,7 @@ Confidence:
 | 8.0 | The crash screen works without its cheat; object map 88 was emptied |
 | All | An unreachable level, four spare level models, 37 object types, eight portraits with stand-ins, signs for "Twilight City", a "PRO AM 64" logo, early dialogue |
 
-Different early artwork that is *not* in these ROMs is described in [early_textures.md](early_textures.md).
+Different early artwork that is *not* in these ROMs is described in [star_fox_adventures_demo.md](star_fox_adventures_demo.md).
 
 ## How this was checked
 
