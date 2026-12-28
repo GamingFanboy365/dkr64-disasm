@@ -79,6 +79,7 @@ Without the two, `make early-rom` still brings back what your ROM itself has kep
   two level models, with an extractor
 * [Diddy Kong Racing in Dinosaur Planet](docs/dinosaur_planet.md): models, textures, fonts and samples that went into the next game, with a
   tool that finds them in your own ROM
+* [What could not be restored](docs/not_restored.md) from those two games
 * [Debugging](docs/debugging.md): scripted emulator runs with the symbol names
 
 ## Thanks
