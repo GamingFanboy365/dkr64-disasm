@@ -109,9 +109,44 @@ For older artwork, the [demo of Star Fox Adventures](star_fox_adventures_demo.md
 `make early-rom DINO=path/to/dinosaur_planet.z64` puts the door and the two textures into your own ROM; see
 [a playable ROM with the older data](star_fox_adventures_demo.md#a-playable-rom-with-the-older-data).
 
+## Could the game be rebuilt from this?
+
+No. *Dinosaur Planet* was made on top of this engine, so it is a fair question, but the racing game was taken out of it. This is how much of `us_v77` can be
+found there and in the [demo of Star Fox Adventures](star_fox_adventures_demo.md):
+
+| Part of Diddy Kong Racing | Of | *Dinosaur Planet* | Demo | Together |
+| --- | --- | --- | --- | --- |
+| Program, functions of the game itself | 1,627 (792,432 bytes) | 143 recognisable (47,504 bytes, 6 %), most of them changed | 0 | 6 % |
+| 3D textures, identical | 1,401 | 80 | 190 | 225 (16 %) |
+| 2D textures, identical | 906 | 12 | 262 | 266 (29 %) |
+| Object models | 390 | 23 | 0 | 23 (6 %) |
+| Level models | 55 | 0 | 2, a hub and a plain box | 2 |
+| Level headers, object maps, object headers | 65, 136, 304 | 0 | 0 | 0 |
+| Menu text | 186 strings per language | 0 | all, 16 in another wording | all |
+| Dialogue, course records, computer drivers | | 0 | 0 | 0 |
+
+Textures count if every picture of the entry is there. The two banks of the ROM hold some pictures twice, so these numbers are higher than those of the lists above, which count from
+the other side.
+
+Where the 143 functions are, by the file names of the [code map](code_map.md), with their share of the bytes of the file:
+
+| Share | Files |
+| --- | --- |
+| More than half | `main`, `gzip`, `gzip_asm`, `font`, `audiosfx`, `screen_asset`, `math_util`, `unused_string`, `audiomgr`, `rcp_dkr` |
+| 10 to 50 % | `video`, `memory`, `printf`, `camera`, `asset_loading`, `joypad`, `thread30_bgload`, `object_models`, `thread0_epc`, `textures_sprites` |
+| 1 to 3 % | `objects`, `thread3_main`, `tracks` |
+| Nothing, or a single small function | `racer`, all `vehicle_...` files, `object_functions`, `menu`, `game_ui`, `game`, `save_data`, `particles`, `waves`, `weather`, `audio`, `audio_vehicle`, `audio_spatial`, `collision`, `lights`, `fade_transition`, `game_text` |
+
+So what is left is the ground floor: start-up, memory, unpacking, fonts, matrices, sound, screen. Everything that makes it this game is missing: driving, computer racers,
+items, bosses, race display, menus, and every course (the one level that the demo has is the hub of Dragon Forest). That is why [`make early-rom`](star_fox_adventures_demo.md#a-playable-rom-with-the-older-data) starts from your
+own ROM and only adds to it.
+
+Recognisable means the same function by its instructions, order, constants and strings, not that it could be used unchanged. Small functions without anything special can be missed, so
+the real number is probably a little higher. Another 13 are the task scheduler, which is part of Nintendo's library.
+
 ## Limits
 
 - Pictures are compared at the same size only. Smaller, larger or recoloured versions would be missed. Pictures of a single colour were left out.
 - Models were compared by their corner points, unscaled, and by textures. A shape that was edited all over is not found.
 - The program compares sound by the encoded bytes, so it does not find the three sound effects above. They, the key and the smoke were found with separate, one-time comparisons.
-- `pal_v77` was not at hand for this; its assets are those of `us_v77`.
+- `pal_v77` needs no comparison of its own: its 50 asset banks are identical to those of `us_v77`.

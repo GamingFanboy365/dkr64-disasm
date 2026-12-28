@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a playable ROM of Diddy Kong Racing with older data that survived in two later games of the same studio.
+"""Build a playable ROM of Diddy Kong Racing with older data that survived in the game itself and in two later games of the same studio.
 
 usage: early_rom.py [DEMO] [--dinosaur-planet ROM] [--stage early|after|both] [--parts a,b] [--use 526=256]
                     [--version us_v77] [--out FILE]
@@ -7,12 +7,13 @@ usage: early_rom.py [DEMO] [--dinosaur-planet ROM] [--stage early|after|both] [-
 DEMO is your own disc image of the E3 2002 demo of Star Fox Adventures, or a folder with its files (see star_fox_demo.py).
 ROM is your own copy of Dinosaur Planet (see dinosaur_planet.py). Neither holds the program of Diddy Kong Racing, so your own
 ROM in baseroms/ supplies the game; this only replaces data in it. The result is not a prototype: it is the released game with
-the older data that has an obvious place in it. Do not share the output.
+the older data that has an obvious place in it. Do not share the output. Without DEMO and ROM only the parts marked "own" are built.
 
 Stages:
-  early   everything from the demo disc, whose files are from before the release or close to it
+  early   everything from the demo disc, whose files are from before the release or close to it, and the older pictures that the
+          released game still has but does not show ("own")
   after   what Dinosaur Planet has in another form than the released game
-  both    the two together; they touch different things (default when both sources are given)
+  both    everything that the given sources allow; they touch different things (default)
 
 Parts, to build only some of it:
 {parts}
@@ -36,6 +37,8 @@ PARTS = {
     "older": ("early", "textures that were made smaller or redrawn later, at their old size"),
     "sprites": ("early", "three balloons and the fans of the vehicles"),
     "effects": ("early", "settings of the particles"),
+    "coins": ("own", "gold coins instead of bananas"),
+    "signs": ("own", "earlier signs of five courses and the sun on Taj's pad"),
     "doors": ("after", "the larger level door"),
     "snow": ("after", "two level textures with small changes"),
 }
@@ -71,6 +74,11 @@ SPRITES = {147: (((147, 148),), False), 148: (((143, 144),), False), 149: (((145
 UNFINISHED = (12, 13)                       # behaviours that hold only default values in the demo
 SNOW = {0x45: (194, 1002), 0xCAC: (1103,)}  # entry of TEX1.bin: textures of the 3D bank (194 is an unused copy of 1002)
 DOOR = (585, 245)                           # model of Dinosaur Planet, object model it comes from
+# Older pictures that are still in the released ROM, not in use, and the textures in their place
+SIGNS = ((1187, 1267), (1188, 1268), (1189, 1269), (1190, 1270),    # Sherbet Island: plain lettering
+         (1288, 1368),                      # "TWILIGHT CITY": "STAR CITY"
+         (594, 248))                        # half of the pad: a sun, an elephant
+COIN, BANANA, STILL = 159, 156, 161         # sprites: coin, spinning banana, the one on the race display
 SAME_LAYOUT = ("us_v77", "pal_v77")         # the later builds have more strings and other texture numbers
 
 
@@ -220,7 +228,7 @@ def repainted(released, width, height, rgba):
 
 def build(assets, demo=None, dino=None, parts=PARTS, use=()):
     """demo: {file name: data}; dino: files of the ROM by number; use: ((entry of TEX.bin, texture), ...) on top"""
-    parts = [p for p in parts if {"early": demo, "after": dino}[PARTS[p][0]]]
+    parts = [p for p in parts if {"early": demo, "after": dino, "own": True}[PARTS[p][0]]]
     textures, flat = assets.entries("textures_3d"), assets.entries("textures_2d")
     new, scales, sprites, added, position, models, changed = {}, {}, {}, [], {}, {}, {}
     if demo:
@@ -271,6 +279,16 @@ def build(assets, demo=None, dino=None, parts=PARTS, use=()):
                 if k not in UNFINISHED:
                     data[160 * k:160 * k + 160] = demo["TRIGGERS.bin"][160 * k:160 * k + 160]
             changed["particle_behaviours"] = bytes(data)
+    if "coins" in parts:
+        coin = assets.entries("sprites")[COIN]
+        sprites[BANANA] = coin
+        # one frame only: first texture, count, centre, size, then its first tile and the end
+        sprites[STILL] = coin[:2] + struct.pack(">h", 1) + coin[4:12] + bytes((0, 1))
+    if "signs" in parts:
+        for old, target in SIGNS:
+            if not fits(textures[old], textures[target]):
+                raise SystemExit(f"texture {old} does not fit into the place of {target}")
+            new[target] = textures[old]
     if "snow" in parts:
         for number, frame, raw in D.frames(*(dino[n] for n in D.TEXTURES["TEX1"][:2])):
             for target in SNOW.get(number, ()) if frame == 0 else ():
@@ -316,7 +334,7 @@ def main():
     p.add_argument("--version", choices=SAME_LAYOUT, default="us_v77")
     p.add_argument("--out", type=Path)
     a = p.parse_args()
-    parts = [k for k, (stage, _) in PARTS.items() if a.stage in (stage, "both")]
+    parts = [k for k, (stage, _) in PARTS.items() if a.stage in (stage, "both") or (a.stage, stage) == ("early", "own")]
     if a.parts:
         wrong = set(a.parts.split(",")) - set(PARTS)
         if wrong:
@@ -324,9 +342,9 @@ def main():
         parts = [k for k in parts if k in a.parts.split(",")]
     demo = read_source(a.source) if a.source and a.stage != "after" else None
     dino = D.files(D.load(a.dinosaur_planet)) if a.dinosaur_planet and a.stage != "early" else None
-    parts = [k for k in parts if (demo if PARTS[k][0] == "early" else dino)]
+    parts = [k for k in parts if {"early": demo, "after": dino, "own": True}[PARTS[k][0]]]
     if not parts:
-        p.error("nothing to do: give the demo, the Dinosaur Planet ROM, or both")
+        p.error("nothing to do: these parts need the demo or the Dinosaur Planet ROM")
     if a.use and not demo:
         p.error("--use needs the demo")
     if not (A.ROOT / "baseroms" / f"{a.version}.z64").exists():

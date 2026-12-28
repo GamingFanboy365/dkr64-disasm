@@ -220,7 +220,7 @@ No object header, HUD table or menu table names these, and no code loads a model
 | 134 | Wooden sign "ANCIENT LAKE"; the sign in the game is 3D texture 144 |
 | 139, 140 | "EXIT" and traffic light icons |
 | 152, 153 | Red and blue star balloons on a gift box |
-| 159, 160 | Spinning gold coin with the Rare "R", 11 frames; silver coin seen from the side |
+| 159, 160 | Spinning gold coin with the Rare "R", 11 frames; silver coin seen from the side. The bananas are still objects named `Coin`, `CoinCreator` and `FlyCoin`, so the gold coin was probably there before them. [`make early-rom`](star_fox_adventures_demo.md#coins) puts it back |
 | 175, 178 | Splash, 17 frames; small pop |
 | 187 | Tiles with the letters R, A, E |
 
@@ -268,7 +268,7 @@ Referenced by no level or object model: 168 of 1401 in 7.7, 187 of 1416 in 7.9 a
 <a id="older-pad"></a>
 **Older pad of Taj.** Texture 594, a sun, is used by level model 40 only ("WizPig Mouth Seq", level 0x2A), a copy of the island for a cutscene. It lies
 on the same corner points where the island models 0, 37, 53 and 54 have 248, an elephant's head. So the pad most likely showed a sun first
-(Probable). Whether the cutscene ever shows it was not checked.
+(Probable). Whether the cutscene ever shows it was not checked. Put in the place of 248 it fits the pad of the Central Area without a seam (seen in the emulator).
 
 <a id="old-track-names"></a>
 **Old track names.** `gTTVoiceLines` has the sound that the track menu plays for each level number. In all builds three of them still carry another name in the

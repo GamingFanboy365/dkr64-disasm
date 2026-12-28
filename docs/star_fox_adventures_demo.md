@@ -122,14 +122,17 @@ put into your own ROM:
 make early-rom DEMO=path/to/demo.iso          # writes build/us_v77_early.z64
 ```
 
+Without `DEMO=` and `DINO=` it only uses older pictures that [the released game still holds](unused_content.md) but does not show. That needs nothing but
+your ROM.
+
 The program can also take what [Dinosaur Planet](dinosaur_planet.md) has in another form (`DINO=path/to/dinosaur_planet.z64`), alone or together
 with the demo. The two sources stand for different stages of the game, so there is a choice:
 
 | `STAGE=` | Contents |
 | --- | --- |
-| `early` | Everything below from the demo, whose files are from before the release or close to it |
+| `early` | Everything below from the demo, whose files are from before the release or close to it, and from your own ROM |
 | `after` | What was changed after the release, for Dinosaur Planet: the larger level door and two textures |
-| `both` | The two together. They touch different things, so nothing has to be decided. This is the default when both sources are given |
+| `both` | The two together. They touch different things, so nothing has to be decided. This is the default |
 
 `tools/early_rom.py --parts` builds only some of it:
 
@@ -141,6 +144,8 @@ with the demo. The two sources stand for different stages of the game, so there 
 | `older` | Demo | 25 more from the list of [older versions](#older-versions), at their old size, among them the rest of the blue Bumper. The texture coordinates of the 102 models that use the larger ones are adapted |
 | `sprites` | Demo | The red, green and blue balloons with stars, and the two fans of 16 views each |
 | `effects` | Demo | The settings of the particles and their behaviours, but not the picture numbers and not the two unfinished behaviours 12 and 13 |
+| `coins` | Your ROM | Gold coins with the Rare "R" instead of bananas, on the course and on the race display: sprite 159 in the place of 156, and its first picture in the place of 161. See [below](#coins) |
+| `signs` | Your ROM | The plain signs of Whale Bay, Treasure Caves, Crescent Island and Pirate Lagoon (1187-1190 in the place of 1267-1270), "TWILIGHT CITY" for "STAR CITY" (1288 for 1368), and a sun instead of the elephant on Taj's pad (594 for 248) |
 | `doors` | Dinosaur Planet | Object model 245, a level door, 1.1 times as large |
 | `snow` | Dinosaur Planet | 3D textures 1002 (levels 6, 25 and 28), its unused copy 194, and 1103 (level 29) |
 
@@ -148,9 +153,15 @@ Where the demo has two versions of one texture, the closer one is used: 823 for 
 `--use 526=256` takes the other one, and any other entry can be tried in the same way.
 
 It works with `us_v77` and `pal_v77`, whose tables have the same layout as the files of the demo. **The result is not a prototype**, only the released
-game with older data. Checked in the emulator with `us_v77` and `both`: it starts, passes the menus and runs a race on Ancient Lake; the blue Bumper, the
-race display and the balloons are visible there. The scenes and races that
+game with older data. Checked in the emulator with `us_v77`: it starts, passes the menus and runs a race on Ancient Lake; the blue Bumper, the
+race display, the balloons and the coins are visible there, and the coins are counted when picked up. The sun pad was seen in the Central Area, the plain sign of
+Whale Bay in the lobby of Sherbet Island; the other signs were not looked at in the game. The scenes and races that
 play behind the title screen ran for 9,000 frames without a fault. The larger door was not visited in the game; it may stick into its frame.
+
+<a id="coins"></a>
+**Why coins.** The objects on the courses that show a banana are named `Coin`, `CoinCreator` and `FlyCoin` in all builds (object headers 126, 124 and 282), and
+sprite 159, a gold coin with the "R" of Rare, has no user. It has the same centre and height as the silver coin (157). That bananas took the place of these coins late
+in development is Probable. The exact sizes of that time are not known: here the coins keep the scale of the bananas.
 
 Not used, because no place in the released game is proven for them: the larger explosion with stars, the fourth balloon, the barrel shape, the numbers of the
 lap display (the released ones also serve the clock), and the 171 3D textures that share only a motif with a released one or have no counterpart.

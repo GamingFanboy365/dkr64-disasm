@@ -1,4 +1,5 @@
 """Run with: .venv/bin/python -m unittest discover tests. Uses made-up data only, no disc image needed."""
+import copy
 import struct
 import sys
 import tempfile
@@ -132,8 +133,23 @@ class EarlyRom(unittest.TestCase):
         if not (ROOT / "baseroms" / "us_v77.z64").exists():
             self.skipTest("no ROM")
         rom = assets.Assets("us_v77")
-        self.assertEqual(early_rom.build(rom)[0], rom.rom)
+        self.assertEqual(early_rom.build(rom, parts=("text", "snow"))[0], rom.rom)
         self.assertEqual(early_rom.build(rom, dino=[], parts=("text",))[0], rom.rom)
+
+    def test_own_parts(self):
+        """The coin takes the place of the banana, on the display as a single picture, and nothing else changes."""
+        if not (ROOT / "baseroms" / "us_v77.z64").exists():
+            self.skipTest("no ROM")
+        rom = assets.Assets("us_v77")
+        banks = copy.copy(rom)
+        banks.banks = assets.split_banks(early_rom.build(rom, parts=("coins", "signs"))[0], VERSIONS["us_v77"].assets)
+        old, new = assets.sprites(rom), assets.sprites(banks)
+        self.assertEqual(new[early_rom.BANANA], old[early_rom.COIN])
+        self.assertEqual(new[early_rom.STILL]["frames"], old[early_rom.COIN]["frames"][:1])
+        self.assertEqual([k for k in range(len(old)) if old[k] != new[k]], [early_rom.BANANA, early_rom.STILL])
+        textures = [r.entries("textures_3d") for r in (rom, banks)]
+        self.assertEqual([k for k in range(len(textures[0])) if textures[0][k] != textures[1][k]],
+                         sorted(target for _, target in early_rom.SIGNS))
 
     def test_coordinates_grow_with_the_texture(self):
         """An object model with two batches of one triangle each, textures 7 and 9; only 9 is twice as wide."""

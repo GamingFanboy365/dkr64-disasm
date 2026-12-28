@@ -63,6 +63,7 @@ unpacks everything in your ROM to `assets/<version>/`, in about ten seconds:
 The E3 2002 demo of Star Fox Adventures still contains some Diddy Kong Racing files. If you have it, `make demo-assets DEMO=path/to/demo.iso`
 extracts [those files](docs/star_fox_adventures_demo.md), and only those. `make early-rom DEMO=path/to/demo.iso DINO=path/to/dinosaur_planet.z64` puts
 [the older data of both games](docs/star_fox_adventures_demo.md#a-playable-rom-with-the-older-data) into your own ROM, playable as `build/us_v77_early.z64`.
+Without the two, `make early-rom` still brings back what your ROM itself has kept: gold coins instead of bananas and six earlier signs.
 
 ## Documentation
 
