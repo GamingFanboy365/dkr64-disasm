@@ -128,6 +128,46 @@ class EarlyRom(unittest.TestCase):
                         self.assertEqual(data, rom[bank])
                 self.assertEqual(early_rom.with_banks(rom.rom, VERSIONS[version].assets, rom.banks), rom.rom)
 
+    def test_nothing_to_replace(self):
+        if not (ROOT / "baseroms" / "us_v77.z64").exists():
+            self.skipTest("no ROM")
+        rom = assets.Assets("us_v77")
+        self.assertEqual(early_rom.build(rom)[0], rom.rom)
+        self.assertEqual(early_rom.build(rom, dino=[], parts=("text",))[0], rom.rom)
+
+    def test_coordinates_grow_with_the_texture(self):
+        """An object model with two batches of one triangle each, textures 7 and 9; only 9 is twice as wide."""
+        data = bytearray(0xA0)
+        struct.pack_into(">3I", data, 0, 0x60, 0, 0x70)
+        struct.pack_into(">4h", data, 0x22, 2, 0, 2, 2)
+        struct.pack_into(">I", data, 0x38, 0x3C)
+        for k in range(3):
+            struct.pack_into(">BbhhBBI", data, 0x3C + 12 * k, k & 1, 0, 0, k, 0, 0, 0)
+        struct.pack_into(">I4xI4x", data, 0x60, 7, 9)
+        data += bytes(16)
+        for k in range(2):
+            struct.pack_into(">4B6h", data, 0x70 + 16 * k, 0, 0, 1, 2, 10, 20, -30, 40, 50, 60)
+        out = early_rom.scale_coordinates(bytes(data), False, {9: (2, 1)})
+        self.assertEqual(struct.unpack_from(">6h", out, 0x74), (10, 20, -30, 40, 50, 60))
+        self.assertEqual(struct.unpack_from(">6h", out, 0x84), (20, 20, -60, 40, 100, 60))
+        self.assertIsNone(early_rom.scale_coordinates(bytes(data), False, {8: (2, 2)}))
+        with self.assertRaises(SystemExit):
+            early_rom.scale_coordinates(bytes(data), False, {9: (2000, 1)})
+
+    def test_door(self):
+        door = struct.pack(">2I", 0, 0x30).ljust(0x24, b"\0") + struct.pack(">h", 2).ljust(12, b"\0")
+        door += struct.pack(">3h4B3h4B", 100, 0, -50, 1, 2, 3, 4, 0, 200, 10, 5, 6, 7, 8)
+        self.assertEqual(early_rom.larger_door(door, {(110, 0, -55), (0, 220, 11)})[0x30:],
+                         struct.pack(">3h4B3h4B", 110, 0, -55, 1, 2, 3, 4, 0, 220, 11, 5, 6, 7, 8))
+        with self.assertRaises(SystemExit):
+            early_rom.larger_door(door, {(500, 0, 0)})
+
+    def test_repainted(self):
+        header = bytes((2, 1, 0x11, 0, 0, 0, 4, 0)).ljust(0x12, b"\0") + b"\1\0\0\0\0\x24" + bytes(8)
+        out = early_rom.repainted(header + bytes(4), 2, 1, bytes((255, 0, 0, 255, 0, 0, 255, 0)))
+        info, rgba = assets.texture_frames(out)[0]
+        self.assertEqual((info["flags"], rgba), (0, bytes((255, 0, 0, 255, 0, 0, 255, 0))))
+
 
 if __name__ == "__main__":
     unittest.main()

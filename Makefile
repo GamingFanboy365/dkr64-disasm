@@ -34,7 +34,8 @@ help:
 	@echo "make check-all             the same for every version"
 	@echo "make assets VERSION=...    extract graphics, text, models and audio to assets/<version>/"
 	@echo "make demo-assets DEMO=...  extract the leftovers in the Star Fox Adventures demo (disc image or folder)"
-	@echo "make early-rom DEMO=...    your ROM with the older graphics and menu text of that demo"
+	@echo "make early-rom DEMO=... DINO=... [STAGE=early|after|both]"
+	@echo "                           your ROM with the older data of that demo and of your Dinosaur Planet ROM"
 	@echo "make progress              recompute the progress tracker (needs all five ROMs)"
 	@echo "make clean                 delete generated files (never touches baseroms/)"
 	@echo "versions: $(VERSIONS)"
@@ -98,8 +99,8 @@ demo-assets:
 	python3 tools/star_fox_demo.py "$(DEMO)" --version $(VERSION)
 
 early-rom:
-	@test -n "$(DEMO)" || { echo "usage: make early-rom DEMO=<disc image or folder>"; exit 1; }
-	python3 tools/early_rom.py "$(DEMO)" --version $(VERSION)
+	@test -n "$(DEMO)$(DINO)" || { echo "usage: make early-rom DEMO=<disc image or folder> DINO=<Dinosaur Planet ROM> (one or both)"; exit 1; }
+	python3 tools/early_rom.py $(if $(DEMO),"$(DEMO)") $(if $(DINO),--dinosaur-planet "$(DINO)") $(if $(STAGE),--stage $(STAGE)) --version $(VERSION)
 
 progress: check-all
 	@python3 tools/progress.py

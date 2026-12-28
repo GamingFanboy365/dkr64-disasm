@@ -16,9 +16,9 @@ the Diddy Kong Racing side are those of `us_v77`.
 
 | What | Result |
 | --- | --- |
-| Object models | 22 of the 1,028 models come from Diddy Kong Racing. 20 have exactly the same corner points, one the same shape in another pose, one is 10 % larger |
-| Textures | 65 entries (81 frames) with identical pixels, 2 more that are nearly the same |
-| Samples | 68 of the 207 instrument samples of at least 256 bytes are in `MUSIC.bin`, 2 in `AMBIENT.bin`. One of the 443 sound effect samples, `crowd_cheer_snd`, too |
+| Object models | 23 of the 1,028 models come from Diddy Kong Racing. 20 have exactly the same corner points, one is moved up, one has the same shape in another pose, one is 10 % larger |
+| Textures | 65 entries (81 frames) with identical pixels, one more that was only reduced from 32 to 16 bits, and two with small changes. 24 more frames are smoke, stored upside down |
+| Samples | 70 of the 233 instrument samples are in `MUSIC.bin`, 2 in `AMBIENT.bin`; one of those two is `crowd_cheer_snd`. Three sound effects are the same recordings, encoded again |
 | Code | 184 functions of the main program with the same instructions apart from addresses |
 
 "Identical" is Proven by the comparison. Why the data is there is not: it was copied when the new game was begun or later, and much of it is not used.
@@ -30,11 +30,12 @@ the Diddy Kong Racing side are those of `us_v77`.
 | 585 | 245, `LevelDoor` | Level door with one round window in the shape of a balloon. **All sizes are 1.1 times those of the released door** | No object |
 | 586 | 246, `LevelDoor` | The same door in its normal size | `ExplodingWall`, which is placed in no map |
 | 587, 588 | 247, 248, `LevelDoor` | Door with a golden balloon; door with a golden balloon and the window | No object |
-| 589 | 249 or 253, `LevelDoor` | Door with two golden balloons, with a lighter frame | No object |
-| 590 | 241 or 242, `Dinosaur3` and `SeaMonster` | Head and neck of the yellow dinosaur, in another pose | No object |
+| 589 | 249, `LevelDoor` | Door with two golden balloons, with a lighter frame | No object |
+| 590 | 241, `Dinosaur3` | Head and neck of the yellow dinosaur, now with joints | No object |
 | 591 | 299, `N64logo` | The Nintendo 64 logo of the start-up scene | `N64logo`, and as a stand-in for five others such as `WarpPoint` and `PadLock` |
 | 592 | 312, `postforparty` | Two palm trees with the "PARTY" banner | No object |
 | 593 | 316, `Rarelogo` | The Rare logo | `Rarelogo` |
+| 594 | 317, `WorldKey` | The key of a world, 40 units higher | `PadlockKey`, which is placed in no map |
 | 595 | 348, `EffectBox` | Low pyramid, white and red | `EffectBox` |
 | 596 | 352, in no object header | Square wooden frame | No object |
 | 994 | 288, `checkpoint` | Sign "CHECK" | `checkpoint4` |
@@ -49,8 +50,6 @@ the Diddy Kong Racing side are those of `us_v77`.
 
 So the invisible helpers of the level editor were carried over, and the new game kept using them. Even names stayed: `AnimCamera`, `EffectBox`, `N64logo`, `Rarelogo`.
 
-Model 594, `PadlockKey`, has only the texture of the amulet pieces (468). Its shape is new.
-
 ## Textures
 
 The 2D pictures went to `TEX0.bin`, the 3D ones to `TEX1.bin`. Besides those on the models above:
@@ -63,8 +62,23 @@ The 2D pictures went to `TEX0.bin`, the 3D ones to `TEX1.bin`. Besides those on 
 | `TEX0` 0x23 | 2D 70 | A leaf |
 | `TEX1` 0x4D7, 0xDE7 | 3D 317 | A texture of 12 level models |
 | `TEX1` 0x62E, 0x63B | 3D 120 | A texture of 14 level models |
-| `TEX1` 0x45 | 3D 194 (nearly) | White and light blue. Below, the released picture has more dark dots |
-| `TEX1` 0x677 | 3D 928 (nearly) | Shine of the gold trophy, on `KrystalArms`. The difference is hardly visible |
+| `TEX0` 0x99, 0xC6, 0xC7 | 2D 623-638, 79-85, 78 | Smoke, upside down. The transparency is the same in every pixel. The new game uses it in many effects |
+| `TEX1` 0x45 | 3D 1002 and its unused copy 194 (nearly) | White and light blue. Below, the released picture has more dark dots |
+| `TEX1` 0x677 | 3D 928 (nearly) | Shine of the gold trophy, on `KrystalArms`. The same picture, reduced from 32 to 16 bits per pixel |
+
+3D 120, a mist, was also turned into four other textures (`TEX1` 0x69E, 0x7A0, 0xA68, 0xA69), and the placeholder 72 became red (0x11). 3D 1103, the edge of
+snow, has a softer shadow there (0xCAC).
+
+## Sound effects
+
+| Dinosaur Planet, `SFX.bin` | Diddy Kong Racing | |
+| --- | --- | --- |
+| Sample 465 | `explosion1_snd` | Twice the sample rate, but the end is missing. No sound effect uses it |
+| Sample 141 | `rocket_engine_snd` | Twice the sample rate, and longer |
+| Sample 123 | `ship_malfunc4_snd` | Longer at both ends |
+
+Both games may have them from the same sound library, so they need not be a copy from game to game. No piece of music and no track of
+Diddy Kong Racing is in the ROM; 149 sequences and all map blocks were compared.
 
 ## Code
 
@@ -88,13 +102,16 @@ Two things that Diddy Kong Racing has but does not use turn up again:
 ## Is anything here that Diddy Kong Racing lost?
 
 Very little. Nearly everything is as in the released game, so the parts were taken from it after it was finished and not from an earlier state. Only
-the larger door (585) and the two nearly identical textures are in none of the four ROMs. Which came first is not known.
+the larger door (585), two changed textures (0x45, 0xCAC) and the longer sounds are in none of the four ROMs. Which came first is not known.
 
 For older artwork, the [demo of Star Fox Adventures](star_fox_adventures_demo.md) has much more: 423 textures that are in no released version.
+
+`make early-rom DINO=path/to/dinosaur_planet.z64` puts the door and the two textures into your own ROM; see
+[a playable ROM with the older data](star_fox_adventures_demo.md#a-playable-rom-with-the-older-data).
 
 ## Limits
 
 - Pictures are compared at the same size only. Smaller, larger or recoloured versions would be missed. Pictures of a single colour were left out.
 - Models were compared by their corner points, unscaled, and by textures. A shape that was edited all over is not found.
-- Sound was compared by the encoded bytes. A sample that was encoded again is not found.
+- The program compares sound by the encoded bytes, so it does not find the three sound effects above. They, the key and the smoke were found with separate, one-time comparisons.
 - `pal_v77` was not at hand for this; its assets are those of `us_v77`.

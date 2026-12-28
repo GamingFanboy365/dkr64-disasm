@@ -122,14 +122,38 @@ put into your own ROM:
 make early-rom DEMO=path/to/demo.iso          # writes build/us_v77_early.z64
 ```
 
-This replaces the menu text, the race position numbers, "FINISH", "GO!", and 22 textures of the 3D bank whose older design is known: arrow
-signs in pink instead of blue, Bumper in blue around the eyes and on the head, sky, ivy, rock, water and walls. It works with `us_v77` and `pal_v77`,
-whose tables have the same layout as the files of the demo. **The result is not a prototype**, only the released game with older
-pictures and words. Checked in the emulator with both versions: it starts, passes the menus and runs a race on Ancient Lake up to the finish (the
-lap counter was set by hand). "FINISH" only appears at the end of a time trial; other races show the position instead.
+The program can also take what [Dinosaur Planet](dinosaur_planet.md) has in another form (`DINO=path/to/dinosaur_planet.z64`), alone or together
+with the demo. The two sources stand for different stages of the game, so there is a choice:
 
-Of the 232 early 3D textures, 38 more are [older versions of a released texture](#older-versions), mostly at another size; the tool does not use them. 15 share only a motif
-with a released one, and 156 have no counterpart.
+| `STAGE=` | Contents |
+| --- | --- |
+| `early` | Everything below from the demo, whose files are from before the release or close to it |
+| `after` | What was changed after the release, for Dinosaur Planet: the larger level door and two textures |
+| `both` | The two together. They touch different things, so nothing has to be decided. This is the default when both sources are given |
+
+`tools/early_rom.py --parts` builds only some of it:
+
+| Part | Source | What changes |
+| --- | --- | --- |
+| `text` | Demo | The menu text |
+| `race` | Demo | Race position in blue with yellow ST, ND, RD and TH, "LAP", "FINISH" and "GO!" |
+| `textures` | Demo | 22 textures of the 3D bank with the size and format of the released ones: arrow signs in pink instead of blue, parts of Bumper, sky, ivy, rock, water and walls |
+| `older` | Demo | 25 more from the list of [older versions](#older-versions), at their old size, among them the rest of the blue Bumper. The texture coordinates of the 102 models that use the larger ones are adapted |
+| `sprites` | Demo | The red, green and blue balloons with stars, and the two fans of 16 views each |
+| `effects` | Demo | The settings of the particles and their behaviours, but not the picture numbers and not the two unfinished behaviours 12 and 13 |
+| `doors` | Dinosaur Planet | Object model 245, a level door, 1.1 times as large |
+| `snow` | Dinosaur Planet | 3D textures 1002 (levels 6, 25 and 28), its unused copy 194, and 1103 (level 29) |
+
+Where the demo has two versions of one texture, the closer one is used: 823 for the stone 256, not 526, which has sand drawn over it.
+`--use 526=256` takes the other one, and any other entry can be tried in the same way.
+
+It works with `us_v77` and `pal_v77`, whose tables have the same layout as the files of the demo. **The result is not a prototype**, only the released
+game with older data. Checked in the emulator with `us_v77` and `both`: it starts, passes the menus and runs a race on Ancient Lake; the blue Bumper, the
+race display and the balloons are visible there. The scenes and races that
+play behind the title screen ran for 9,000 frames without a fault. The larger door was not visited in the game; it may stick into its frame.
+
+Not used, because no place in the released game is proven for them: the larger explosion with stars, the fourth balloon, the barrel shape, the numbers of the
+lap display (the released ones also serve the clock), and the 171 3D textures that share only a motif with a released one or have no counterpart.
 
 # TEX.bin: early textures
 
@@ -312,5 +336,5 @@ before the release (Probable). Against it stands the date: the files were change
 
 **Weather.** 644, 646, 647, 129, 653, 657, where the game has 51, 52, 53, 34, 61, 68 (snow, two of rain, a sprite, and two more).
 None of these numbers fits the pictures in `TEX.bin`: 644 there is a brick wall with snow on it, 653 a sunset. So the list, and
-probably the particles too, were made for another state of the texture and sprite banks, which is not on the disc. That is also why
-`make early-rom` leaves them out.
+probably the particles too, were made for another state of the texture and sprite banks, which is not on the disc. That is why
+`make early-rom` leaves the list and the picture numbers of the particles out.
