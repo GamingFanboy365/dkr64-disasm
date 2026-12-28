@@ -76,6 +76,8 @@ into your own ROM, playable as `build/us_v77_early.z64`.
 * [Self checks](docs/self_checks.md): how the game detects changes to itself
 * [Diddy Kong Racing data in the Star Fox Adventures demo](docs/star_fox_adventures_demo.md): early textures, earlier menu text and
   two level models, with an extractor
+* [Diddy Kong Racing in Dinosaur Planet](docs/dinosaur_planet.md): models, textures, fonts and samples that went into the next game, with a
+  tool that finds them in your own ROM
 * [Debugging](docs/debugging.md): scripted emulator runs with the symbol names
 
 ## Thanks

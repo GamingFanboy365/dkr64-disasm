@@ -72,7 +72,8 @@ were in the released game and are not in one of its formats.
 Star Fox Adventures grew out of Dinosaur Planet, and that game began as a follow-up to Diddy Kong Racing. In the words of its developers, work on it
 ["began immediately after Diddy Kong Racing was finished"](https://www.timeextension.com/features/the-making-of-star-fox-adventures-nintendo-was-really-trusting-of-our-ability-to-make-a-great-game),
 it was meant to be ["a hybrid of Diddy Kong Racing and an adventure game"](https://nintendoeverything.com/tag/dinosaur-planet/) with some kind of track in
-every level, and its hero was [first going to be Timber](https://www.videogameschronicle.com/features/opinion/dinosaur-planet-leak/). A racing
+every level, and its hero was [first going to be Timber](https://www.videogameschronicle.com/features/opinion/dinosaur-planet-leak/). What the Nintendo 64
+version of that game still has of Diddy Kong Racing is listed in [dinosaur_planet.md](dinosaur_planet.md). A racing
 theme alone therefore does not make a file part of Diddy Kong Racing. This page uses three groups:
 
 - **Diddy Kong Racing**: the same data, or an earlier state of it, is in the ROMs. The files in the table above.
